@@ -106,6 +106,11 @@ section.hien{animation:vao .35s ease}
 #dau-truong.rong{width:100vw;max-width:100vw;height:100vh;height:100dvh;max-height:100dvh;border-radius:0}
 .rong .vung,#dt-khung:fullscreen .vung{max-width:1300px;margin:0 auto}
 html:has(#dau-truong[open]){overflow:hidden}
+#dau-truong .hd{flex-wrap:wrap}
+.luot{display:inline-block;margin:0 0 6px;padding:8px 24px;border-radius:99px;background:var(--m);border:3px solid #fff;font-size:clamp(17px,2.2vw,26px);font-weight:700}
+.luat{max-width:700px;margin:18px auto;color:#d9ddff}
+.doi button{cursor:pointer}.doi button.cong{transform:scale(1.1);transition:transform .15s}
+.dapan button.sai:disabled{color:#a61e1e}
 #phao{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
 #dh{display:inline-grid;place-items:center;width:62px;height:62px;border-radius:50%;background:#ffd92e;color:#1d2069;font-size:26px;font-weight:700}
 .the-lat{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
@@ -145,7 +150,7 @@ html:has(#dau-truong[open]){overflow:hidden}
 
 
 <section id="san-choi" data-the="choi"><div class="w"><h2>Sân chơi La Bàn</h2><div class="hai-the">
-<div class="san"><h3>Đấu trường La Bàn</h3><p>Chiếu tivi, cả lớp chia đội. Đọc câu hỏi, các đội giơ thẻ A, B, C, D; bấm vào đáp án để kiểm tra (đúng thì có pháo giấy), rồi bấm vào đội trả lời đúng.</p>
+<div class="san"><h3>Đấu trường La Bàn</h3><p>Chiếu tivi, cả lớp chia đội. Chọn đội đi trước, đội giữ lượt chọn A, B, C hoặc D. Đúng được 10 điểm và chơi tiếp (có pháo giấy), sai thì đội kế được quyền. Có nhạc nền, bật tắt được.</p>
 <select id="dt-lop" aria-label="Chọn lớp"></select><select id="dt-doi" aria-label="Số đội"><option value="2">2 đội</option><option value="3">3 đội</option><option value="4" selected>4 đội</option></select><button id="dt-mo" type="button">Vào đấu trường</button></div>
 <div class="san b"><h3>Lật thẻ ghép đôi</h3><p>Tìm đúng cặp «từ khoá – nghĩa của từ». Chơi một mình hoặc theo cặp.</p>
 <select id="lt-lop" aria-label="Chọn lớp"></select><button id="lt-mo" type="button">Chơi lật thẻ</button></div>
@@ -162,7 +167,7 @@ html:has(#dau-truong[open]){overflow:hidden}
 <div class="the"><h3>Từ điển nhỏ</h3><p><select id="td-lop" class="nut" aria-label="Chọn lớp"></select></p><dl id="td"></dl></div>
 </div></div></section>
 
-<dialog id="dau-truong" aria-label="Đấu trường La Bàn"><div id="dt-khung"><div class="hd" style="--m:#0f1245"><b id="dt-ten"></b><button class="nut" id="dt-toan" type="button">Toàn màn hình</button><button class="nut" id="dt-dong" type="button">Đóng</button></div><div class="vung" id="dt-vung"></div><canvas id="phao" aria-hidden="true"></canvas></div></dialog>
+<dialog id="dau-truong" aria-label="Đấu trường La Bàn"><div id="dt-khung"><div class="hd" style="--m:#0f1245"><b id="dt-ten"></b><button class="nut" id="dt-am" type="button" aria-pressed="true">🔊 Nhạc: bật</button><button class="nut" id="dt-toan" type="button">Toàn màn hình</button><button class="nut" id="dt-dong" type="button">Đóng</button></div><div class="vung" id="dt-vung"></div><canvas id="phao" aria-hidden="true"></canvas></div></dialog>
 <dialog id="lat-the" aria-label="Lật thẻ ghép đôi"><div class="hd" style="--m:#5f3dc4"><b id="lt-ten"></b><button class="nut" id="lt-lai" type="button">Chơi lại</button><button class="nut" id="lt-dong" type="button">Đóng</button></div><div class="nd"><p id="lt-bao" role="status"></p><div class="the-lat" id="lt-ban"></div></div></dialog>
 <section id="ho-chieu" data-the="bai"><div class="w">
 <div class="the"><h2>Hộ chiếu La Bàn</h2><p>Làm đúng hết trò chơi của một bài, em được một con dấu. Đủ 4 dấu của một lớp thì in được thư khen. Dấu chỉ lưu trên máy này.</p>
@@ -479,27 +484,69 @@ function cauCua(so){
    [0,1,0,1].forEach((j,k)=>{const dung=g[j][k>>1],ten=m=>`${m[0]} ${m[1]}`;ds.push({q:`${x.gio.de} Chọn mục thuộc nhóm «${x.gio.ten[j]}».`,a:tron([dung,...g[1-j]]).map(ten),d:ten(dung),gt:x.nho})});}
  });return tron(ds).slice(0,10);
 }
+/* Luật lượt: đội đang giữ lượt trả lời; đúng được 10 điểm và chơi tiếp, sai thì đội kế được quyền */
+const GIAY=20;
 function dtMo(){
- const so=+$('dt-lop').value;DT={so,cau:cauCua(so),i:0,diem:MAU_DOI.slice(0,+$('dt-doi').value).map(()=>0),hien:false,cong:new Set()};
- $('dt-ten').textContent=`Đấu trường La Bàn · Lớp ${so}`;if(!$('dau-truong').open)$('dau-truong').showModal();dtVe();
+ const so=+$('dt-lop').value;DT={so,cau:cauCua(so),i:0,diem:MAU_DOI.slice(0,+$('dt-doi').value).map(()=>0),luot:null,hien:false,sai:new Set(),giay:GIAY,bao:''};
+ $('dt-ten').textContent=`Đấu trường La Bàn · Lớp ${so}`;if(!$('dau-truong').open)$('dau-truong').showModal();nhacBat();dtVe();
 }
-const bangDiem=()=>`<div class="doi">${DT.diem.map((d,i)=>`<button type="button" data-doi="${i}" class="${DT.cong.has(i)?'cong':''}" style="--m:${MAU_DOI[i][1]}">${MAU_DOI[i][0]}<b>${d}</b></button>`).join('')}</div>`;
+const tenDoi=i=>MAU_DOI[i][0];
+const doiKe=()=>(DT.luot+1)%DT.diem.length;
+const bangDiem=()=>`<div class="doi">${DT.diem.map((d,i)=>`<button type="button" data-doi="${i}" aria-pressed="${DT.luot===i}" class="${DT.luot===i?'cong':''}" style="--m:${MAU_DOI[i][1]}">${DT.luot===i?'👉 ':''}${tenDoi(i)}<b>${d}</b></button>`).join('')}</div>`;
 function dtVe(){
  clearInterval(hen);const v=$('dt-vung');
- if(DT.i>=DT.cau.length){const xep=DT.diem.map((d,i)=>[d,i]).sort((a,b)=>b[0]-a[0]),nhat=xep.filter(x=>x[0]==xep[0][0]).map(x=>MAU_DOI[x[1]][0]);
-  v.innerHTML=`<p class="cauhoi">${xep[0][0]?(nhat.length>1?'Đồng hạng nhất: ':'Về nhất: ')+nhat.join(', '):'Cả lớp cùng ôn lại nhé!'}</p>${bangDiem()}<button class="nut c" type="button" id="dt-lai">Chơi ván mới</button>`;$('dt-lai').onclick=dtMo;return}
+ if(DT.i>=DT.cau.length){const xep=DT.diem.map((d,i)=>[d,i]).sort((a,b)=>b[0]-a[0]),nhat=xep.filter(x=>x[0]==xep[0][0]).map(x=>tenDoi(x[1]));
+  DT.luot=null;v.innerHTML=`<p class="cauhoi">${xep[0][0]?'🏆 '+(nhat.length>1?'Đồng hạng nhất: ':'Về nhất: ')+nhat.join(', '):'Cả lớp cùng ôn lại nhé!'}</p>${bangDiem()}<button class="nut c" type="button" id="dt-lai">Chơi ván mới</button>`;$('dt-lai').onclick=dtMo;return}
+ if(DT.luot===null){v.innerHTML=`<p class="cauhoi">Đội nào đi trước?</p><p>Bấm vào một đội, hoặc bốc thăm.</p>${bangDiem()}<button class="nut c" type="button" id="dt-tham">🎲 Bốc thăm</button><p class="luat">Trả lời đúng: được 10 điểm và chơi tiếp. Trả lời sai: đội kế được quyền trả lời.</p>`;
+  $('dt-tham').onclick=boTham;return}
  const c=DT.cau[DT.i];
- v.innerHTML=`${bangDiem()}<p>Câu ${DT.i+1} / ${DT.cau.length} &nbsp; <span id="dh">20</span></p><p class="cauhoi">${c.q}</p><div class="dapan">${c.a.map((a,j)=>`<button type="button" data-da="${j}" class="${DT.hien&&a==c.d?'dung':''}" ${DT.hien?'disabled':''}>${'ABCD'[j]}. ${a}</button>`).join('')}</div><p style="min-height:3em;max-width:900px;margin:14px auto">${DT.hien?c.gt+' <b>Bấm vào đội trả lời đúng.</b>':''}</p><button class="nut c" type="button" id="dt-tiep">${DT.hien?'Câu tiếp theo ›':'Hiện đáp án'}</button>`;
- $('dt-tiep').onclick=()=>{if(DT.hien){DT.i++;DT.hien=false;DT.cong.clear()}else DT.hien=true;dtVe()};
+ v.innerHTML=`${bangDiem()}<p class="luot" role="status" style="--m:${MAU_DOI[DT.luot][1]}">${DT.bao||`Lượt của ${tenDoi(DT.luot)}`}</p><p>Câu ${DT.i+1} / ${DT.cau.length} &nbsp; <span id="dh">${DT.giay>0?DT.giay:'Hết'}</span></p><p class="cauhoi">${c.q}</p><div class="dapan">${c.a.map((a,j)=>`<button type="button" data-da="${j}" class="${DT.hien&&a==c.d?'dung':DT.sai.has(j)?'sai':''}" ${DT.hien||DT.sai.has(j)?'disabled':''}>${'ABCD'[j]}. ${a}</button>`).join('')}</div><p style="min-height:3em;max-width:900px;margin:14px auto">${DT.hien?c.gt:''}</p>${DT.hien?'<button class="nut c" type="button" id="dt-tiep">Câu tiếp theo ›</button>':'<button class="nut" type="button" id="dt-chuyen">Chuyển lượt</button> <button class="nut c" type="button" id="dt-tiep">Hiện đáp án</button>'}`;
+ $('dt-tiep').onclick=()=>{
+  if(DT.hien){DT.i++;DT.hien=false;DT.sai.clear();DT.giay=GIAY;DT.bao=''}
+  else{DT.hien=true;DT.luot=doiKe();DT.bao=`Chưa đội nào ghi điểm. Câu sau: lượt của ${tenDoi(DT.luot)}`}
+  dtVe()};
  if(DT.hien){$('dh').hidden=true;return}
- let s=20;hen=setInterval(()=>{if(--s<=0)clearInterval(hen);if($('dh'))$('dh').textContent=s>0?s:'Hết'},1000);
+ $('dt-chuyen').onclick=()=>{DT.luot=doiKe();DT.giay=GIAY;DT.bao='';dtVe()};
+ hen=setInterval(()=>{if(--DT.giay<=0){clearInterval(hen);tiengSai()}const d=$('dh');if(d)d.textContent=DT.giay>0?DT.giay:'Hết'},1000);
+}
+function boTham(){
+ const nut=$('dt-tham');nut.disabled=true;const n=DT.diem.length,dich=n*3+(Math.random()*n|0),van=DT;let k=0;
+ const buoc=()=>{if(van!==DT||!$('dau-truong').open||DT.luot!==null)return;
+  const ds=$('dt-vung').querySelectorAll('[data-doi]');ds.forEach((b,i)=>b.classList.toggle('cong',i==k%n));tiengNhip();
+  if(k<dich){k++;setTimeout(buoc,70+k*9)}else setTimeout(()=>{if(van===DT&&DT.luot===null){DT.luot=k%n;dtVe()}},500)};
+ buoc();
 }
 $('dt-vung').addEventListener('click',e=>{
  const da=e.target.closest('[data-da]');
- if(da){if(DT.hien)return;const c=DT.cau[DT.i];
-  if(c.a[+da.dataset.da]==c.d){DT.hien=true;dtVe();phaoGiay()}else{da.classList.add('sai');da.disabled=true}
+ if(da){const j=+da.dataset.da;if(DT.hien||DT.sai.has(j))return;const c=DT.cau[DT.i];
+  if(c.a[j]==c.d){DT.hien=true;DT.diem[DT.luot]+=10;DT.bao=`🎉 ${tenDoi(DT.luot)} trả lời đúng, được chơi tiếp!`;dtVe();phaoGiay();tiengDung()}
+  else{const cu=tenDoi(DT.luot);DT.sai.add(j);DT.luot=doiKe();DT.giay=GIAY;DT.bao=`${cu} chưa đúng. Mời ${tenDoi(DT.luot)}!`;dtVe();tiengSai()}
   return}
- const b=e.target.closest('[data-doi]');if(!b||!DT.hien||DT.i>=DT.cau.length)return;const i=+b.dataset.doi;if(DT.cong.delete(i))DT.diem[i]-=10;else{DT.cong.add(i);DT.diem[i]+=10}dtVe()});
+ const b=e.target.closest('[data-doi]');if(!b||DT.i>=DT.cau.length)return;
+ DT.luot=+b.dataset.doi;if(!DT.hien){DT.giay=GIAY;DT.bao=''}else DT.bao=`Câu sau: lượt của ${tenDoi(DT.luot)}`;dtVe()});
+/* ---- Âm thanh tạo ngay trên máy (không dùng tệp nhạc) ---- */
+let ac=null,coAm=true,henNhac=0,nhip=0,keTiep=0;
+function amThanh(){if(!ac){const C=window.AudioContext||window.webkitAudioContext;if(!C)return null;ac=new C()}if(ac.state=='suspended')ac.resume();return ac}
+function not(so,luc,dai,to,kieu){
+ const o=ac.createOscillator(),g=ac.createGain();o.type=kieu;o.frequency.value=440*Math.pow(2,(so-69)/12);
+ g.gain.setValueAtTime(.0001,luc);g.gain.exponentialRampToValueAtTime(to,luc+.02);g.gain.exponentialRampToValueAtTime(.0001,luc+dai);
+ o.connect(g).connect(ac.destination);o.start(luc);o.stop(luc+dai+.05);
+}
+/* một vòng 4 ô nhịp vui, âm vực ngũ cung; 0 là nghỉ */
+const GIAI=[72,0,76,79,81,79,76,0, 74,0,77,81,79,0,76,0, 72,76,79,84,81,79,76,79, 77,76,74,0,72,0,0,0];
+const TRAM=[48,55,53,57,45,52,43,47];
+function nhacBat(){
+ if(!coAm||henNhac||!amThanh())return;
+ nhip=0;keTiep=ac.currentTime+.1;
+ henNhac=setInterval(()=>{if(keTiep<ac.currentTime)keTiep=ac.currentTime+.05;
+  while(keTiep<ac.currentTime+.4){const k=nhip%32;if(GIAI[k])not(GIAI[k],keTiep,.24,.045,'triangle');if(k%4==0)not(TRAM[k/4|0],keTiep,.42,.07,'sine');if(k%2==1)not(96,keTiep,.03,.008,'square');nhip++;keTiep+=.23}},100);
+}
+function nhacTat(){clearInterval(henNhac);henNhac=0}
+const keu=ds=>{if(!coAm||!amThanh())return;ds.forEach(([so,tre,dai,to,kieu])=>not(so,ac.currentTime+tre,dai,to,kieu))};
+const tiengDung=()=>keu([[72,0,.2,.2,'triangle'],[76,.11,.2,.2,'triangle'],[79,.22,.2,.2,'triangle'],[84,.33,.6,.22,'triangle']]);
+const tiengSai=()=>keu([[55,0,.22,.12,'sawtooth'],[49,.18,.4,.12,'sawtooth']]);
+const tiengNhip=()=>keu([[88,0,.06,.08,'square']]);
+$('dt-am').onclick=()=>{coAm=!coAm;$('dt-am').textContent=coAm?'🔊 Nhạc: bật':'🔇 Nhạc: tắt';$('dt-am').setAttribute('aria-pressed',coAm);coAm?nhacBat():nhacTat()};
 /* pháo giấy bắn từ hai góc dưới */
 let phaoSo=0;
 function phaoGiay(){
@@ -515,7 +562,7 @@ function phaoGiay(){
   requestAnimationFrame(buoc)};
  requestAnimationFrame(buoc);
 }
-$('dt-mo').onclick=dtMo;$('dt-dong').onclick=()=>$('dau-truong').close();$('dau-truong').onclose=()=>clearInterval(hen);
+$('dt-mo').onclick=dtMo;$('dt-dong').onclick=()=>{$('dau-truong').close();donDT()};
 const HOP_DT=$('dau-truong');
 function rong(co){
  HOP_DT.classList.toggle('rong',co);$('dt-toan').textContent=co?'Thu nhỏ':'Toàn màn hình';
@@ -526,7 +573,9 @@ function rong(co){
 $('dt-toan').onclick=()=>rong(!HOP_DT.classList.contains('rong'));
 /* bấm Esc thoát toàn màn hình thì trả hộp về cỡ thường */
 document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&HOP_DT.classList.contains('rong'))rong(false)});
-HOP_DT.addEventListener('close',()=>{phaoSo++;$('phao').getContext('2d').clearRect(0,0,$('phao').width,$('phao').height);rong(false)});
+/* dọn khi đóng (bấm Đóng hoặc phím Esc): tắt nhạc, đồng hồ, pháo giấy, toàn màn hình */
+function donDT(){clearInterval(hen);nhacTat();phaoSo++;$('phao').getContext('2d').clearRect(0,0,$('phao').width,$('phao').height);rong(false)}
+HOP_DT.addEventListener('close',()=>{if(!HOP_DT.open)donDT()});
 /* ---- Lật thẻ ghép đôi ---- */
 let LT=null;
 function ltMo(){
