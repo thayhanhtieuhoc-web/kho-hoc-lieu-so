@@ -59,6 +59,7 @@ input[type=text]{min-height:44px;padding:8px 12px;border:1px solid var(--vien);b
 .tg{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
 .tg img{width:96px;height:128px;object-fit:cover;border-radius:12px}
 footer{background:#fff;border-top:1px solid var(--vien);padding:20px 0;color:var(--mo);font-size:15px}
+.tai{display:flex;flex-direction:column;gap:8px;margin:12px 0 0}.tai .nut{justify-content:center;padding:6px 8px}
 #giay{display:none}
 @media (max-width:820px){.bia .w,.hai,.bais{grid-template-columns:1fr}.bia h1{font-size:34px}.bia svg{max-width:200px}.huong{grid-template-columns:1fr 1fr}.lops{grid-template-columns:1fr 1fr}}
 @media print{body>*{display:none!important}body{background:#fff}#giay{display:block!important;border:10px double #2e3192;margin:20px;padding:50px 30px;text-align:center}#giay h2{font-size:34px}#giay .ten{font-size:40px;font-weight:700;color:#2e3192;margin:20px}}
@@ -67,7 +68,7 @@ footer{background:#fff;border-top:1px solid var(--vien);padding:20px 0;color:var
 <div class="bia"><div class="w"><div>
 <h1>La Bàn AI <em>Tiểu học</em></h1>
 <p>Giáo dục trí tuệ nhân tạo cho lớp 1–5: đọc một chuyện ngắn, chơi một trò, mang một câu hỏi về nhà. <b>AI gợi ý, em là người quyết định.</b></p>
-<a class="nut c" href="#hanh-trinh">Chọn lớp của em</a></div>
+<a class="nut c" href="#hanh-trinh">Chọn lớp của em</a> <a class="nut" href="#sach">Sách lật, tải về</a></div>
 <svg viewBox="0 0 300 300" role="img" aria-label="La bàn bốn hướng: Hiểu, Hỏi, Kiểm, Giữ"><circle cx="150" cy="150" r="138" fill="#fff"/><circle cx="150" cy="150" r="118" fill="none" stroke="#dfe3f1" stroke-width="3" stroke-dasharray="4 9"/>
 <g class="kim"><path d="M150 62 172 150H128Z" fill="#d8232a"/><path d="M150 238 128 150H172Z" fill="#2e3192"/></g><circle cx="150" cy="150" r="15" fill="#ffd92e" stroke="#1d2069" stroke-width="4"/>
 <g font-size="22" font-weight="700" fill="#1d2069" text-anchor="middle" font-family="QS"><text x="150" y="48">HIỂU</text><text x="247" y="158">HỎI</text><text x="150" y="270">GIỮ</text><text x="55" y="158">KIỂM</text></g></svg>
@@ -83,6 +84,10 @@ footer{background:#fff;border-top:1px solid var(--vien);padding:20px 0;color:var
 <section id="hanh-trinh"><div class="w"><h2>Hành trình lớp 1 đến lớp 5</h2>
 <p>Học sinh không cần tài khoản, không cần dùng công cụ AI. Trò chơi chạy ngay trên trang, dữ liệu trong trò là giả lập.</p>
 <div class="lops" id="lops"></div><div class="bais" id="bais"></div></div></section>
+
+<section id="sach"><div class="w"><h2>Sách lật và tải về</h2>
+<p>Mỗi lớp một quyển 13 trang khổ A5: tranh tình huống, bài làm bằng bút chì, hộ chiếu và đáp án cho người lớn. Bản PDF để in, bản HTML mở được khi không có mạng.</p>
+<div class="lops" id="tu"></div></div></section>
 
 <section><div class="w hai">
 <div class="the"><h2>Hộ chiếu La Bàn</h2><p>Làm đúng hết trò chơi của một bài, em được một con dấu. Đủ 4 dấu của một lớp thì in được giấy khen. Dấu chỉ lưu trên máy này.</p>
@@ -190,6 +195,7 @@ $('in').onclick=()=>{const thieu=lop.bai.filter((x,i)=>!dau.includes(lop.so+'-'+
  if(thieu){$('bao').textContent=`Còn ${thieu} bài chưa có dấu.`;return}if(!t){$('bao').textContent='Em gõ tên rồi bấm in.';$('ten').focus();return}
  $('bao').textContent='';const g=$('giay');g.innerHTML='<h2>GIẤY KHEN HÀNH TRÌNH LA BÀN AI</h2><p>Khen em</p><p class="ten"></p><p></p><p>thayhanhtieuhoc</p>';g.querySelector('.ten').textContent=t;g.children[3].textContent=`đã hoàn thành 4 bài lớp ${lop.so}: ${lop.ten} – ${lop.cau}.`;print()};
 $('xoa').onclick=()=>{if(confirm('Xoá hết con dấu trên máy này?')){dau=[];luu();ve()}};
+$('tu').replaceChildren(...LOP.map(l=>{const t=`sach/La-Ban-AI-lop-${l.so}`,d=el('div','the lo',`<small>Sách lớp</small><b>${l.so}</b>${l.ten}<p class="tai"><a class="nut c" href="${t}.html">Đọc sách</a><a class="nut" href="${t}.pdf" download>Tải PDF</a><a class="nut" href="${t}.html" download>Tải HTML</a></p>`);d.style.setProperty('--m',l.mau);return d}));
 function theoLink(){const m=location.hash.match(/^#lop-([1-5])$/);if(m){lop=LOP[m[1]-1];ve();$('hanh-trinh').scrollIntoView()}}
-addEventListener('hashchange',theoLink);ve();theoLink();
+addEventListener('hashchange',theoLink);ve();theoLink();if(location.hash=='#sach')$('sach').scrollIntoView();
 </script></body></html>
