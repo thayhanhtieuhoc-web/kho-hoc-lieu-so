@@ -130,15 +130,6 @@
   .tool-btn:hover{background:#fff}
   .tool-btn[aria-pressed="true"]{background:var(--gold); color:#2d2118}
   .tool-btn .ic{font-size:1.1rem; line-height:1}
-  body.wide .wrap{max-width:min(1180px, 96vw)}
-  body.wide .page{min-height:calc(100vh - 230px); padding:34px 46px 28px}
-  body.wide .page p{font-size:1.32rem}
-  body.wide .page .big{font-size:1.42rem}
-  body.wide .page h2{font-size:clamp(2.2rem,4vw,3rem)}
-  body.wide .page figure img{max-height:52vh; width:auto; max-width:100%; margin:0 auto; display:block}
-  body.wide .intro p, body.wide .hint{display:none}
-  body.wide .intro{padding-bottom:4px}
-  body.wide .intro h1{font-size:clamp(1.8rem,3.4vw,2.6rem)}
   @media (max-width:520px){ .tool-btn .tx{display:none} .tool-btn{padding:8px 12px} }
   .page{
     background:linear-gradient(180deg, var(--paper) 0%, var(--paper-2) 100%);
@@ -304,11 +295,130 @@
     .wish-grid{grid-template-columns:1fr 1fr}
     .nav-btn{padding:12px 16px; font-size:1rem}
   }
+
+  /* ================= CO GỌN: TRỌN MỘT MÀN HÌNH ================= */
+  html,body{height:100%}
+  body{padding:8px 12px calc(8px + env(safe-area-inset-bottom, 0px)); overflow:hidden}
+  .wrap{max-width:min(1120px, 96vw); height:100%; display:flex; flex-direction:column}
+  body.wide .wrap{max-width:98vw}
+  .intro{padding:2px 220px 6px; display:flex; align-items:center; justify-content:center; gap:6px 18px; flex-wrap:wrap; flex:none}
+  .intro .for, .intro p, .hint, .restart-row{display:none}
+  .intro h1{font-size:clamp(1.35rem, 3.2vh + .5rem, 2.1rem); margin:0}
+  .star-bank{margin:0}
+  .book-stage{flex:1 1 auto; min-height:0; margin-top:4px; display:flex}
+  .book{flex:1; display:flex; min-height:0; padding:8px 8px 8px 16px}
+  .page-viewport{flex:1; min-height:0; display:flex}
+  .page-viewport > .page{flex:1}
+  .page{
+    min-height:0 !important; height:100%; overflow-y:auto; overscroll-behavior:contain;
+    padding:clamp(12px,2.1vh,24px) clamp(58px,6vw,78px);
+    scrollbar-width:thin; scrollbar-color:var(--gold) transparent;
+  }
+  .leaf{bottom:auto}
+  .page p{font-size:clamp(.92rem, 1.15vh + .6rem, 1.16rem); line-height:1.55; margin:0 0 .55em}
+  .page .big{font-size:clamp(1.02rem, 1.4vh + .66rem, 1.3rem)}
+  .page h2{font-size:clamp(1.4rem, 3vh + .55rem, 2.3rem); margin:0 0 .4em}
+  .page-num{margin-bottom:.6em}
+  .callout{padding:10px 14px; margin:4px 0 10px}
+  .callout p{font-size:clamp(.92rem, 1.1vh + .6rem, 1.1rem)}
+  .word-chips{margin:2px 0 10px}
+  .lucky-star{padding:8px 16px; font-size:.95rem}
+  .page figure{margin:0 0 10px}
+  .page figure img{max-height:34vh; width:auto; max-width:100%; margin:0 auto; object-fit:cover}
+  .page figcaption{margin-top:5px}
+  .cover-meta{padding:8px 14px; margin-top:10px}
+  .wish{min-height:0; padding:10px}
+  .quiz-q{margin:0 0 10px}
+  .quiz-opt{padding:8px 12px}
+
+  /* màn hình ngang đủ rộng: ảnh một bên, chữ một bên */
+  @media (min-width:760px) and (min-aspect-ratio:1/1){
+    .page.has-fig{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.08fr); column-gap:clamp(18px,2.6vw,34px); align-content:center}
+    .page.has-fig > *{grid-column:2}
+    .page.has-fig > figure{grid-column:1; grid-row:1 / span 30; align-self:center; margin:0}
+    .page.has-fig figure img{max-height:calc(100svh - 230px); width:100%; height:auto}
+    .page.has-fig .lucky-star{justify-self:start}
+    .page .cover-page{display:grid !important; grid-template-columns:minmax(0,1.08fr) minmax(0,1fr); column-gap:clamp(18px,2.6vw,34px); align-content:center; text-align:center}
+    .cover-page > *{grid-column:2}
+    .cover-page > figure{grid-column:1; grid-row:1 / span 30; align-self:center; margin:0}
+    .cover-page figure img{max-height:calc(100svh - 230px); width:100%; height:auto}
+    .cover-page .page-num{justify-self:center}
+    #quizBox{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px}
+    .wish-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+  }
+
+  /* nút lật ngay trên trang sách */
+  .page-arrow{
+    position:absolute; top:50%; z-index:6; transform:translateY(-50%);
+    width:clamp(42px,5vw,56px); height:clamp(42px,5vw,56px); min-height:0; border-radius:50%;
+    border:2px solid var(--gold); background:rgba(255,255,255,.92); color:var(--red-dark);
+    font-size:clamp(1.3rem,2.4vw,1.75rem); font-weight:800; line-height:1;
+    display:flex; align-items:center; justify-content:center; padding:0;
+    box-shadow:0 4px 12px rgba(0,0,0,.28); transition:transform .12s, background .12s, opacity .2s;
+  }
+  .page-arrow.prev{left:24px} .page-arrow.next{right:12px}
+  .page-arrow:hover{background:var(--gold); color:#2d2118}
+  .page-arrow:active{transform:translateY(-50%) scale(.92)}
+  .page-arrow:disabled{opacity:0; pointer-events:none}
+
+  /* thanh dưới gọn một hàng */
+  .controls{margin-top:8px; flex:none}
+  .progress-track{height:6px}
+  .nav-row{margin-top:8px}
+  .nav-btn{min-height:44px; padding:8px 18px; font-size:1rem}
+  .nav-mid{display:flex; align-items:center; gap:6px; flex-wrap:wrap; justify-content:center; min-width:0}
+  .page-count{font-size:.98rem}
+  .dots{margin:0; gap:0}
+  .dot{width:26px; height:34px; min-height:34px}
+  .dot i{width:9px; height:9px}
+
+  @media (max-width:759px), (max-aspect-ratio:1/1){
+    .intro{padding:2px 4px 6px; justify-content:flex-start}
+    .page{padding:14px 16px 56px}
+    .page-arrow{top:auto; bottom:10px; transform:none; width:42px; height:42px}
+    .page-arrow:active{transform:scale(.92)}
+    .page-arrow.prev{left:22px} .page-arrow.next{right:14px}
+    .dots{display:none}
+    .nav-btn{padding:8px 12px; font-size:.92rem}
+  }
+  @media (max-width:520px){ .tools{top:6px; right:6px} .intro h1{font-size:1.25rem} .intro{padding-right:150px} .star-bank > span:first-child{display:none} }
+
+  /* ================= LÒ XO GÁY SÁCH ================= */
+  .book{position:relative; padding-left:26px}
+  .book::before{display:none}
+  .spiral{
+    position:absolute; z-index:8; pointer-events:none;
+    left:-12px; top:14px; bottom:14px; width:44px;
+    background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%2744%27%20height%3D%2728%27%3E%3Cdefs%3E%3ClinearGradient%20id%3D%27m%27%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%270%27%20y2%3D%271%27%3E%3Cstop%20offset%3D%270%27%20stop-color%3D%27%23ffffff%27/%3E%3Cstop%20offset%3D%27.4%27%20stop-color%3D%27%23c9ced6%27/%3E%3Cstop%20offset%3D%271%27%20stop-color%3D%27%236f757e%27/%3E%3C/linearGradient%3E%3CradialGradient%20id%3D%27h%27%20cx%3D%27.4%27%20cy%3D%27.4%27%20r%3D%27.7%27%3E%3Cstop%20offset%3D%270%27%20stop-color%3D%27%231a120b%27/%3E%3Cstop%20offset%3D%271%27%20stop-color%3D%27%234a3524%27/%3E%3C/radialGradient%3E%3C/defs%3E%3Ccircle%20cx%3D%2731%27%20cy%3D%2715%27%20r%3D%274.2%27%20fill%3D%27url%28%23h%29%27/%3E%3Cpath%20d%3D%27M31%2015%20C31%203%207%202%206%2013%27%20fill%3D%27none%27%20stroke%3D%27%23000%27%20stroke-opacity%3D%27.28%27%20stroke-width%3D%275.5%27%20stroke-linecap%3D%27round%27%20transform%3D%27translate%281.5%202.5%29%27/%3E%3Cpath%20d%3D%27M31%2015%20C31%203%207%202%206%2013%27%20fill%3D%27none%27%20stroke%3D%27url%28%23m%29%27%20stroke-width%3D%274.4%27%20stroke-linecap%3D%27round%27/%3E%3Cpath%20d%3D%27M28%209%20C24%205%2012%205%209%2010%27%20fill%3D%27none%27%20stroke%3D%27%23fff%27%20stroke-opacity%3D%27.85%27%20stroke-width%3D%271.2%27%20stroke-linecap%3D%27round%27/%3E%3C/svg%3E") repeat-y center top / 44px 28px;
+    filter:drop-shadow(1px 2px 1.5px rgba(0,0,0,.35));
+  }
+  /* chữ không bị nút che */
+  .page{padding-left:clamp(76px, 5vw + 26px, 104px); padding-right:clamp(66px, 4vw + 20px, 92px)}
+  .page > *{zoom:var(--z,1)}
+  .page-arrow.prev{left:34px}
+  .page-arrow.next{right:10px}
+  /* gợi ý còn chữ bên dưới */
+  .more{
+    position:absolute; left:50%; bottom:8px; transform:translateX(-50%); z-index:5;
+    background:var(--pine); color:#fff; font-weight:700; font-size:.85rem;
+    border-radius:999px; padding:5px 14px; box-shadow:0 3px 10px rgba(0,0,0,.3);
+    pointer-events:none; opacity:0; transition:opacity .2s; white-space:nowrap;
+  }
+  .more.show{opacity:.95; animation:moreBob 1.4s ease-in-out infinite}
+  @keyframes moreBob{0%,100%{transform:translate(-50%,0)} 50%{transform:translate(-50%,4px)}}
+  @media (max-width:759px), (max-aspect-ratio:1/1){
+    .book{padding:8px 8px 60px 26px}
+    .page{padding:14px 14px 16px 30px}
+    .page-arrow, .page-arrow.prev, .page-arrow.next{top:auto; bottom:9px; transform:none; width:44px; height:44px}
+    .page-arrow.prev{left:30px} .page-arrow.next{right:10px}
+    .more{bottom:18px}
+  }
 </style>
 </head>
 <body>
 <canvas id="snow" aria-hidden="true"></canvas>
 <div class="tools">
+  <button class="tool-btn" id="restartTop" type="button" title="Đọc lại từ đầu"><span class="ic">↺</span><span class="tx">Từ đầu</span></button>
   <button class="tool-btn" id="soundBtn" type="button" aria-pressed="false" title="Bật / tắt tiếng lật trang (phím M)"><span class="ic">🔊</span><span class="tx">Âm thanh</span></button>
   <button class="tool-btn" id="fullBtn" type="button" aria-pressed="false" title="Mở rộng toàn màn hình (phím F)"><span class="ic">⛶</span><span class="tx">Mở rộng</span></button>
 </div>
@@ -326,9 +436,13 @@
 
   <div class="book-stage">
     <div class="book">
+      <div class="spiral" aria-hidden="true"></div>
+      <div class="more" id="moreHint" aria-hidden="true">⌄ Kéo xuống đọc tiếp</div>
+      <button class="page-arrow prev" id="arrPrev" type="button" aria-label="Lật về trang trước" title="Trang trước (phím ←)">‹</button>
       <div class="page-viewport">
         <article class="page" id="pageEl" aria-live="polite"></article>
       </div>
+      <button class="page-arrow next" id="arrNext" type="button" aria-label="Lật sang trang sau" title="Trang sau (phím →)">›</button>
     </div>
   </div>
 
@@ -338,10 +452,12 @@
     </div>
     <div class="nav-row">
       <button class="nav-btn prev" id="prevBtn" type="button">← Trang trước</button>
-      <span class="page-count" id="pageCount">Trang 1 / 9</span>
+      <div class="nav-mid">
+        <span class="page-count" id="pageCount">Trang 1 / 9</span>
+        <div class="dots" id="dots" role="navigation" aria-label="Chọn trang"></div>
+      </div>
       <button class="nav-btn next" id="nextBtn" type="button">Trang sau →</button>
     </div>
-    <div class="dots" id="dots" role="navigation" aria-label="Chọn trang"></div>
     <p class="hint">Em có thể bấm nút, bấm vào chấm tròn, vuốt sang trái / phải hoặc dùng phím mũi tên để lật trang. Bấm «Mở rộng» (phím F) để chiếu toàn màn hình.</p>
     <div class="restart-row">
       <button class="restart" id="restartBtn" type="button">↺ Đọc lại từ đầu</button>
@@ -660,6 +776,12 @@
     }
 
     if (p.quiz){ buildQuiz(); }
+    pageEl.classList.toggle("has-fig", !!pageEl.querySelector(":scope > figure"));
+    pageEl.scrollTop = 0;
+    pageEl.querySelectorAll("img").forEach(function(im){ if (!im.complete) im.addEventListener("load", fitSoon); });
+    if (typeof fit === "function") fit();
+    document.getElementById("arrPrev").disabled = current===0;
+    document.getElementById("arrNext").disabled = current===total-1;
 
     prevBtn.disabled = current===0;
     nextBtn.disabled = current===total-1;
@@ -670,7 +792,7 @@
     progressBar.setAttribute("aria-valuemax", total);
     var dots = dotsBox.querySelectorAll(".dot");
     dots.forEach(function(d,di){ d.classList.toggle("on", di===current); });
-    window.scrollTo({top:0, behavior:"smooth"});
+
   }
 
   /* ---------- ÂM THANH LẬT TRANG (tự tạo, không cần tệp) ---------- */
@@ -731,6 +853,7 @@
     fullBtn.querySelector(".ic").textContent = on ? "🗗" : "⛶";
     fullBtn.querySelector(".tx").textContent = on ? "Thu nhỏ" : "Mở rộng";
     fullBtn.setAttribute("aria-pressed", on ? "true" : "false");
+    if (typeof fitSoon === "function") fitSoon();
     fullBtn.title = on ? "Thu nhỏ lại (phím F hoặc Esc)" : "Mở rộng toàn màn hình (phím F)";
   }
   function toggleFull(){
@@ -757,6 +880,27 @@
   document.addEventListener("fullscreenchange", onFsChange);
   document.addEventListener("webkitfullscreenchange", onFsChange);
 
+
+  /* ---------- TỰ CO CHỮ CHO VỪA TRANG ---------- */
+  var moreHint = document.getElementById("moreHint");
+  function narrow(){ return window.innerWidth < 760 || window.innerWidth <= window.innerHeight; }
+  function updateMore(){
+    var left = pageEl.scrollHeight - pageEl.clientHeight - pageEl.scrollTop;
+    moreHint.classList.toggle("show", left > 6);
+  }
+  function fit(){
+    var z = 1, minZ = narrow() ? 0.82 : 0.62;
+    pageEl.style.setProperty("--z", 1);
+    while (pageEl.scrollHeight > pageEl.clientHeight + 1 && z > minZ){
+      z = Math.round((z - 0.03)*100)/100;
+      pageEl.style.setProperty("--z", z);
+    }
+    updateMore();
+  }
+  function fitSoon(){ requestAnimationFrame(function(){ fit(); setTimeout(fit, 120); }); }
+  pageEl.addEventListener("scroll", updateMore, {passive:true});
+  pageEl.addEventListener("click", function(){ setTimeout(fit, 30); });
+  window.addEventListener("resize", fitSoon);
   /* ---------- LẬT TRANG 3D ---------- */
   var viewport = pageEl.parentNode;
   function makeLeaf(cls){
@@ -797,6 +941,9 @@
   }
 
   prevBtn.addEventListener("click",function(){ goTo(current-1,"prev"); });
+  document.getElementById("arrPrev").addEventListener("click",function(){ goTo(current-1,"prev"); });
+  document.getElementById("arrNext").addEventListener("click",function(){ goTo(current+1,"next"); });
+  document.getElementById("restartTop").addEventListener("click",function(){ if (current!==0) goTo(0,"prev"); });
   nextBtn.addEventListener("click",function(){ goTo(current+1,"next"); });
   document.getElementById("restartBtn").addEventListener("click",function(){
     if (current!==0) goTo(0,"prev");
