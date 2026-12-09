@@ -88,7 +88,58 @@
     border-radius:4px; background:repeating-linear-gradient(180deg, var(--gold) 0 10px, transparent 10px 22px);
     opacity:.85;
   }
-  .page-viewport{overflow:hidden; border-radius:10px 18px 18px 10px}
+  .page-viewport{position:relative; overflow:hidden; border-radius:10px 18px 18px 10px; transform-style:preserve-3d}
+  .page-viewport.turning{overflow:visible}
+  .leaf{
+    position:absolute; left:0; top:0; right:0; z-index:3; overflow:hidden;
+    transform-origin:left center; transform-style:preserve-3d;
+    backface-visibility:hidden; -webkit-backface-visibility:hidden;
+    pointer-events:none; border-radius:10px 18px 18px 10px;
+    box-shadow:0 0 0 rgba(0,0,0,0);
+  }
+  .leaf.under{z-index:2}
+  .leaf::after{
+    content:""; position:absolute; inset:0; pointer-events:none; opacity:0;
+    background:linear-gradient(90deg, rgba(0,0,0,.05) 0%, rgba(0,0,0,0) 35%, rgba(0,0,0,.28) 100%);
+  }
+  .leaf.go-next{animation:leafNext .72s cubic-bezier(.45,.05,.35,1) forwards}
+  .leaf.go-next::after{animation:leafShade .72s ease forwards}
+  .leaf.go-prev{animation:leafPrev .72s cubic-bezier(.45,.05,.35,1) forwards}
+  .leaf.go-prev::after{animation:leafShadeIn .72s ease forwards}
+  @keyframes leafNext{
+    0%{transform:perspective(2200px) rotateY(0deg); box-shadow:0 0 0 rgba(0,0,0,0)}
+    60%{box-shadow:-30px 0 40px rgba(0,0,0,.35)}
+    100%{transform:perspective(2200px) rotateY(-178deg); box-shadow:0 0 0 rgba(0,0,0,0)}
+  }
+  @keyframes leafPrev{
+    0%{transform:perspective(2200px) rotateY(-178deg); box-shadow:0 0 0 rgba(0,0,0,0)}
+    40%{box-shadow:-30px 0 40px rgba(0,0,0,.35)}
+    100%{transform:perspective(2200px) rotateY(0deg); box-shadow:0 0 0 rgba(0,0,0,0)}
+  }
+  @keyframes leafShade{0%{opacity:0} 70%{opacity:1} 100%{opacity:1}}
+  @keyframes leafShadeIn{0%{opacity:1} 100%{opacity:0}}
+
+  .tools{position:fixed; top:12px; right:12px; z-index:20; display:flex; gap:8px}
+  .tool-btn{
+    display:inline-flex; align-items:center; gap:6px;
+    font-family:"QS",sans-serif; font-weight:700; font-size:.95rem;
+    background:rgba(255,255,255,.95); color:var(--pine);
+    border:2px solid var(--gold); border-radius:999px; padding:8px 16px; min-height:44px;
+    box-shadow:0 4px 12px rgba(0,0,0,.25);
+  }
+  .tool-btn:hover{background:#fff}
+  .tool-btn[aria-pressed="true"]{background:var(--gold); color:#2d2118}
+  .tool-btn .ic{font-size:1.1rem; line-height:1}
+  body.wide .wrap{max-width:min(1180px, 96vw)}
+  body.wide .page{min-height:calc(100vh - 230px); padding:34px 46px 28px}
+  body.wide .page p{font-size:1.32rem}
+  body.wide .page .big{font-size:1.42rem}
+  body.wide .page h2{font-size:clamp(2.2rem,4vw,3rem)}
+  body.wide .page figure img{max-height:52vh; width:auto; max-width:100%; margin:0 auto; display:block}
+  body.wide .intro p, body.wide .hint{display:none}
+  body.wide .intro{padding-bottom:4px}
+  body.wide .intro h1{font-size:clamp(1.8rem,3.4vw,2.6rem)}
+  @media (max-width:520px){ .tool-btn .tx{display:none} .tool-btn{padding:8px 12px} }
   .page{
     background:linear-gradient(180deg, var(--paper) 0%, var(--paper-2) 100%);
     color:var(--ink);
@@ -257,6 +308,10 @@
 </head>
 <body>
 <canvas id="snow" aria-hidden="true"></canvas>
+<div class="tools">
+  <button class="tool-btn" id="soundBtn" type="button" aria-pressed="false" title="Bật / tắt tiếng lật trang (phím M)"><span class="ic">🔊</span><span class="tx">Âm thanh</span></button>
+  <button class="tool-btn" id="fullBtn" type="button" aria-pressed="false" title="Mở rộng toàn màn hình (phím F)"><span class="ic">⛶</span><span class="tx">Mở rộng</span></button>
+</div>
 
 <div class="wrap">
   <header class="intro">
@@ -287,7 +342,7 @@
       <button class="nav-btn next" id="nextBtn" type="button">Trang sau →</button>
     </div>
     <div class="dots" id="dots" role="navigation" aria-label="Chọn trang"></div>
-    <p class="hint">Em có thể bấm nút, bấm vào chấm tròn, vuốt sang trái / phải hoặc dùng phím mũi tên để lật trang.</p>
+    <p class="hint">Em có thể bấm nút, bấm vào chấm tròn, vuốt sang trái / phải hoặc dùng phím mũi tên để lật trang. Bấm «Mở rộng» (phím F) để chiếu toàn màn hình.</p>
     <div class="restart-row">
       <button class="restart" id="restartBtn" type="button">↺ Đọc lại từ đầu</button>
     </div>
@@ -618,21 +673,127 @@
     window.scrollTo({top:0, behavior:"smooth"});
   }
 
+  /* ---------- ÂM THANH LẬT TRANG (tự tạo, không cần tệp) ---------- */
+  var soundOn = true, actx = null, noiseBuf = null;
+  function ac(){
+    if (!actx){
+      var C = window.AudioContext || window.webkitAudioContext; if (!C) return null;
+      actx = new C();
+      var len = Math.floor(actx.sampleRate*0.9);
+      noiseBuf = actx.createBuffer(1, len, actx.sampleRate);
+      var d = noiseBuf.getChannelData(0), last=0;
+      for (var i=0;i<len;i++){ var w=Math.random()*2-1; last = last*0.6 + w*0.4; d[i]=last; }
+    }
+    if (actx.state==="suspended") actx.resume();
+    return actx;
+  }
+  function flipSound(){
+    if (!soundOn) return;
+    try{
+      var a = ac(); if (!a) return;
+      var t = a.currentTime;
+      /* tiếng giấy sột soạt: nhiễu qua bộ lọc, quét tần số */
+      var src = a.createBufferSource(); src.buffer = noiseBuf; src.playbackRate.value = 0.9+Math.random()*0.2;
+      var bp = a.createBiquadFilter(); bp.type="bandpass"; bp.Q.value=0.9;
+      bp.frequency.setValueAtTime(900,t); bp.frequency.exponentialRampToValueAtTime(3800,t+0.22); bp.frequency.exponentialRampToValueAtTime(1400,t+0.55);
+      var hp = a.createBiquadFilter(); hp.type="highpass"; hp.frequency.value=350;
+      var g = a.createGain();
+      g.gain.setValueAtTime(0.0001,t);
+      g.gain.exponentialRampToValueAtTime(0.55,t+0.05);
+      g.gain.exponentialRampToValueAtTime(0.22,t+0.25);
+      g.gain.exponentialRampToValueAtTime(0.45,t+0.42);
+      g.gain.exponentialRampToValueAtTime(0.0001,t+0.68);
+      src.connect(bp); bp.connect(hp); hp.connect(g); g.connect(a.destination);
+      src.start(t); src.stop(t+0.72);
+      /* tiếng trang giấy chạm nhẹ khi đặt xuống */
+      var o = a.createOscillator(), og = a.createGain();
+      o.type="sine"; o.frequency.setValueAtTime(140,t+0.6); o.frequency.exponentialRampToValueAtTime(70,t+0.72);
+      og.gain.setValueAtTime(0.0001,t+0.6); og.gain.exponentialRampToValueAtTime(0.18,t+0.62); og.gain.exponentialRampToValueAtTime(0.0001,t+0.75);
+      o.connect(og); og.connect(a.destination); o.start(t+0.6); o.stop(t+0.78);
+    }catch(e){}
+  }
+  var soundBtn = document.getElementById("soundBtn");
+  function setSound(on){
+    soundOn = on;
+    soundBtn.querySelector(".ic").textContent = on ? "🔊" : "🔇";
+    soundBtn.querySelector(".tx").textContent = on ? "Âm thanh" : "Đã tắt tiếng";
+    soundBtn.setAttribute("aria-pressed", on ? "false" : "true");
+  }
+  soundBtn.addEventListener("click", function(){ setSound(!soundOn); if (soundOn) flipSound(); });
+
+  /* ---------- MỞ RỘNG TOÀN MÀN HÌNH ---------- */
+  var fullBtn = document.getElementById("fullBtn");
+  var wasFs = false;
+  function isFull(){ return !!(document.fullscreenElement || document.webkitFullscreenElement); }
+  function syncFull(){
+    var on = document.body.classList.contains("wide-only");
+    document.body.classList.toggle("wide", on);
+    fullBtn.querySelector(".ic").textContent = on ? "🗗" : "⛶";
+    fullBtn.querySelector(".tx").textContent = on ? "Thu nhỏ" : "Mở rộng";
+    fullBtn.setAttribute("aria-pressed", on ? "true" : "false");
+    fullBtn.title = on ? "Thu nhỏ lại (phím F hoặc Esc)" : "Mở rộng toàn màn hình (phím F)";
+  }
+  function toggleFull(){
+    var el = document.documentElement;
+    if (document.body.classList.contains("wide-only")){
+      document.body.classList.remove("wide-only");
+      if (isFull()) try{ (document.exitFullscreen || document.webkitExitFullscreen).call(document); }catch(e){}
+    } else {
+      /* phóng to sách ngay; máy cho phép thì vào toàn màn hình */
+      document.body.classList.add("wide-only");
+      try{
+        var f = el.requestFullscreen || el.webkitRequestFullscreen;
+        if (f){ var r = f.call(el); if (r && r.catch) r.catch(function(){}); }
+      }catch(e){}
+    }
+    syncFull();
+  }
+  function onFsChange(){
+    if (isFull()){ wasFs = true; }
+    else if (wasFs){ wasFs = false; document.body.classList.remove("wide-only"); }  /* bấm Esc thoát */
+    syncFull();
+  }
+  fullBtn.addEventListener("click", toggleFull);
+  document.addEventListener("fullscreenchange", onFsChange);
+  document.addEventListener("webkitfullscreenchange", onFsChange);
+
+  /* ---------- LẬT TRANG 3D ---------- */
+  var viewport = pageEl.parentNode;
+  function makeLeaf(cls){
+    var leaf = pageEl.cloneNode(true);
+    leaf.removeAttribute("id"); leaf.removeAttribute("aria-live");
+    leaf.setAttribute("aria-hidden","true");
+    leaf.querySelectorAll("[id]").forEach(function(n){ n.removeAttribute("id"); });
+    leaf.classList.remove("flip-next","flip-prev");
+    leaf.classList.add("leaf"); if (cls) leaf.classList.add(cls);
+    leaf.style.height = pageEl.offsetHeight + "px";
+    leaf.scrollTop = 0;
+    return leaf;
+  }
   var animating=false;
   function goTo(idx, dir){
     if (idx<0 || idx>=total || idx===current || animating) return;
     animating=true;
-    pageEl.classList.remove("flip-next","flip-prev");
-    void pageEl.offsetWidth;
-    pageEl.classList.add(dir==="prev" ? "flip-prev" : "flip-next");
+    flipSound();
+    viewport.classList.add("turning");
+    var leaves=[];
+    if (dir==="prev"){
+      var under = makeLeaf("under");          /* trang đang đọc nằm dưới */
+      current=idx; render();
+      var top = makeLeaf("go-prev");          /* trang trước lật ngược về */
+      viewport.appendChild(under); viewport.appendChild(top);
+      leaves=[under, top];
+    } else {
+      var leaf = makeLeaf("go-next");         /* trang đang đọc lật sang trái */
+      current=idx; render();
+      viewport.appendChild(leaf);
+      leaves=[leaf];
+    }
     setTimeout(function(){
-      current=idx;
-      render();
-    }, 240);
-    setTimeout(function(){
-      pageEl.classList.remove("flip-next","flip-prev");
+      leaves.forEach(function(l){ l.remove(); });
+      viewport.classList.remove("turning");
       animating=false;
-    }, 540);
+    }, 760);
   }
 
   prevBtn.addEventListener("click",function(){ goTo(current-1,"prev"); });
@@ -642,6 +803,10 @@
   });
 
   document.addEventListener("keydown",function(e){
+    var tag = (e.target && e.target.tagName) || "";
+    if (tag==="INPUT" || tag==="TEXTAREA") return;
+    if (e.key==="f" || e.key==="F"){ toggleFull(); return; }
+    if (e.key==="m" || e.key==="M"){ setSound(!soundOn); return; }
     if (e.key==="ArrowRight") goTo(current+1,"next");
     if (e.key==="ArrowLeft") goTo(current-1,"prev");
   });
