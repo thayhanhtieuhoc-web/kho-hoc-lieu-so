@@ -449,6 +449,11 @@ addEventListener('hashchange',che);['tim','lLoai','lMon','lNam'].forEach(k=>$(k)
   $('tcm-tr').innerHTML=`<p>${v.trang} ${v.album?'ảnh':'trang'} · cuộn xuống để xem tiếp</p>`+Array.from({length:v.trang},(_,i)=>`<img src="${E(v.anh+(i+1))}.jpg" alt="${E(v.ten)}, ${v.album?'ảnh':'trang'} ${i+1}" loading="${i<2?'eager':'lazy'}">`).join('');
   X.showModal();$('tcm-tr').scrollTop=0});
  $('tcm-muc').addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;e.preventDefault();const t=$(a.hash.slice(1));if(t)scrollTo(0,t.getBoundingClientRect().top+scrollY-$('thanh').offsetHeight-12)})})();
+/* ---- Podcast ---- */
+(()=>{const P=JSON.parse($('pod-dl').textContent).tap.filter(t=>t.hien!==false&&(t.tep||t.link));
+ const u=s=>new URL(s,location.href).href;
+ $('pod-ds').innerHTML=P.length?P.sort((a,b)=>(b.ngay||'').localeCompare(a.ngay||'')).map(t=>`<article class="pod-t"><small>${E([t.mon,t.lop,t.thoiluong,t.ngay&&t.ngay.split('-').reverse().join('/')].filter(Boolean).join(' · '))}</small><h3>${E(t.ten)}</h3>${t.mota?`<p>${E(t.mota)}</p>`:''}${t.tep?(/\.(mp4|webm)$/i.test(t.tep)?`<video controls preload="metadata" playsinline src="${E(t.tep)}"></video>`:`<audio controls preload="none" src="${E(t.tep)}"></audio>`):''}${t.link?`<a href="${E(u(t.link))}" target="_blank" rel="noopener">Nghe ở kênh phát ↗</a>`:''}</article>`).join(''):'<div class="pod-trong">Tập podcast đầu tiên sắp ra mắt. Thầy cô quay lại sau nhé.</div>';
+})();
 /* ---- Báo cáo ---- */
 const dsBC=()=>loc().filter(congKhai).sort((a,b)=>a.ma.localeCompare(b.ma,'vi',{numeric:true}));
 const COT=['TT','Mã','Tên học liệu','Loại','Môn, lớp','Ngày','Link','Mã QR'];
