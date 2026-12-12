@@ -671,7 +671,7 @@ g('tuan-kb').addEventListener('click',e=>{const b=e.target.closest('[data-kb]');
 (function(){
 const g=id=>document.getElementById(id);
 const x=s=>String(s||'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-const nb=["MC266", "MC265", "MC264"],gdn=[];
+const nb=["MC77", "MC69", "MC68"],gdn=[];
 const ds=nb.map(ma=>hienDs().find(m=>m.ma===ma)).filter(m=>m&&/^https?:/.test(m.link)).slice(0,3);
 if(ds.length){g('nb-l').innerHTML=ds.map(m=>'<a href="'+x(m.link)+'" target="_blank" rel="noopener"><span>'+(m.anh?'<img alt="" src="'+x(m.anh)+'">':x(m.loai))+'</span><b>'+x(m.ten)+'</b><small>'+x([m.loai,m.lop].filter(Boolean).join(' · '))+'</small></a>').join('');g('nb').hidden=false}
 g('gdn-l').innerHTML=gdn.length?gdn.map(l=>'<figure><blockquote>'+x(l.nd)+'</blockquote><figcaption>'+x([l.ten||'Một đồng nghiệp',l.dv].filter(Boolean).join(' · '))+'</figcaption></figure>').join(''):'<p class="gdn-trong">Góc này dành cho lời nhắn của thầy cô. Gửi góp ý, tích ô «đồng ý đăng», thầy Hạnh sẽ đưa lời của thầy cô lên đây.</p>';
