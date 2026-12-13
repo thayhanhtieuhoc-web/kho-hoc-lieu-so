@@ -2015,6 +2015,12 @@ const ban = H("div", "", stage); ban.id = "nc-ban"; ban.setAttribute("aria-hidde
 ban.innerHTML = NC.svg ? NC.svg + `<b>${esc(NC.ten)}<\/b>` : `<svg viewBox="0 0 120 124"><path d="M14 22h92" stroke="#1B2566" stroke-width="6" stroke-linecap="round"/><path d="M60 22v16" stroke="#1B2566" stroke-width="6"/><path d="M4 30q10 14 20 0zM96 30q10 14 20 0z" fill="#FFC53D" stroke="#1B2566" stroke-width="3"/><rect x="24" y="36" width="72" height="72" rx="30" fill="#4FB7E8" stroke="#1B2566" stroke-width="4"/><circle cx="46" cy="62" r="9" fill="#fff"/><circle cx="74" cy="62" r="9" fill="#fff"/><circle cx="48" cy="63" r="4.5" fill="#1B2566"/><circle cx="72" cy="63" r="4.5" fill="#1B2566"/><ellipse class="mieng" cx="60" cy="84" rx="11" ry="7" fill="#8A1F33"/><circle cx="36" cy="80" r="5" fill="#FF8FA3"/><circle cx="84" cy="80" r="5" fill="#FF8FA3"/><path d="M42 108v10M78 108v10" stroke="#1B2566" stroke-width="8" stroke-linecap="round"/><\/svg><b>${esc(NC.ten)}<\/b>`;
 const phuCu = datPhuDe; datPhuDe = s => { phuCu(s); const la = !!s && CUA_BAN.has(gon(s)); ban.classList.toggle("hien", la); phude.style.paddingLeft = la ? "13cqw" : ""; };
 
+/* trang sách: cảnh đọc hiện đúng phần SGK (cắt từ sách thầy đã nạp) */
+document.head.insertAdjacentHTML("beforeend", `<style>.nc-sach{position:absolute;inset:1.5% 2%;margin:0;z-index:5;background:#fff;border-radius:1.2cqw;box-shadow:0 .6cqw 2cqw rgba(0,0,0,.28);display:flex;flex-direction:column;align-items:center;padding:1cqw;box-sizing:border-box}
+#lop .nc-sach img{flex:1;min-height:0;width:100%;object-fit:contain} .nc-sach figcaption{font:700 1.5cqw var(--f-hien);color:#1B2566;margin-top:.5cqw}<\/style>`);
+if (NC.sach){ const goc = DUNG["trinh-bay"]; DUNG["trinh-bay"] = function(c){ const r = goc.apply(this, arguments), t = NC.sach[c.ten];
+  if (t){ const f = H("figure", "nc-sach", lop); f.innerHTML = `<img src="${t.anh}" alt="${esc(c.ten)}"><figcaption>${esc(t.nguon)}<\/figcaption>`; } return r; }; }
+
 /* chuyển cảnh: mỗi cảnh một kiểu */
 const KIEU = [[{transform: "scale(1.12)", opacity: 0}], [{transform: "translateX(7%)", opacity: 0}], [{clipPath: "circle(0% at 50% 50%)"}], [{transform: "translateY(9%)", opacity: 0}], [{clipPath: "inset(0 100% 0 0)"}]];
 const moCu = moCanh; moCanh = (i, t) => { moCu(i, t); ban.classList.remove("hien"); if (IT) return; const k = KIEU[i % KIEU.length][0], cuoi = k.clipPath ? {clipPath: k.clipPath.startsWith("circle") ? "circle(90% at 50% 50%)" : "inset(0 0 0 0)"} : {transform: "none", opacity: 1};
@@ -2062,6 +2068,46 @@ boc("keo-tha", "keo-tha", {
     xe.forEach(x => { x.classList.add("nc-xe"); new MutationObserver(() => { x.classList.remove("nhan"); void x.offsetWidth; x.classList.add("nhan"); keu([[300, 0, .12], [300, .18, .2]], "sawtooth");
       if (++n === c.the.length) setTimeout(() => xe.forEach(y => { y.classList.remove("nhan"); y.classList.add("chay"); }), 600); }).observe(x.querySelector(".trong-nhom"), {childList: true}); }); },
 });
+/* ---------- nút tua + đồng hồ đếm ngược ---------- */
+const TOC_DO = 80;            // tiếng/phút, mức thấp của yêu cầu lớp 4: 80–90 (SGV Tiếng Việt 4 tập một, tr.5)
+const GIAY_LAM = {"chon": 35, "dien": 65, "noi": 65, "keo-tha": 95};
+document.head.insertAdjacentHTML("beforeend", `<style>#nc-thanh{position:absolute;left:12cqw;bottom:.8cqw;z-index:9;display:flex;gap:.8cqw;align-items:center}
+#nc-thanh>*{font:800 clamp(11px,1.55cqw,22px)/1.2 var(--f-hien);border-radius:99px;padding:.6cqw 1.4cqw;border:.22cqw solid #1B2566;background:#fff;color:#1B2566;white-space:nowrap}
+#nc-thanh button{cursor:pointer} #nc-thanh .nc-tua{background:#FFC53D} #nc-thanh .het{background:#C9333B;color:#fff} #nc-thanh .dat{background:#12875A;color:#fff}
+#lop .nc-sach{inset:1.5% 2% 10% 2%}<\/style>`);
+const thanhNC = H("div", "", stage); thanhNC.id = "nc-thanh";
+let dem = null;                // đồng hồ đang chạy
+const phut = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
+const soTieng = s => String(s || "").split(/\s+/).filter(t => /\p{L}/u.test(t)).length;
+function tatDongHo(){ if (dem){ clearInterval(dem.id); dem = null; } }
+function chayDongHo(o, giay, hetGio){ tatDongHo(); const t0 = performance.now(), d = {t0};
+  const ve = () => { const con = giay - (performance.now() - t0) / 1000; if (con <= 0){ tatDongHo(); o.className = "het"; hetGio(); } else o.textContent = "⏳ " + phut(Math.ceil(con)); };
+  o.className = ""; d.id = setInterval(ve, 200); dem = d; ve(); return d; }
+function nutViec(chuBD, chuXong, giay, khiXong, chuHet, dungLoi){
+  const b = H("button", "", thanhNC, chuBD), o = H("span", "", thanhNC); b.type = "button"; o.hidden = true; let d = null;
+  b.onclick = () => { if (d && dem === d){ const el = (performance.now() - d.t0) / 1000; tatDongHo(); khiXong(el, o); b.textContent = "↻ Làm lại"; return; }
+    if (dungLoi){ P.chay = false; im(); capNut(); }
+    o.hidden = false; b.textContent = chuXong; d = chayDongHo(o, giay, () => { o.textContent = chuHet; b.textContent = "↻ Làm lại"; }); }; }
+function dongHoDoc(tieng){ const giay = Math.ceil(tieng / TOC_DO * 60);
+  nutViec(`⏱ Đọc to ${tieng} tiếng trong ${phut(giay)} · Bắt đầu`, "✔ Đọc xong", giay, (el, o) => { const v = Math.round(tieng / el * 60);
+    if (v > 160){ o.className = "het"; o.textContent = "Em bấm hơi sớm, đọc lại cả đoạn nhé"; return; }
+    o.className = "dat"; o.textContent = `Đạt: khoảng ${v} tiếng/phút` + (v > 110 ? ", nhớ ngắt nghỉ đúng" : ""); }, "⏰ Hết giờ, em luyện đọc lại cho đủ tốc độ nhé", true); }
+function veThanhNC(i){ tatDongHo(); thanhNC.innerHTML = ""; const c = CANH[i]; if (!c) return; let giu = false;
+  if (CANH_XEM[c.loai]){
+    const sach = NC.sach && NC.sach[c.ten], viet = (c.dong || []).filter(d => d.dap).map(d => String(LOI[d.id] || "") + " " + (typeof d.dap === "string" ? d.dap : "")).join(" ").toLowerCase();
+    if (sach && sach.tieng){ dongHoDoc(sach.tieng); giu = true; }
+    else if (c.trich){ dongHoDoc(soTieng(c.trich)); giu = true; }
+    else if (viet){ const giay = /viết/.test(viet) ? 420 : /thuộc/.test(viet) ? 90 : 60;
+      nutViec(`⏱ Bắt đầu làm (${phut(giay)})`, "✔ Em làm xong", giay, (el, o) => { o.className = "dat"; o.textContent = `Xong trong ${phut(el)}`; }, "⏰ Hết giờ, em hoàn thành nốt nhé"); giu = true; }
+    if (i < CANH.length - 1){ const t = H("button", "nc-tua", thanhNC, "⏩ Em hiểu rồi, xem tiếp"); t.type = "button";
+      t.onclick = () => { if (P.i !== i) return; im(); P.chay = false; clearTimeout(P.hen); if (!P.xong.has(i)) xongCanh(); moCanh(i + 1); }; }
+    if (giu){ const g = setInterval(() => { if (P.i !== i) return clearInterval(g); if (P.rt && P.t >= P.rt.tong - .05) clearTimeout(P.hen); }, 200); }
+  } else if (GIAY_LAM[c.loai] && !P.xong.has(i)){
+    const o = H("span", "", thanhNC), d = chayDongHo(o, GIAY_LAM[c.loai], () => o.textContent = "⏰ Hết giờ, em cứ làm tiếp nhé");
+    d.lam = () => { const el = (performance.now() - d.t0) / 1000; tatDongHo(); o.className = "dat"; o.textContent = `Xong trong ${phut(el)}`; };
+  } }
+const moTruoc = moCanh; moCanh = (i, t) => { moTruoc(i, t); veThanhNC(i); };
+const xongTruoc = xongCanh; xongCanh = (i = P.i) => { xongTruoc(i); if (i === P.i && dem && dem.lam) dem.lam(); };
 })();
 
 window.__TRIWAY_EL = { P, CANH, MEDIA, DO_TO, moMieng: () => MO_MIENG, moCanh, tua, demDiem, KHOA_DIEM, TRONG, TONG_DIEM, khoaCua, im, xongCanh, THAY_CO, PC, tatDong: () => { tatDong = true; DONG.forEach(g => g.remove()); DONG = []; } };
