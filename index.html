@@ -403,6 +403,11 @@ header{background:linear-gradient(120deg,#14276b 0%,#1c4fb8 58%,#2c7fe0 100%)}
 header::before{-webkit-mask-image:linear-gradient(90deg,#000,#000 10%,transparent 27%,transparent 73%,#000 90%,#000);mask-image:linear-gradient(90deg,#000,#000 10%,transparent 27%,transparent 73%,#000 90%,#000)}
 @media(max-width:700px){.dau h1{line-height:1.36}.dau .khau{flex-direction:column;align-items:center;gap:4px}.dau .khau span+span::before{content:none}}
 .dau .vt.cv{font-weight:700}
+/* sửa 16/12/2026: .nh của thanh trên trùng .nh của khối Ngân hàng -> bị nền xanh đậm; trả về nền trong */
+.thanh .nh{display:flex;grid-template-columns:none;background:none;border-radius:0;padding:0;gap:10px;color:var(--x2);font-weight:800;font-size:19px}
+.thanh .nh b{color:#14276b;letter-spacing:.2px;text-transform:uppercase}
+.thanh .nh img{width:42px;height:42px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 2px #ffc928}
+@media(max-width:760px){.thanh .nh{padding:0}}
 </style>
 </head>
 <body>
