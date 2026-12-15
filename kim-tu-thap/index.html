@@ -2,6 +2,7 @@
 <html lang="vi">
 <head>
 <meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Chinh phục Kim Tự Tháp – Thầy Hạnh AI</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1080,14 +1081,39 @@ function csvToLines(t){const first=t.split('\n')[0],d=first.split(';').length>fi
 })();
 
 /* ---------- ĐỌC CÂU HỎI ---------- */
-let viVoice=null,warnedVoice=false;
-function loadVoices(){try{viVoice=speechSynthesis.getVoices().find(x=>/^vi/i.test(x.lang))||null}catch(e){}}
+let viVoice=null,warnedVoice=false,ttsTok=0,ttsAudio=null,ttsFail=false;
+function loadVoices(){try{const v=speechSynthesis.getVoices().filter(x=>/^vi/i.test(x.lang)||/vietnam|hoaimy|namminh/i.test(x.name));viVoice=v.find(x=>/natural|online/i.test(x.name))||v.find(x=>x.localService)||v[0]||null}catch(e){}}
 try{if('speechSynthesis' in window){loadVoices();speechSynthesis.onvoiceschanged=loadVoices}}catch(e){}
-function stopSpeak(){try{speechSynthesis.cancel()}catch(e){}}
-function speak(text){try{if(!('speechSynthesis' in window)){toast('Trình duyệt này chưa hỗ trợ đọc thành tiếng.');return}speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='vi-VN';if(viVoice)u.voice=viVoice;u.rate=.9;speechSynthesis.speak(u);
- if(!viVoice&&!warnedVoice){warnedVoice=true;toast('Máy chưa cài giọng đọc tiếng Việt nên giọng đọc có thể chưa chuẩn.')}}catch(e){}}
-function readQ(){if(!G)return;const q=G.qs[G.i];const t=q.q.replace(/=\s*\?/g,' bằng bao nhiêu').replace(/(\d)\s*×\s*/g,'$1 nhân ').replace(/(\d)\s*:\s*(\d)/g,'$1 chia $2').replace(/\s−\s/g,' trừ ').replace(/\s\+\s/g,' cộng ');
- speak(t+'. '+q.opts.map((o,i)=>'ABCD'[i]+': '+o).join('. '))}
+function stopSpeak(){ttsTok++;try{speechSynthesis.cancel()}catch(e){}try{if(ttsAudio){ttsAudio.pause();ttsAudio=null}}catch(e){}}
+/* chuẩn hóa chữ để giọng Việt đọc đúng: số, đơn vị, phép tính, chữ cái đáp án */
+function viSay(t){return String(t==null?'':t)
+ .replace(/_{2,}|…{1,}|\.{3,}/g,' chỗ trống ')
+ .replace(/(\d)\s*[x×*]\s*(\d)/g,'$1 nhân $2').replace(/×/g,' nhân ').replace(/÷/g,' chia ')
+ .replace(/(\d)\s*:\s*(\d)/g,'$1 chia $2')
+ .replace(/(\d)\s*\/\s*(\d)/g,'$1 phần $2')
+ .replace(/(\d)\s*%/g,'$1 phần trăm ').replace(/%/g,' phần trăm ')
+ .replace(/=\s*\?/g,' bằng bao nhiêu ').replace(/=/g,' bằng ')
+ .replace(/(\d)\s*[−-]\s*(\d)/g,'$1 trừ $2').replace(/\s−\s/g,' trừ ').replace(/\s\+\s|(\d)\s*\+\s*(\d)/g,(m,a,b)=>a?a+' cộng '+b:' cộng ')
+ .replace(/>/g,' lớn hơn ').replace(/</g,' bé hơn ')
+ .replace(/\bkm²|\bkm2/g,' ki-lô-mét vuông').replace(/\bcm²|\bcm2/g,' xăng-ti-mét vuông').replace(/\bm²|\bm2/g,' mét vuông').replace(/\bdm²|\bdm2/g,' đề-xi-mét vuông')
+ .replace(/\bcm³|\bcm3/g,' xăng-ti-mét khối').replace(/\bm³|\bm3/g,' mét khối')
+ .replace(/(\d)\s*km\b/g,'$1 ki-lô-mét').replace(/(\d)\s*cm\b/g,'$1 xăng-ti-mét').replace(/(\d)\s*dm\b/g,'$1 đề-xi-mét').replace(/(\d)\s*mm\b/g,'$1 mi-li-mét').replace(/(\d)\s*m\b/g,'$1 mét')
+ .replace(/(\d)\s*kg\b/g,'$1 ki-lô-gam').replace(/(\d)\s*g\b/g,'$1 gam').replace(/(\d)\s*ml\b/g,'$1 mi-li-lít').replace(/(\d)\s*l\b/g,'$1 lít')
+ .replace(/(\d)\s*°\s*C\b/g,'$1 độ xê').replace(/°/g,' độ ')
+ .replace(/(\d)\.(\d{3})(?!\d)/g,'$1$2')
+ .replace(/(\d+),(\d+)/g,'$1 phẩy $2')
+ .replace(/[“”"‘’«»]/g,' ').replace(/[–—]/g,', ').replace(/[()\[\]{}*_#~^|\\]/g,' ').replace(/\//g,' hoặc ')
+ .replace(/\s+/g,' ').trim()}
+function ttsChunks(t){const out=[];let cur='';String(t).split(/(?<=[.!?])\s+/).forEach(x=>{x=x.trim();while(x.length>170){let i=x.lastIndexOf(' ',170);if(i<40)i=170;if(cur){out.push(cur);cur=''}out.push(x.slice(0,i));x=x.slice(i).trim()}if(!x)return;if((cur+' '+x).trim().length<=170)cur=(cur+' '+x).trim();else{if(cur)out.push(cur);cur=x}});if(cur)out.push(cur);return out}
+function speakOnline(text){const my=++ttsTok,ch=ttsChunks(text);let k=0;
+ const next=()=>{if(my!==ttsTok||k>=ch.length)return;const a=new Audio('https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=vi&q='+encodeURIComponent(ch[k++]));ttsAudio=a;a.onended=next;
+  a.onerror=()=>{if(my===ttsTok&&!ttsFail){ttsFail=true;toast('Chưa đọc được tiếng Việt: máy chưa có giọng Việt và chưa kết nối mạng. Thầy cô cài giọng Việt (Cài đặt › Ngôn ngữ) hoặc mở bằng Microsoft Edge.')}};
+  const pr=a.play();if(pr&&pr.catch)pr.catch(()=>{})};next()}
+function speak(text){try{const t=viSay(text);if(!t)return;stopSpeak();
+ if(viVoice&&'speechSynthesis' in window){const u=new SpeechSynthesisUtterance(t);u.lang=viVoice.lang||'vi-VN';u.voice=viVoice;u.rate=.9;speechSynthesis.speak(u);return}
+ speakOnline(t)}catch(e){}}
+function readQ(){if(!G)return;const q=G.qs[G.i];const L=['A','B','C','D'];
+ speak(viSay(q.q)+'. '+q.opts.map((o,i)=>'Đáp án '+L[i]+', '+viSay(o)).join('. '))}
 
 /* ---------- GAME ---------- */
 let G=null;
@@ -1194,7 +1220,7 @@ function confirmJ(){unsnap();$('#judge').classList.remove('on');const q=G.qs[G.i
 $('#jOk').onclick=confirmJ;$('#jNone').onclick=()=>{jSel=new Set();confirmJ()};
 $('#revealBtn').onclick=revealAll;
 /* --- phản hồi, chấm lại --- */
-function fb(em,h,p,col){const q=G.qs[G.i];$('#fbEm').innerHTML=mascot(em);if(S.speak&&viVoice)speak(h);$('#fbH').textContent=h;$('#fbH').style.color=col;$('#fbP').innerHTML=p;
+function fb(em,h,p,col){const q=G.qs[G.i];$('#fbEm').innerHTML=mascot(em);if(S.speak)speak(h);$('#fbH').textContent=h;$('#fbH').style.color=col;$('#fbP').innerHTML=p;
  const gt=$('#fbGt');gt.style.display=q.gt?'block':'none';gt.innerHTML=q.gt?'💡 '+esc(q.gt):'';
  $('#fixBtn').textContent=G.mode==='all'?'✏️ Sửa đội đúng':'🔄 Chấm lại';
  $('#nextBtn').textContent=G.i+1<G.qs.length?'Câu tiếp theo ▶':'Mở kho báu 🏆';$('#fb').classList.add('on')}
