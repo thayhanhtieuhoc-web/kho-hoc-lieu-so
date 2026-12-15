@@ -1356,7 +1356,7 @@ function renderCert(o){const t=o[certI],d=new Date(),title=G.teams.length===1?'T
  <div class="c-s">TRÒ CHƠI “CHINH PHỤC KIM TỰ THÁP”</div><p class="c-t">GIẤY CHỨNG NHẬN</p><div class="c-s" style="color:#c46f00">DANH HIỆU: ${title}</div>
  <div class="c-b" style="margin-top:8px">Trân trọng trao tặng</div><div class="c-n">${t.e} ${esc(t.name)}<span id="certCn">${(S.className||'').trim()?` – Lớp ${esc(S.className.trim())}`:''}</span></div>
  <div class="c-b">Đã đạt <b>${t.score} điểm</b>, trả lời đúng <b>${t.right}/${t.asked}</b> câu, leo <b>${t.step}/${G.L}</b> bậc kim tự tháp<br>Môn ${esc(subjName(S.subject))} – Lớp ${S.grade}${S.lesson.trim()?` – Bài: ${esc(S.lesson.trim())}`:''}</div>
- <div class="c-f"><div class="seal">🏆</div><div class="c-mid">${TH_LABEL()}</div><div><i>Ngày ${d.getDate()} tháng ${d.getMonth()+1} năm ${d.getFullYear()}</i><br><b style="margin-top:6px;font-size:18px">GIÁO VIÊN CHỦ NHIỆM</b><div class="sgWrap">${sigHTML()}<b id="certTn">${esc((S.teacher||'').trim())||'&nbsp;'}</b></div></div></div></div>
+ <div class="c-f"><div class="seal">🏆</div><div class="c-mid"></div><div><i>Ngày ${d.getDate()} tháng ${d.getMonth()+1} năm ${d.getFullYear()}</i><br><b style="margin-top:6px;font-size:18px">GIÁO VIÊN CHỦ NHIỆM</b><div class="sgWrap">${sigHTML()}<b id="certTn">${esc((S.teacher||'').trim())||'&nbsp;'}</b></div></div></div></div>
  <div style="display:flex;gap:12px;align-items:center;margin-top:12px;font-weight:800;font-size:18px"><span>👩‍🏫 Giáo viên chủ nhiệm:</span><input class="inp" id="certT" maxlength="40" style="flex:1;font-size:19px;padding:8px 12px"><span>🏫 Lớp:</span><input class="inp" id="certC" maxlength="20" style="width:130px;font-size:19px;padding:8px 12px" placeholder="4A8"></div><p style="margin:8px 0 0;font-size:15.5px">💡 Sửa tên trực tiếp ở ô trên (máy tự ghi nhớ), rồi bấm <b>⬇️ Tải về (PNG)</b> để lưu ảnh chất lượng cao.</p>`;
  const btns=[];if(o.length>1)btns.push({label:'◀ Trước',cls:'btn-navy',fn:()=>{certI=(certI-1+o.length)%o.length;renderCert(o)}},{label:'Tiếp ▶',cls:'btn-navy',fn:()=>{certI=(certI+1)%o.length;renderCert(o)}});btns.push({label:'⬇️ Tải về (PNG)',cls:'btn-gold',fn:b=>downloadCert('team',o[certI],b)});
  btns.push({label:'✍️ Chữ ký',cls:'btn-navy',fn:()=>showSig(()=>renderCert(o))});btns.push({label:'Đóng',cls:'btn-light'});modal(`🎖️ Giấy chứng nhận${o.length>1?` (${certI+1}/${o.length})`:''}`,body,btns);sfx.coin();
@@ -1432,8 +1432,7 @@ function drawTeamCert(g,t,logo,sig){const d=new Date(),single=G.teams.length===1
  T(g,`Đã đạt ${t.score} điểm, trả lời đúng ${t.right}/${t.asked} câu, leo ${t.step}/${G.L} bậc kim tự tháp`,CW/2,795,{size:44,max:1600});
  T(g,`Môn ${subjName(S.subject)} – Lớp ${S.grade}${S.lesson.trim()?' – Bài: '+S.lesson.trim():''}`,CW/2,865,{size:44,max:1600});
  g.save();g.translate(380,1160);g.rotate(-.2);gr=g.createRadialGradient(0,0,10,0,0,125);gr.addColorStop(0,'#ffe38e');gr.addColorStop(1,'#f2a51a');g.fillStyle=gr;g.beginPath();g.arc(0,0,125,0,7);g.fill();g.setLineDash([14,10]);g.lineWidth=8;g.strokeStyle='#a35f00';g.stroke();g.setLineDash([]);g.font=`120px ${FF}`;g.textAlign='center';g.textBaseline='middle';g.fillText('🏆',0,8);g.restore();
- drawTHL(g,CW/2-40,1235,1);
- drawSign(g,sig,1530,{y:1010,date:`Ngày ${d.getDate()} tháng ${d.getMonth()+1} năm ${d.getFullYear()}`},1250,48);
+  drawSign(g,sig,1530,{y:1010,date:`Ngày ${d.getDate()} tháng ${d.getMonth()+1} năm ${d.getFullYear()}`},1250,48);
  return `Giay-chung-nhan_${slugVi(t.name)}.png`}
 function drawPersCert(g,p,logo,sig){const t=G.teams[p.ti]||G.teams[0],pct=t.asked?t.right/t.asked:0,d=new Date();
  const lv=pct>=.9?'XUẤT SẮC':pct>=.7?'GIỎI':pct>=.5?'TÍCH CỰC':'CHĂM CHỈ',stars=pct>=.9?3:pct>=.6?2:1;
@@ -1460,8 +1459,7 @@ function drawPersCert(g,p,logo,sig){const t=G.teams[p.ti]||G.teams[0],pct=t.aske
  g.save();g.translate(330,1175);g.rotate(-.18);gr=g.createRadialGradient(0,0,10,0,0,100);gr.addColorStop(0,'#fff3b0');gr.addColorStop(1,'#f2a51a');g.fillStyle=gr;g.beginPath();g.arc(0,0,100,0,7);g.fill();g.setLineDash([12,9]);g.lineWidth=7;g.strokeStyle='#a35f00';g.stroke();g.setLineDash([]);
  g.fillStyle='#0A1628';g.beginPath();g.moveTo(0,-62);g.lineTo(-58,40);g.lineTo(58,40);g.closePath();g.fill();g.fillStyle='#24406e';g.beginPath();g.moveTo(0,-62);g.lineTo(0,40);g.lineTo(58,40);g.closePath();g.fill();g.fillStyle='#FAC775';g.beginPath();g.moveTo(0,-62);g.lineTo(-13,-40);g.lineTo(13,-40);g.closePath();g.fill();g.restore();
  T(g,'Số: '+code,455,1255,{size:30,color:'#7a5a10',align:'left',max:500});
- drawTHL(g,CW/2,1230,1);
- drawSign(g,sig,1560,{y:1060,date:`Vĩnh Hậu, ngày ${d.getDate()} tháng ${d.getMonth()+1} năm ${d.getFullYear()}`},1268,46);
+  drawSign(g,sig,1560,{y:1060,date:`Vĩnh Hậu, ngày ${d.getDate()} tháng ${d.getMonth()+1} năm ${d.getFullYear()}`},1268,46);
  return `Giay-chung-nhan_${slugVi(p.name)}.png`}
 async function downloadCert(kind,arg,btn){const lab=btn&&btn.textContent;if(btn){btn.disabled=true;btn.textContent='⏳ Đang tạo…'}
  try{await fontsReady();const cv=document.createElement('canvas');cv.width=CW;cv.height=CH;const g=cv.getContext('2d');const [logo,sig]=await Promise.all([loadImg(logoURI()),loadImg(SIG)]);
@@ -1513,7 +1511,7 @@ function pcShow(p){const t=G.teams[p.ti]||G.teams[0],pct=t.asked?t.right/t.asked
  <div class="ach">Đã hoàn thành thử thách <b>“Chinh phục Kim Tự Tháp”</b> – Môn ${esc(subjName(S.subject))}, Lớp ${S.grade}${S.lesson.trim()?`<br>Bài: ${esc(S.lesson.trim())}`:''}</div>
  <div class="st"><span>⭐ ${t.score} điểm</span><span>✅ Đúng ${t.right}/${t.asked} câu</span><span>🪜 Leo ${t.step}/${G.L} bậc</span><div class="stars">${'★'.repeat(stars)}${'☆'.repeat(3-stars)}</div></div>
  <div class="ft"><div style="display:flex;align-items:flex-end;gap:14px"><div class="md"><svg viewBox="0 0 60 50" width="62" height="52"><polygon points="30,4 4,46 56,46" fill="#0A1628"/><polygon points="30,4 30,46 56,46" fill="#24406e"/><polygon points="30,4 24,14 36,14" fill="#FAC775"/></svg></div><div class="code">Số: ${code}</div></div>
- <div class="mid">${TH_LABEL()}</div><div class="sg"><i>Vĩnh Hậu, ngày ${d.getDate()} tháng ${d.getMonth()+1} năm ${d.getFullYear()}</i><b style="margin-top:4px">GIÁO VIÊN CHỦ NHIỆM</b><div class="sgWrap">${sigHTML()}<b class="sn">${esc((S.teacher||'').trim())||'&nbsp;'}</b></div></div></div></div>
+ <div class="mid"></div><div class="sg"><i>Vĩnh Hậu, ngày ${d.getDate()} tháng ${d.getMonth()+1} năm ${d.getFullYear()}</i><b style="margin-top:4px">GIÁO VIÊN CHỦ NHIỆM</b><div class="sgWrap">${sigHTML()}<b class="sn">${esc((S.teacher||'').trim())||'&nbsp;'}</b></div></div></div></div>
  <p style="margin:8px 0 0;font-size:15.5px">💡 Bấm <b>⬇️ Tải về (PNG)</b> để lưu ảnh giấy chứng nhận chất lượng cao (in được, gửi Zalo phụ huynh). Tên giáo viên chủ nhiệm đổi ở nút “🎖️ Chứng nhận đội” hoặc 🧩 Tính năng nâng cao.</p>`;
  modal('🎓 Giấy chứng nhận cá nhân',body,[{label:'⬇️ Tải về (PNG)',cls:'btn-gold',fn:b=>downloadCert('pc',p,b)},{label:'➕ Bạn khác',cls:'btn-navy',fn:()=>pcForm({cls:p.cls,ti:p.ti})},{label:'✏️ Sửa',cls:'btn-navy',fn:()=>pcForm(p)},{label:'✍️ Chữ ký',cls:'btn-navy',fn:()=>showSig(()=>pcShow(p))},{label:'Đóng'}]);
  sfx.fanfare();burst(800,300,90,true)}
