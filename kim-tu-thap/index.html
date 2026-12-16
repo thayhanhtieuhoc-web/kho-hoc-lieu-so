@@ -1515,12 +1515,15 @@ function askName(cb){const st={};modal('🧑‍🎓 Em hãy điền họ và tê
  {label:'Chơi không ghi tên',fn:()=>{PLAYER='';nameOk=true;closeModal();cb()}}]);
  const i=$('#plName');i.value=PLAYER;setTimeout(()=>i.focus(),120);i.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();$('#mBtns .btn').click()}}}
 function teamOf(name){if(G.teams.length===1)return 0;const n=normName(name).toLocaleLowerCase('vi');if(!n||!membersOk()||S.members.length!==G.teams.length)return -1;return S.members.findIndex(g=>g.some(x=>normName(x).toLocaleLowerCase('vi')===n))}
+/* chỉ cấp giấy chứng nhận khi trả lời đúng TRÊN 75% số câu */
+const CERT_MIN=75;const certOk=t=>t.asked>0&&t.right*100>t.asked*CERT_MIN;
+const certWhy=t=>`đúng ${t.right}/${t.asked} câu (${t.asked?Math.round(t.right*100/t.asked):0}%)`;
 function pcForm(pre={}){const st={ti:pre.ti!=null?pre.ti:Math.max(0,teamOf(pre.name||''))};sfx.click();
  const teams=G.teams.length>1?`<div class="lb" style="margin-top:12px">👥 Em thuộc đội nào?</div><div class="chips" id="pcTeams">${G.teams.map((t,i)=>`<button class="chip${i===st.ti?' on':''}" data-i="${i}">${t.e} ${esc(t.name)}</button>`).join('')}</div>`:'';
  modal('🎓 Nhận Giấy chứng nhận cá nhân',`<p style="margin:0 0 8px">Em hãy điền <b>họ và tên đầy đủ</b> (có dấu) để nhận giấy chứng nhận của riêng mình.</p>
  <div class="lb">🧑‍🎓 Họ và tên</div><input class="inp" id="pcName" maxlength="40" list="rosList" autocomplete="off" style="font-size:30px;padding:14px 18px" placeholder="Ví dụ: Nguyễn Văn An">${rosterDatalist()}
  <div class="lb" style="margin-top:12px">🏫 Lớp</div><input class="inp" id="pcClass" maxlength="20" style="width:240px" placeholder="Ví dụ: 4A8">${teams}<p id="pcErr" style="color:#b23a2a;font-weight:800;margin:8px 0 0;min-height:26px"></p>`,[
- {label:'🎓 Tạo giấy chứng nhận',cls:'btn-gold',fn:()=>{const name=normName($('#pcName').value);if(name.split(' ').length<2){$('#pcErr').textContent='⚠️ Em hãy điền đủ họ và tên (ít nhất 2 chữ).';return}pcShow({name,cls:$('#pcClass').value.trim(),ti:st.ti})}},{label:'Đóng'}]);
+ {label:'🎓 Tạo giấy chứng nhận',cls:'btn-gold',fn:()=>{const name=normName($('#pcName').value);if(name.split(' ').length<2){$('#pcErr').textContent='⚠️ Em hãy điền đủ họ và tên (ít nhất 2 chữ).';return}const tm=G.teams[st.ti]||G.teams[0];if(!certOk(tm)){$('#pcErr').textContent=`💪 ${G.teams.length>1?'Đội của em':'Em'} ${certWhy(tm)}. Cần đúng trên ${CERT_MIN}% mới được cấp giấy chứng nhận. Cố gắng ở ván sau nhé!`;return}pcShow({name,cls:$('#pcClass').value.trim(),ti:st.ti})}},{label:'Đóng'}]);
  $('#pcName').value=pre.name||'';$('#pcClass').value=pre.cls!=null?pre.cls:(S.className||'');
  $$('#pcTeams .chip').forEach(b=>b.onclick=()=>{st.ti=+b.dataset.i;$$('#pcTeams .chip').forEach(x=>x.classList.toggle('on',x===b));sfx.click()});
  $('#pcName').oninput=()=>{const k=teamOf($('#pcName').value);if(k>=0){st.ti=k;$$('#pcTeams .chip').forEach((x,i)=>x.classList.toggle('on',i===k))}};
@@ -1543,7 +1546,8 @@ function pcShow(p){const t=G.teams[p.ti]||G.teams[0],pct=t.asked?t.right/t.asked
  sfx.fanfare();burst(800,300,90,true)}
 $('#pcBtn').onclick=()=>pcForm(G&&G.player?{name:G.player}:{});
 
-$('#certBtn').onclick=()=>{certI=0;renderCert(ranked())};
+$('#certBtn').onclick=()=>{certI=0;const all=ranked(),o=all.filter(certOk);if(o.length){renderCert(o);return}
+ sfx.click();modal('🎖️ Giấy chứng nhận',`<p style="margin:0 0 8px">Chưa ${G.teams.length>1?'có đội nào':'đủ điều kiện'} được cấp giấy chứng nhận. Cần trả lời đúng <b>trên ${CERT_MIN}%</b> số câu.</p>`+all.map(t=>`<p style="margin:4px 0">${t.e} <b>${esc(t.name)}</b>: ${certWhy(t)}</p>`).join(''),[{label:'Đóng',cls:'btn-light'}])};
 
 /* --- tính năng nâng cao --- */
 function showAdv(){sfx.click();const tg=(k,l)=>`<button class="chip tg${S[k]?' on':''}" data-k="${k}">${l}</button>`,ch=(k,v,l)=>`<button class="chip${S[k]===v?' on':''}" data-ck="${k}" data-v="${v}">${l}</button>`;
@@ -1564,7 +1568,7 @@ $('#helpBtn').onclick=()=>{sfx.click();modal('❓ Hướng dẫn sử dụng –
 <li><b>Câu hỏi</b>: câu mẫu để chạy thử, hoặc <b>📚 Ngân hàng câu hỏi</b> lưu nhiều bộ – soạn nhanh bằng <b>🤖 Lệnh AI</b>, nhập tệp .txt/.csv, dán từ Excel.</li>
 <li><b>🧩 Tính năng nâng cao</b>: 🎁 <b>Rương bí ẩn</b> (sau câu đúng, đội chọn 1 trong 3 rương quà), 🔥 <b>Chuỗi đúng</b> (từ 3 câu đúng liên tiếp +5 điểm), 🎬 <b>Màn giới thiệu đội & đếm ngược</b>, 6 giao diện (nút 🎨 ở màn mở đầu và Bảng điều khiển), âm lượng, tên lớp và giáo viên chủ nhiệm cho giấy chứng nhận.</li>
 <li>Trong lúc chơi: <span class="k">1–4</span> đáp án · <span class="k">Enter</span> câu tiếp/công bố · <span class="k">R</span> đọc câu hỏi · <span class="k">G</span> gọi tên · <span class="k">P</span> tạm dừng. Bấm tên đội ở bảng điểm để cộng/trừ điểm; <b>🔄 Chấm lại</b> khi bấm nhầm; menu ⏸ có Bỏ qua câu và Kết thúc sớm.</li>
-<li>Kết thúc: <b>📊 Thống kê</b> từng câu, <b>🎖️ Chứng nhận đội</b> (sửa được tên giáo viên chủ nhiệm, tên lớp) và <b>🎓 Chứng nhận cá nhân</b>; bấm <b>✍️ Chữ ký</b> để ký trực tiếp hoặc tải ảnh chữ ký, kéo thanh trượt cho chữ ký co giãn vừa khung; bấm <b>⬇️ Tải về (PNG)</b> để lưu giấy chứng nhận thành ảnh chất lượng cao – học sinh điền họ và tên để nhận giấy của riêng mình (gõ vài chữ là gợi ý tên từ danh sách lớp, tự nhận ra đội của em). Bật <b>🧑‍🎓 Học sinh điền họ tên trước khi chơi</b> trong Tính năng nâng cao để chơi 1 đội/tự luyện: hết ván, giấy chứng nhận mang tên em tự hiện ra, <b>🎯 Ôn câu chưa đúng</b>. Mọi ván tự lưu vào <b>🏅 Bảng vàng</b> ở màn hình mở đầu.</li>
+<li>Kết thúc: <b>📊 Thống kê</b> từng câu, <b>🎖️ Chứng nhận đội</b> (chỉ cấp khi đúng trên 75% số câu, giấy cá nhân cũng vậy; sửa được tên giáo viên chủ nhiệm, tên lớp) và <b>🎓 Chứng nhận cá nhân</b>; bấm <b>✍️ Chữ ký</b> để ký trực tiếp hoặc tải ảnh chữ ký, kéo thanh trượt cho chữ ký co giãn vừa khung; bấm <b>⬇️ Tải về (PNG)</b> để lưu giấy chứng nhận thành ảnh chất lượng cao – học sinh điền họ và tên để nhận giấy của riêng mình (gõ vài chữ là gợi ý tên từ danh sách lớp, tự nhận ra đội của em). Bật <b>🧑‍🎓 Học sinh điền họ tên trước khi chơi</b> trong Tính năng nâng cao để chơi 1 đội/tự luyện: hết ván, giấy chứng nhận mang tên em tự hiện ra, <b>🎯 Ôn câu chưa đúng</b>. Mọi ván tự lưu vào <b>🏅 Bảng vàng</b> ở màn hình mở đầu.</li>
 </ol><p style="margin:8px 0 0">💡 Chiếu lên tivi: bấm ⛶ (hoặc F11). Ảnh mở đầu riêng: bấm 🖼️. Mọi dữ liệu chỉ lưu trên trình duyệt của máy đang dùng.</p></div>`,[{label:'Đã hiểu 👍',cls:'btn-gold'}])};
 
 /* ---------- KEYBOARD ---------- */
