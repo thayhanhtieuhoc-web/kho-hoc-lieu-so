@@ -27,7 +27,21 @@ header.dau h1{font-size:clamp(17px,1.7vw,22px)}
 #lop .o.cot > .trich{font-size:2.5cqw!important}
 #lop .o:has(> .dong-ket) .hang:has(.nut-sk){flex-wrap:nowrap!important;gap:1cqw!important}
 #lop .o:has(> .dong-ket) .nut-sk{white-space:nowrap}
-</style></head>
+</style><style id="mau-a">
+#app #khung #stage{--nen:#F3F4FA!important;--chu:#171A3D!important;--muc:#171A3D!important;--a1:#4F46E5!important;--a2:#F5A524!important;--a3:#0FB5A6!important;--a4:#E5484D!important;--the:#FFFFFF!important;--sun:#F5A524!important;--coral:#FF6B4A!important;--f-hien:"Segoe UI Black","Segoe UI",sans-serif!important;--f-chu:"Segoe UI",sans-serif!important}
+body{background:#ECEEF8!important}
+#app #khung{background:#171A3D;border-radius:22px 22px 0 0;box-shadow:0 18px 40px rgba(27,33,69,.18)}
+#app #stage .the{border-radius:1.8cqw;box-shadow:0 .9cqw 2cqw rgba(27,33,69,.14);border-left:.6cqw solid var(--a1);animation:mauAnoi .6s cubic-bezier(.2,.8,.2,1) backwards}
+#app #stage .the:nth-child(2){animation-delay:.12s;border-left-color:#FF6B4A}
+#app #stage .the:nth-child(3){animation-delay:.24s;border-left-color:#0FB5A6}
+#app #stage .the:nth-child(4){animation-delay:.36s;border-left-color:#F5A524}
+#app #stage .the-n,#app #stage .the-k{border-radius:2cqw;box-shadow:0 .9cqw 2cqw rgba(27,33,69,.14)}
+#app #stage h1,#app #stage h2,#app #stage h3{animation:mauAquet .7s ease-out backwards}
+@keyframes mauAnoi{from{opacity:0;transform:translateY(2.4cqw)}}
+@keyframes mauAquet{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+@media (prefers-reduced-motion:reduce){#app #stage *{animation:none!important}}
+</style>
+</head>
 <body>
 <title>Luyện từ và câu: Câu</title>
 <meta name="claude:viewport-fit-sides" content="cover">
