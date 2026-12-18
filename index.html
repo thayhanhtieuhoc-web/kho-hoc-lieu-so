@@ -791,7 +791,7 @@ g('gdn-l').innerHTML=gdn.length?gdn.map(l=>'<figure><blockquote>'+x(l.nd)+'</blo
 <script>
 /* Đếm lượt dùng ẩn danh (GoatCounter): không cookie, không tên, không email. Mã trang ghi ở _nguon/goatcounter.txt; để trống thì không đếm. Thầy vào link có ?an=1 một lần để máy mình không bị đếm (?an=0 để đếm lại). */
 (function(){const GC="thayhanhtieuhoc";if(!/^[a-z0-9-]{2,40}$/.test(GC))return;
-try{const u=new URLSearchParams(location.search).get('an');if(u=='1')localStorage.setItem('kho-an','1');if(u=='0')localStorage.removeItem('kho-an');if(localStorage.getItem('kho-an'))return}catch(e){}
+try{const u=new URLSearchParams(location.search).get('an');if(u=='1')localStorage.setItem('kho-an','1');if(u=='0')localStorage.removeItem('kho-an');if(localStorage.getItem('kho-an')){const d=document.getElementById('dem-luot');if(d)d.innerHTML='· <a href="https://'+GC+'.goatcounter.com" target="_blank" rel="noopener">Xem số liệu</a>';return}}catch(e){}
 window.goatcounter={no_onload:true,endpoint:'https://'+GC+'.goatcounter.com/count'};
 const s=document.createElement('script');s.async=true;s.src='https://gc.zgo.at/count.js';
 const dem=(path,title,ev)=>{if(window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path,title,event:!!ev})};
