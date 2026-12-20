@@ -781,7 +781,7 @@ g('tuan-kb').addEventListener('click',e=>{const b=e.target.closest('[data-kb]');
 (function(){
 const g=id=>document.getElementById(id);
 const x=s=>String(s||'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-const nb=["MC291", "MC77", "MC69"],gdn=[];
+const nb=["MC106", "MC109", "MC274"],gdn=[];
 const ds=nb.map(ma=>hienDs().find(m=>m.ma===ma)).filter(m=>m&&/^https?:/.test(m.link)).slice(0,3);
 if(ds.length){g('nb-l').innerHTML=ds.map(m=>'<a href="'+x(m.link)+'" target="_blank" rel="noopener"><span>'+(m.anh?'<img alt="" src="'+x(m.anh)+'">':x(m.loai))+'</span><b>'+x(m.ten)+'</b><small>'+x([m.loai,m.lop].filter(Boolean).join(' · '))+'</small></a>').join('');g('nb').hidden=false}
 if(!gdn.length)g('gdn-l').closest('.gdn').hidden=true;
