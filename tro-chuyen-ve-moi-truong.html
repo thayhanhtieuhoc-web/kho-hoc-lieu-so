@@ -742,7 +742,7 @@ var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
           walkTimer = setTimeout(startTalking, 2750);
         }
         /* ---------- câu hỏi vui cuối bài (nội dung lấy đúng từ lời thoại) ---------- */
-        var QUIZ = [["Theo Nam, các bạn lớp mình giữ cho sân trường sạch bằng cách nào?", ["Nhặt rác và bỏ rác đúng thùng", "Chỉ quét sân vào cuối năm", "Đốt rác ở góc sân"], "Nam nói: nhờ các bạn lớp mình nhặt rác, bỏ đúng thùng."], ["Cây xanh mang lại điều gì cho chúng mình?", ["Bóng mát và không khí trong lành", "Nhiều rác hơn", "Tiếng ồn ào"], "Mai nói: cây xanh cho bóng mát và không khí trong lành."], ["Nam nhớ làm gì khi ra khỏi phòng học?", ["Tắt điện và quạt", "Bật thêm đèn", "Mở hết các vòi nước"], "Nam nhớ tắt điện và quạt khi ra khỏi phòng."], ["Sau khi rửa tay, Mai làm gì để tiết kiệm nước?", ["Khóa vòi thật chặt", "Để vòi chảy nhỏ giọt", "Mở vòi to hơn"], "Mai khóa vòi thật chặt sau khi rửa tay."], ["Nam mang theo gì để không dùng chai nhựa dùng một lần?", ["Bình nước cá nhân", "Thật nhiều chai nước ngọt", "Túi ni lông"], "Nam mang bình nước cá nhân đi học."]];
+        var QUIZ = [["Theo Nam, các bạn lớp mình giữ cho sân trường sạch bằng cách nào?", ["Nhặt rác và bỏ rác đúng thùng", "Chỉ quét sân vào cuối năm", "Đốt rác ở góc sân", "Vứt rác xuống ao hồ"], "Nam nói: nhờ các bạn lớp mình nhặt rác, bỏ đúng thùng."], ["Cây xanh mang lại điều gì cho chúng mình?", ["Bóng mát và không khí trong lành", "Nhiều rác hơn", "Tiếng ồn ào", "Nhiều khói bụi hơn"], "Mai nói: cây xanh cho bóng mát và không khí trong lành."], ["Nam nhớ làm gì khi ra khỏi phòng học?", ["Tắt điện và quạt", "Bật thêm đèn", "Mở hết các vòi nước", "Để quạt chạy cả ngày"], "Nam nhớ tắt điện và quạt khi ra khỏi phòng."], ["Sau khi rửa tay, Mai làm gì để tiết kiệm nước?", ["Khóa vòi thật chặt", "Để vòi chảy nhỏ giọt", "Mở vòi to hơn", "Vừa rửa vừa để nước chảy mạnh"], "Mai khóa vòi thật chặt sau khi rửa tay."], ["Nam mang theo gì để không dùng chai nhựa dùng một lần?", ["Bình nước cá nhân", "Thật nhiều chai nước ngọt", "Túi ni lông", "Ly nhựa dùng một lần"], "Nam mang bình nước cá nhân đi học."]];
         var qz = { i: 0, score: 0, order: [], done: false };
         function shuf(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
         function qzBegin() {
@@ -755,11 +755,11 @@ var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
           document.getElementById('qzFb').textContent = '';
           document.getElementById('qzNext').hidden = true;
           var box = document.getElementById('qzOpts'); box.innerHTML = '';
-          qz.order = shuf([0, 1, 2]);
+          qz.order = shuf([0, 1, 2, 3]);
           qz.order.forEach(function (oi, k) {
             var b = document.createElement('button'); b.type = 'button'; b.className = 'qz-opt';
             b.setAttribute('data-ok', oi === 0 ? '1' : '0');
-            var l = document.createElement('span'); l.className = 'l'; l.textContent = 'ABC'[k];
+            var l = document.createElement('span'); l.className = 'l'; l.textContent = 'ABCD'[k];
             var t = document.createElement('span'); t.textContent = q[1][oi];
             b.appendChild(l); b.appendChild(t);
             b.addEventListener('click', function () { qzPick(b); });
