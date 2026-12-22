@@ -1,0 +1,270 @@
+/*!
+ * Copyright (c) Atomi Systems, Inc. All rights reserved.
+ * Version: 10.7.0
+ * Date: 2026.11.18
+ * Source Hash: 697e50efb1d5292e986d5f5b92021be821a102832d9ec086c0699b3282ecf9c8
+ */
+#lqMz5QfJ .ap-focused {
+	outline: 1px dashed black;
+	outline-offset: 1px;
+}
+#lqMz5QfJ p {
+	margin: 0;
+}
+#lqMz5QfJ ol,ul {
+	margin-top: 0px;
+	margin-bottom: 0px;
+}
+#lqMz5QfJ {
+	-webkit-tap-highlight-color: transparent;
+}
+
+.ap-input-fib-placeholder-slide-88-control-2 {
+  box-shadow: 0 0 0 2px rgba(41,128,189,0.8);
+  box-sizing: border-box;
+  border-radius: 4px;
+  position: relative;
+  display: inline-block;
+  vertical-align: baseline;
+  text-align: center;
+  border: none;
+  outline: none;
+  cursor: default;
+  margin: 2px 8px 2px 8px;
+  background: none;
+  padding: 0 3px 0 3px;
+  line-height: normal;
+  max-width: 1000px;
+}
+.ap-input-fib-placeholder-slide-88-control-2:focus-within{
+  box-shadow: 0 0 0 2px rgba(41,128,189);
+  box-sizing: border-box;
+}
+.ap-input-fib-slide-88-control-2 {
+  padding: 1px 1px 1px 1px;
+  background: none;
+  position: relative;
+  display: inline-block;
+  outline: none;
+  border: none;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  border-radius: 4px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 50px;
+  max-width: 100%;
+}
+
+.ap-correct-values-dropbtn:hover {
+  background-color: #ddd;
+}
+.ap-correct-values-dropdown {
+  position: relative;
+  display: inline-block;
+}
+.ap-correct-values-dropdown-content {
+  display: none;
+  position: absolute;
+  color: black;
+  background-color: #f1f1f1;
+  min-width: 100px;
+  box-shadow: 0px 8px 16px 0px rgba(0, 0, 0, 0.2);
+  z-index: 1;
+}
+.ap-correct-values-dropdown-content li
+{
+  color: black;
+  padding: 4px 4px;
+  cursor: auto;
+}
+.ap-correct-values-dropdown-content li:hover {
+  background-color: #ddd;
+}
+.ap-correct-values-dropdown:hover .ap-correct-values-dropdown-content {
+  min-width: 100px;
+}
+.ap-correct-values-dropdown:hover{
+  background-color: #ddd;
+}
+
+
+/* Hotspot animation */
+@keyframes pulsate {
+	0% {
+		transform: scale(1);
+		opacity: 0.8;
+	}
+	45% {
+		transform: scale(1.75);
+		opacity: 0;
+	}
+}
+
+.ap-hotspot {
+	position: absolute;
+	transition: all .3s ease;
+	cursor: pointer;
+	border-radius: 50%;
+	z-index: 1;
+}
+
+.ap-hotspot .hs-ring {
+	position: absolute;
+	top: 0px;
+	left: 0px;
+	width: 100%;
+	height: 100%;
+	border-radius: 50%;
+	border: 1px solid;
+	margin: -1px auto auto -1px;
+	opacity: 0;
+	pointer-events: none;
+	animation: pulsate 3s ease-out infinite;
+}
+
+.ap-hotspot:hover .hs-ring {
+	animation: none;
+}
+
+
+table, th, td {
+	border-collapse: collapse;
+}
+
+/* Imported paragraph markers have independent paint, size and hanging position. */
+/* Animating a paragraph can reserialize its inline style with a space after ':'. */
+#lqMz5QfJ li[style*="--ap-hanging-indent:1"],
+#lqMz5QfJ li[style*="--ap-hanging-indent: 1"] {
+	text-indent: 0 !important;
+	position: relative;
+}
+#lqMz5QfJ li {
+	/* A child list keeps its own punctuation instead of inheriting its parent marker. */
+	--ap-numbering-marker: initial;
+}
+#lqMz5QfJ li::marker {
+	content: var(--ap-numbering-marker, normal);
+	color: var(--ap-bullet-color, inherit);
+	font-size: var(--ap-bullet-size, 1em);
+	/* Marker size affects its ink, not the authored paragraph line spacing. */
+	line-height: 0;
+}
+#lqMz5QfJ li[style*="--ap-bullet-picture:"],
+#lqMz5QfJ li[style*="--ap-text-marker"] {
+	list-style: none;
+	position: relative;
+}
+#lqMz5QfJ li[dir="ltr"][style*="--ap-marker-ltr-left-margin"] {
+	margin-left: var(--ap-marker-ltr-left-margin, 0px) !important;
+}
+#lqMz5QfJ li[dir="rtl"][style*="--ap-marker-rtl-right-margin"] {
+	margin-left: 0 !important;
+	margin-right: var(--ap-marker-rtl-right-margin, 0px) !important;
+}
+/* An imported hanging marker starts its slot on the first line's baseline. One
+   that needs more room ends a space before the text, as in the editor: the slot
+   takes the opposite direction, so an overflowing marker runs away from the text.
+   The marker text keeps the paragraph direction in an isolate, and the mark after
+   it keeps bidi rule L1 from moving the marker's trailing space. */
+#lqMz5QfJ li[style*="--ap-text-marker"]::before {
+	display: inline-block;
+	width: calc(-1 * var(--ap-bullet-offset));
+	white-space: pre;
+	color: var(--ap-bullet-color, inherit);
+	font-size: var(--ap-bullet-size, 1em);
+	line-height: 0;
+}
+#lqMz5QfJ li[dir="ltr"][style*="--ap-text-marker"]::before {
+	content: "\2066" var(--ap-numbering-marker, var(--ap-text-marker)) "\2069\200E";
+	direction: rtl;
+	text-align: left;
+	margin-left: var(--ap-bullet-offset);
+}
+#lqMz5QfJ li[dir="rtl"][style*="--ap-text-marker"]::before {
+	content: "\2067" var(--ap-numbering-marker, var(--ap-text-marker)) "\2069\200F";
+	direction: ltr;
+	text-align: right;
+	margin-right: var(--ap-bullet-offset);
+}
+/* Ordinary list markers share the existing counter/paint channel, but sit
+   against the first text rather than at the outside edge of the whole item.
+   The 40px reservation follows each item's computed direction, including live
+   dir=auto; physical alignment and authored signed indents stay independent. */
+#lqMz5QfJ li[data-ap-list-marker="inline"] {
+	margin-inline-start: var(--ap-list-start) !important;
+	margin-inline-end: var(--ap-list-end, 0px) !important;
+	text-indent: 0 !important;
+}
+#lqMz5QfJ li[data-ap-list-marker="inline"][dir="rtl"] {
+	margin-left: 0 !important;
+	margin-right: calc(var(--ap-list-start) + var(--ap-list-end, 0px)) !important;
+}
+#lqMz5QfJ li[data-ap-list-marker="inline"][style*="--ap-text-marker"]::before {
+	position: absolute;
+	line-height: inherit;
+	content: "\2066" var(--ap-numbering-marker, var(--ap-text-marker)) "\2069\200E";
+	direction: rtl;
+	text-align: right;
+	margin-left: var(--ap-bullet-offset);
+	margin-right: 0;
+}
+#lqMz5QfJ li[data-ap-list-marker="inline"][dir="rtl"][style*="--ap-text-marker"]::before {
+	content: "\2067" var(--ap-numbering-marker, var(--ap-text-marker)) "\2069\200F";
+	direction: ltr;
+	text-align: left;
+	margin-left: 0;
+	margin-right: var(--ap-bullet-offset);
+}
+/* :dir() follows live Auto in current engines. Static directions do not need
+   it; older engines keep the native marker for every unresolved Auto item. */
+@supports selector(:dir(rtl)) {
+	#lqMz5QfJ li[data-ap-list-marker="inline"]:dir(rtl) {
+		margin-left: 0 !important;
+		margin-right: calc(var(--ap-list-start) + var(--ap-list-end, 0px)) !important;
+	}
+	#lqMz5QfJ li[data-ap-list-marker="inline"]:dir(rtl)[style*="--ap-text-marker"]::before {
+		content: "\2067" var(--ap-numbering-marker, var(--ap-text-marker)) "\2069\200F";
+		direction: ltr;
+		text-align: left;
+		margin-left: 0;
+		margin-right: var(--ap-bullet-offset);
+	}
+}
+/* Keep the old placement on older engines for every unresolved live-Auto item.
+   The exporter records the padding of the actual opened legacy list levels. */
+@supports not selector(:dir(rtl)) {
+	#lqMz5QfJ li[data-ap-list-auto-legacy="true"] {
+		list-style-type: inherit;
+		margin-left: var(--ap-list-legacy-left) !important;
+		margin-right: var(--ap-list-legacy-right) !important;
+		text-indent: var(--ap-list-legacy-indent) !important;
+	}
+	#lqMz5QfJ li[data-ap-list-auto-legacy="true"]::before {
+		display: none;
+	}
+}
+/* A non-default authored marker size keeps the generated marker in flow in the
+   item's start slot, as imported hanging markers do: it ends a space before the
+   first text, overflows away from it and shares the text baseline. line-height 0
+   keeps the authored line spacing. */
+#lqMz5QfJ li[data-ap-list-marker="inline"][data-ap-list-sized-legacy="true"][style*="--ap-text-marker"]::before {
+	position: static;
+	line-height: 0;
+}
+#lqMz5QfJ li[style*="--ap-bullet-picture:"]::before {
+	content: "";
+	position: absolute;
+	inset-inline-start: var(--ap-bullet-offset, -1em);
+	top: 0.15em;
+	width: calc(var(--ap-bullet-size, 1em) * 0.7);
+	height: calc(var(--ap-bullet-size, 1em) * 0.7);
+	background: var(--ap-bullet-picture) center / contain no-repeat;
+}
+#lqMz5QfJ li[data-ap-picture-bullet-continuation="true"]::before {
+	content: none;
+}
+/* Text effects hide list markers by setting the item's list-style-type to none. */
+#lqMz5QfJ li[style*="list-style-type: none"]::before {
+	display: none;
+}
