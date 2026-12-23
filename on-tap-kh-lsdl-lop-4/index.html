@@ -373,12 +373,34 @@ textarea.essay:focus{box-shadow:0 0 0 4px rgba(255,198,26,.55)}
 .topbar .toolbtn#btn-full{flex-basis:160px}
 @media (max-width:900px){#btn-full .dai{display:none}.topbar .toolbtn,.topbar .toolbtn#btn-full{flex:1 1 0;max-width:132px;font-size:12.5px}}
 @media (max-width:760px){.topbar{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;padding:12px 10px 6px}.topbar #ver{grid-column:1/-1;justify-self:start;margin:6px 0 8px 58px}.topbar .toolbtn,.topbar .toolbtn#btn-full{grid-column:span 2;max-width:none;width:100%;height:40px;min-height:40px}.topbar .toolbtn#btn-slow,.topbar .toolbtn#btn-full{grid-column:span 3}.hero h1{font-size:24px}#btn-full .dai{display:inline}}
+.screen>.back-row:not(.bottom){display:none}
+.topbar .toolbtn#btn-back-top{flex:0 0 auto;margin:0 auto 0 0;padding:0 16px;font-size:14.5px;background:#fff;color:#075e86;border:3px solid var(--blue)}
+.back-row.bottom{justify-content:center}
+.back-row.bottom .backbtn{min-height:46px;padding:6px 20px 6px 10px;font-size:17px;border-width:3px;box-shadow:0 3px 0 #b9d9ec}
+.back-row.bottom .back-arrow{width:28px;height:28px;font-size:17px}
+@media (max-width:760px){.topbar .toolbtn#btn-back-top{grid-column:1/-1;justify-self:start;width:auto;margin:6px 0 8px 58px}}
+.topbar{background:rgba(196,233,255,.86);backdrop-filter:blur(10px);box-shadow:0 4px 14px rgba(11,80,120,.12)}
+#quiz-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+#quiz-head h2{margin-right:auto}
+#quiz-head img{display:none}
+#quiz-head .pill,#quiz-head #btn-pause{margin:0;height:44px;min-height:44px;display:inline-flex;align-items:center;padding:0 18px;font-size:16px!important}
+#scr-subject .qactions{display:grid;grid-template-columns:62px repeat(3,minmax(0,1fr));gap:12px;align-items:center}
+#scr-subject .qactions button{min-height:56px;height:100%;justify-content:center;font-size:17px;display:inline-flex;align-items:center}
+#qpanel .qactions{justify-content:center;gap:10px}
+#qpanel .qactions button{min-height:50px;height:50px;font-size:17px;min-width:170px;justify-content:center;display:inline-flex;align-items:center;padding:0 20px}
+#scr-summary .qactions{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:12px}
+#scr-summary .qactions button{min-height:54px;height:100%;justify-content:center;font-size:17px;display:inline-flex;align-items:center;padding:8px 12px}
+#btn-guide-back{display:none}
+.guide-actions{grid-template-columns:1fr 1fr}
+@media (min-width:761px){.guide-btns{grid-template-columns:repeat(3,auto);gap:8px}.guide-btns .stop{grid-column:auto}.gbtn{min-width:0;min-height:44px;padding:8px 14px;white-space:nowrap}#subtitle{max-height:72px}}
+@media (max-width:760px){#quiz-head h2{width:100%;font-size:21px!important}#quiz-head .pill,#quiz-head #btn-pause{flex:1;justify-content:center;padding:0 6px;font-size:14px!important;white-space:nowrap}#scr-subject .qactions{grid-template-columns:1fr}#scr-subject .qactions img{display:none}#qpanel .qactions button{flex:1 1 140px;min-width:0;font-size:15px;padding:0 10px}#scr-summary .qactions{grid-template-columns:1fr 1fr}.guide-actions{grid-template-columns:1fr}}
 @media (max-width:760px){.topbar{position:static;gap:6px}.toolbtn{height:40px;min-height:40px;font-size:12.5px;padding:4px 8px}#guide{flex-wrap:wrap;row-gap:6px}#guide>div:not(.guide-btns){flex:1 1 0}.guide-btns{flex-direction:row;width:100%}.gbtn{flex:1;min-width:0;min-height:40px;font-size:13px;padding:6px 4px}#subtitle{max-height:66px}#badge{bottom:calc(178px + env(safe-area-inset-bottom,0px))}}\n</style>
 </head>
 <body>
 <img id="logo" src="tn/04ef63c8f6d1.png" alt="Logo Trường TH và THCS Đa Phước">
 <img id="badge" src="tn/2636ccb58c28.png" alt="thayhanhtieuhoc">
 <div class="topbar">
+  <button class="toolbtn" id="btn-back-top" style="display:none" aria-label="Quay lại màn hình trước">← Quay lại</button>
   <span class="version-pill" id="ver">Phiên bản 1.4</span>
   <button class="toolbtn" id="btn-home">⌂ Trang chính</button>
   <button class="toolbtn off" id="btn-music">♪ Nhạc: Tắt</button>
@@ -400,7 +422,7 @@ textarea.essay:focus{box-shadow:0 0 0 4px rgba(255,198,26,.55)}
     <div class="func-row" role="group" aria-label="Chức năng">
       <button class="funcbtn guide" data-open-guide>📖 Hướng dẫn làm bài</button>
       <button class="funcbtn hello" id="btn-welcome">🔊 Nghe Muse chào</button>
-      <button class="funcbtn owl" id="btn-owl">🦉 Nghe chú Cú Chuyên Cần nhắc</button>
+      <button class="funcbtn owl" id="btn-owl">🦉 Nghe Cú nhắc bài</button>
     </div>
     <div class="subjects">
       <button class="subject-card" data-subject="kh">
@@ -457,7 +479,7 @@ textarea.essay:focus{box-shadow:0 0 0 4px rgba(255,198,26,.55)}
 
   <section class="screen" id="scr-quiz">
     <div class="back-row"><button class="backbtn" data-back="scr-subject" aria-label="Quay lại thẻ kiến thức"><span class="back-arrow">←</span> Quay lại</button></div>
-    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
+    <div id="quiz-head">
       <h2 class="baloo" id="quiz-subject" style="font-size:26px"></h2>
       <img src="tn/49ed342d4dd4.png" alt="Muse gợi ý qua điện thoại" style="width:86px"><span class="pill grey" id="quiz-time" style="font-size:16px;padding:8px 16px">⏱ 00:00</span><button class="ghostbtn" id="btn-pause">⏸ Tạm dừng</button><span class="pill purple" id="quiz-score" style="font-size:16px;padding:8px 16px">⭐ 0 điểm</span>
     </div>
@@ -725,7 +747,7 @@ var state={subject:null,mode:"easy",qIndex:0,score:0,results:[],attempts:0,hintL
 var player=$("player"),lastClip="welcome",musicOn=false,audioCtx=null,musicTimer=null;
 player.defaultPlaybackRate=player.playbackRate=1.1;
 
-function showScreen(id){$("ver").style.visibility=id==="scr-home"?"":"hidden";document.querySelectorAll(".screen").forEach(function(s){s.classList.remove("active")});$(id).classList.add("active");window.scrollTo({top:0,behavior:"smooth"})}
+function showScreen(id){$("ver").style.display=id==="scr-home"?"":"none";$("btn-back-top").style.display=id==="scr-home"?"none":"";document.querySelectorAll(".screen").forEach(function(s){s.classList.remove("active")});$(id).classList.add("active");window.scrollTo({top:0,behavior:"smooth"})}
 function setSubtitle(text){$("subtitle").innerHTML='<span class="who">Muse:</span> '+text}
 function setAudioStatus(t){var el=$("audio-status");if(el)el.textContent=t}
 /* Static clip map: every clip is declared in markup with data-clip-id and a
@@ -822,6 +844,7 @@ document.querySelectorAll("[data-back]").forEach(function(b){
     showScreen(b.getAttribute("data-back"));
   };
 });
+$("btn-back-top").onclick=function(){var b=document.querySelector(".screen.active [data-back]");if(b)b.click()};
 $("btn-welcome").onclick=function(){speak("welcome")};
 $("btn-owl").onclick=function(){speak("owl")};
 function openGuide(){$("guide-modal").classList.add("open");speak("guide")}
