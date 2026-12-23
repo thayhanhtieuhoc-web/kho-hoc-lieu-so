@@ -374,7 +374,7 @@ textarea.essay:focus{box-shadow:0 0 0 4px rgba(255,198,26,.55)}
 .topbar .toolbtn{flex:0 1 132px;min-width:0;height:44px;min-height:44px;padding:0 4px;font-size:13.5px;white-space:nowrap;display:flex;align-items:center;justify-content:center}
 .topbar .toolbtn#btn-full{flex-basis:160px}
 @media (max-width:900px){#btn-full .dai{display:none}.topbar .toolbtn,.topbar .toolbtn#btn-full{flex:1 1 0;max-width:132px;font-size:12.5px}}
-@media (max-width:760px){.topbar{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;padding:12px 10px 6px}.topbar #ver{grid-column:1/-1;justify-self:start;margin:6px 0 8px 58px}.topbar .toolbtn,.topbar .toolbtn#btn-full{grid-column:span 2;max-width:none;width:100%;height:40px;min-height:40px}.topbar .toolbtn#btn-slow,.topbar .toolbtn#btn-full{grid-column:span 3}.hero h1{font-size:24px}#btn-full .dai{display:inline}}
+@media (max-width:760px){.topbar{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;padding:12px 10px 6px}.topbar #ver{grid-column:1/-1;justify-self:start;margin:6px 0 8px 58px}.topbar .toolbtn,.topbar .toolbtn#btn-full{grid-column:span 2;max-width:none;width:100%;height:40px;min-height:40px}.topbar .toolbtn#sel-rate,.topbar .toolbtn#btn-full{grid-column:span 3}.hero h1{font-size:24px}#btn-full .dai{display:inline}}
 .screen>.back-row:not(.bottom){display:none}
 .topbar .toolbtn#btn-back-top{flex:0 0 auto;margin:0 auto 0 0;padding:0 16px;font-size:14.5px;background:#fff;color:#075e86;border:3px solid var(--blue)}
 .back-row.bottom{justify-content:center}
@@ -398,6 +398,8 @@ textarea.essay:focus{box-shadow:0 0 0 4px rgba(255,198,26,.55)}
 @media (max-width:760px){#quiz-head h2{width:100%;font-size:21px!important}#quiz-head .pill,#quiz-head #btn-pause{flex:1;justify-content:center;padding:0 6px;font-size:14px!important;white-space:nowrap}#scr-subject .qactions{grid-template-columns:1fr}#scr-subject .qactions img{display:none}#qpanel .qactions button{flex:1 1 140px;min-width:0;font-size:15px;padding:0 10px}#scr-summary .qactions{grid-template-columns:1fr 1fr}.guide-actions{grid-template-columns:1fr}}
 .hero h1{color:#043a5e;-webkit-text-stroke:1.2px #043a5e;paint-order:stroke fill;text-shadow:0 3px 0 #fff,0 0 12px #fff,0 0 4px #fff}
 @media (max-width:760px){.topbar{position:static;gap:6px}.toolbtn{height:40px;min-height:40px;font-size:12.5px;padding:4px 8px}#guide{flex-wrap:wrap;row-gap:6px}#guide>div:not(.guide-btns){flex:1 1 0}.guide-btns{flex-direction:row;width:100%}.gbtn{flex:1;min-width:0;min-height:40px;font-size:13px;padding:6px 4px}#subtitle{max-height:66px}#badge{bottom:calc(178px + env(safe-area-inset-bottom,0px))}}
+.topbar select.toolbtn{cursor:pointer;font-family:inherit;text-align:center;text-align-last:center;padding:0 4px}
+.topbar select.toolbtn option{background:#fff;color:#173a5e;font-weight:700}
 </style>
 </head>
 <body>
@@ -411,7 +413,7 @@ textarea.essay:focus{box-shadow:0 0 0 4px rgba(255,198,26,.55)}
   <button class="toolbtn" id="btn-home">⌂ Trang chính</button>
   <button class="toolbtn off" id="btn-music">♪ Nhạc: Tắt</button>
   <button class="toolbtn" id="btn-voice">🔊 Giọng: Bật</button>
-  <button class="toolbtn off" id="btn-slow">🐢 Chậm: Tắt</button>
+  <select class="toolbtn" id="sel-rate" aria-label="Chọn tốc độ đọc"><option value="0.9">🐢 Chậm</option><option value="1.1" selected>🎧 Chuẩn</option><option value="1.3">🐇 Nhanh</option></select>
   <button class="toolbtn" id="btn-full">⛶ Toàn màn<span class="dai">&nbsp;hình</span></button>
 </div>
 <div class="wrap">
@@ -932,12 +934,9 @@ document.addEventListener("keydown",function(e){
   var n="1234".indexOf(e.key),list=document.querySelectorAll("#qbody .opt,#qbody .img-opt");
   if(n>=0&&list[n])list[n].click();
 });
-$("btn-slow").onclick=function(){
-  var slow=player.defaultPlaybackRate>1;
-  player.defaultPlaybackRate=player.playbackRate=slow?0.9:1.1;
-  this.textContent="🐢 Chậm: "+(slow?"Bật":"Tắt");
-  this.classList.toggle("off",!slow);
-};
+function setRate(v){player.defaultPlaybackRate=player.playbackRate=+v}
+$("sel-rate").onchange=function(){setRate(this.value);try{localStorage.setItem("tocdo_doc",this.value)}catch(e){}};
+try{var r0=localStorage.getItem('tocdo_doc');if(r0==="0.9"||r0==="1.3"){$("sel-rate").value=r0;setRate(r0)}}catch(e){}
 $("btn-rew").onclick=function(){
   if(!state.voiceOn||!player.getAttribute("src"))return;
   player.currentTime=Math.max(0,player.currentTime-5);

@@ -1,5 +1,26 @@
 <!DOCTYPE html>
 <html lang="vi"><head><meta charset="utf-8">
+<style id="tocdo-css">select.tocdo-chon{cursor:pointer;font-family:inherit;width:auto!important;min-width:0;flex:0 0 auto;padding-left:8px!important;padding-right:4px!important;font-size:15px}select.tocdo-chon option{background:#fff;color:#173a5e;font-weight:700}</style>
+<script id="tocdo-js">(function(){
+var A='[data-a="mute"]',C='btn',R=1.1,dang=new Set();
+try{var v=+localStorage.getItem('tocdo_doc');if(v===.9||v===1.1||v===1.3)R=v}catch(e){}
+function dat(a){if(a.playbackRate!==a._tdDat)a._tdGoc=a.playbackRate;var k=a.preservesPitch===false?R/1.1:R;a.playbackRate=a._tdGoc*k;a._tdDat=a.playbackRate}
+var M=HTMLMediaElement.prototype,play=M.play;
+M.play=function(){if(this.tagName==='AUDIO'&&!this.loop){dang.add(this);dat(this)}return play.apply(this,arguments)};
+var S=window.speechSynthesis;
+if(S){var noi=S.speak.bind(S);try{S.speak=function(u){if(u._tdGoc==null)u._tdGoc=u.rate;u.rate=u._tdGoc*R/1.1;return noi(u)}}catch(e){}}
+function doi(v){R=+v;try{localStorage.setItem('tocdo_doc',v)}catch(e){}dang.forEach(function(a){if(!a.paused)dat(a)});
+ document.querySelectorAll('select.tocdo-chon').forEach(function(s){s.value=v})}
+function gan(){document.querySelectorAll(A).forEach(function(b){var n=b.nextElementSibling;
+ if(n&&n.classList.contains('tocdo-chon')){if(n._song)return;n.remove()}
+ var s=document.createElement('select');s._song=1;s.className=(C+' tocdo-chon').trim();s.title='Tốc độ đọc';s.setAttribute('aria-label','Chọn tốc độ đọc');
+ s.innerHTML='<option value="0.9">🐢 Chậm</option><option value="1.1" selected>🎧 Chuẩn</option><option value="1.3">🐇 Nhanh</option>';s.value=String(R);
+ s.onchange=function(){doi(this.value)};s.onclick=function(e){e.stopPropagation()};
+ b.insertAdjacentElement('afterend',s)})}
+function chay(){gan();new MutationObserver(gan).observe(document.body,{childList:true,subtree:true})}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',chay);else chay();
+})();</script>
+
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>VUI HỌC CÙNG THẦY HẠNH MỖI NGÀY – Bài luyện 10 câu</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;700&display=swap&subset=vietnamese">

@@ -27,7 +27,8 @@ header.dau h1{font-size:clamp(17px,1.7vw,22px)}
 #lop .o.cot > .trich{font-size:2.5cqw!important}
 #lop .o:has(> .dong-ket) .hang:has(.nut-sk){flex-wrap:nowrap!important;gap:1cqw!important}
 #lop .o:has(> .dong-ket) .nut-sk{white-space:nowrap}
-</style></head>
+</style><style id="tocdo-css">select#b-toc{background:transparent;color:inherit;border:1px solid rgba(127,127,127,.45);border-radius:8px;font-family:inherit;cursor:pointer;padding:3px 2px;height:32px;max-width:104px}select#b-toc option{background:#fff;color:#173a5e;font-weight:700}</style>
+</head>
 <body>
 <title>Thực hành: Chai lọc nước</title>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -308,7 +309,7 @@ details.ve b{font-weight:800}
         </div>
         <span id="gio">0:00 / 0:00</span>
         <button id="b-cc" type="button" class="bat nho" aria-pressed="true" title="Phụ đề">CC</button>
-        <button id="b-toc" type="button" class="nho" title="Tốc độ đọc">1×</button>
+        <select id="b-toc" class="nho" title="Tốc độ đọc" aria-label="Chọn tốc độ đọc"><option value="0.9">🐢 Chậm</option><option value="1.1" selected>🎧 Chuẩn</option><option value="1.3">🐇 Nhanh</option></select>
         <button id="b-man" type="button" aria-label="Toàn màn hình" title="Toàn màn hình">⛶</button>
       </div>
       <div class="xoay">Xoay ngang điện thoại để xem to hơn.</div>
@@ -1108,7 +1109,7 @@ function phat(id, tu = 0){
   if (tu > .3 || !giongViet || !window.speechSynthesis) return null;
   const nghe = new EventTarget(); const gia = {paused: false, pause(){ this.paused = true; try { speechSynthesis.cancel(); } catch(e){} nghe.dispatchEvent(new Event("pause")); },
     addEventListener: (k, f, o) => nghe.addEventListener(k, f, o)};
-  const u = new SpeechSynthesisUtterance(m.doc || m.chu); u.voice = giongViet; u.lang = giongViet.lang; u.rate = .95 * P.toc;
+  const u = new SpeechSynthesisUtterance(m.doc || m.chu); u.voice = giongViet; u.lang = giongViet.lang; u.rate = .95 * P.toc / 1.1;
   const me = {id, a: gia}; dangNoi = me;
   u.onend = () => { gia.paused = true; if (dangNoi === me) dangNoi = null; nghe.dispatchEvent(new Event("ended")); };
   try { speechSynthesis.cancel(); speechSynthesis.speak(u); } catch(e){ dangNoi = null; return null; }
@@ -1889,7 +1890,7 @@ $("#b-lui").onclick = () => { if (P.i > 0) moCanh(P.i - 1); };
 $("#b-toi").onclick = () => { if (P.i < CANH.length - 1 && (P.xong.has(P.i) || P.coXem)) moCanh(P.i + 1); };
 nutTiep.onclick = () => { if (P.i < CANH.length - 1) moCanh(P.i + 1); };
 $("#b-cc").onclick = e => { P.cc = !P.cc; e.currentTarget.classList.toggle("bat", P.cc); e.currentTarget.setAttribute("aria-pressed", P.cc); phude.hidden = !pdHt || !P.cc; };
-$("#b-toc").onclick = e => { const ds = [1, 1.25, .75]; P.toc = ds[(ds.indexOf(P.toc) + 1) % ds.length]; e.currentTarget.textContent = P.toc + "×"; if (dangNoi && dangNoi.a.playbackRate != null) dangNoi.a.playbackRate = P.toc; if (P.rt && P.rt.phim) P.rt.phim.playbackRate = P.toc; };
+(function(){var o=$("#b-toc");function dat(v){P.toc=+v;if(dangNoi&&dangNoi.a.playbackRate!=null)dangNoi.a.playbackRate=P.toc;if(P.rt&&P.rt.phim)P.rt.phim.playbackRate=P.toc}var v="1.1";try{var n=localStorage.getItem('tocdo_doc');if(n==="0.9"||n==="1.3")v=n}catch(e){}o.value=v;dat(v);o.onchange=function(){dat(o.value);try{localStorage.setItem("tocdo_doc",o.value)}catch(e){}}})();
 $("#b-man").onclick = () => { try { if (document.fullscreenElement) document.exitFullscreen(); else $("#khung").requestFullscreen().catch(() => {}); } catch(e){} };
 $("#co-xem").onchange = e => { P.coXem = e.target.checked; veMenu(); capNut(); };
 const th = $("#thanh");
