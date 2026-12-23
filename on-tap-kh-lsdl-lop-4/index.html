@@ -367,8 +367,12 @@ textarea.essay:focus{box-shadow:0 0 0 4px rgba(255,198,26,.55)}
 #pause-cover{position:fixed;inset:0;z-index:95;display:none;align-items:center;justify-content:center;padding:14px;background:rgba(10,50,80,.92)}
 #pause-cover.open{display:flex}
 @media (min-width:761px){.guide-btns{display:grid;grid-template-columns:1fr 1fr}.guide-btns .stop{grid-column:1/-1}}
-.topbar #ver{margin:0 auto 0 0;font-size:13.5px;padding:7px 12px;white-space:nowrap}
-@media (min-width:761px){.topbar{gap:8px}.topbar .toolbtn{font-size:14px;padding:8px 11px}}
+.topbar{padding:14px 14px 8px 84px;gap:8px;flex-wrap:nowrap;align-items:center}
+.topbar #ver{margin:0 auto 0 0;flex:0 0 auto;font-size:13.5px;line-height:20px;padding:8px 13px;white-space:nowrap}
+.topbar .toolbtn{flex:0 1 132px;min-width:0;height:44px;min-height:44px;padding:0 4px;font-size:13.5px;white-space:nowrap;display:flex;align-items:center;justify-content:center}
+.topbar .toolbtn#btn-full{flex-basis:160px}
+@media (max-width:900px){#btn-full .dai{display:none}.topbar .toolbtn,.topbar .toolbtn#btn-full{flex:1 1 0;max-width:132px;font-size:12.5px}}
+@media (max-width:760px){.topbar{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;padding:12px 10px 6px}.topbar #ver{grid-column:1/-1;justify-self:start;margin:6px 0 8px 58px}.topbar .toolbtn,.topbar .toolbtn#btn-full{grid-column:span 2;max-width:none;width:100%;height:40px;min-height:40px}.topbar .toolbtn#btn-slow,.topbar .toolbtn#btn-full{grid-column:span 3}.hero h1{font-size:24px}#btn-full .dai{display:inline}}
 @media (max-width:760px){.topbar{position:static;gap:6px}.toolbtn{height:40px;min-height:40px;font-size:12.5px;padding:4px 8px}#guide{flex-wrap:wrap;row-gap:6px}#guide>div:not(.guide-btns){flex:1 1 0}.guide-btns{flex-direction:row;width:100%}.gbtn{flex:1;min-width:0;min-height:40px;font-size:13px;padding:6px 4px}#subtitle{max-height:66px}#badge{bottom:calc(178px + env(safe-area-inset-bottom,0px))}}\n</style>
 </head>
 <body>
@@ -377,10 +381,10 @@ textarea.essay:focus{box-shadow:0 0 0 4px rgba(255,198,26,.55)}
 <div class="topbar">
   <span class="version-pill" id="ver">Phiên bản 1.4</span>
   <button class="toolbtn" id="btn-home">⌂ Trang chính</button>
-  <button class="toolbtn off" id="btn-music">♪ Nhạc nền: Tắt</button>
-  <button class="toolbtn" id="btn-voice">🔊 Giọng đọc: Bật</button>
-  <button class="toolbtn off" id="btn-slow">🐢 Đọc chậm: Tắt</button>
-  <button class="toolbtn" id="btn-full">⛶ Toàn màn hình</button>
+  <button class="toolbtn off" id="btn-music">♪ Nhạc: Tắt</button>
+  <button class="toolbtn" id="btn-voice">🔊 Giọng: Bật</button>
+  <button class="toolbtn off" id="btn-slow">🐢 Chậm: Tắt</button>
+  <button class="toolbtn" id="btn-full">⛶ Toàn màn<span class="dai">&nbsp;hình</span></button>
 </div>
 <div class="wrap">
   <section class="screen active" id="scr-home">
@@ -721,7 +725,7 @@ var state={subject:null,mode:"easy",qIndex:0,score:0,results:[],attempts:0,hintL
 var player=$("player"),lastClip="welcome",musicOn=false,audioCtx=null,musicTimer=null;
 player.defaultPlaybackRate=player.playbackRate=1.1;
 
-function showScreen(id){$("ver").style.display=id==="scr-home"?"":"none";document.querySelectorAll(".screen").forEach(function(s){s.classList.remove("active")});$(id).classList.add("active");window.scrollTo({top:0,behavior:"smooth"})}
+function showScreen(id){$("ver").style.visibility=id==="scr-home"?"":"hidden";document.querySelectorAll(".screen").forEach(function(s){s.classList.remove("active")});$(id).classList.add("active");window.scrollTo({top:0,behavior:"smooth"})}
 function setSubtitle(text){$("subtitle").innerHTML='<span class="who">Muse:</span> '+text}
 function setAudioStatus(t){var el=$("audio-status");if(el)el.textContent=t}
 /* Static clip map: every clip is declared in markup with data-clip-id and a
@@ -802,7 +806,7 @@ $("btn-replay").onclick=function(){unlockAudio();pendingClip=null;speak(lastClip
 $("btn-stop").onclick=function(){pendingClip=null;player.pause();setSpeaking(false);setAudioStatus("Tiếng: đã dừng đọc • Phiên bản 1.4")};
 $("btn-voice").onclick=function(){
   state.voiceOn=!state.voiceOn;
-  this.textContent=state.voiceOn?"🔊 Giọng đọc: Bật":"🔇 Giọng đọc: Tắt";
+  this.textContent=state.voiceOn?"🔊 Giọng: Bật":"🔇 Giọng: Tắt";
   this.classList.toggle("off",!state.voiceOn);
   if(!state.voiceOn){player.pause();setSpeaking(false)}
 };
@@ -852,7 +856,7 @@ function playMelody(){
 }
 $("btn-music").onclick=function(){
   musicOn=!musicOn;
-  this.textContent=musicOn?"♪ Nhạc nền: Bật":"♪ Nhạc nền: Tắt";
+  this.textContent=musicOn?"♪ Nhạc: Bật":"♪ Nhạc: Tắt";
   this.classList.toggle("off",!musicOn);
   if(musicOn){
     if(!audioCtx)audioCtx=new (window.AudioContext||window.webkitAudioContext)();
@@ -936,7 +940,7 @@ $("btn-resume").onclick=function(){$("pause-cover").classList.remove("open")};
 $("btn-slow").onclick=function(){
   var slow=player.defaultPlaybackRate>1;
   player.defaultPlaybackRate=player.playbackRate=slow?0.9:1.1;
-  this.textContent="🐢 Đọc chậm: "+(slow?"Bật":"Tắt");
+  this.textContent="🐢 Chậm: "+(slow?"Bật":"Tắt");
   this.classList.toggle("off",!slow);
 };
 $("btn-rew").onclick=function(){
