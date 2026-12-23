@@ -1,0 +1,1310 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ôn tập Khoa học, Lịch sử và Địa lí lớp 4</title>
+<link rel="icon" href="data:,">
+<style>
+@font-face{font-family:'Quicksand';font-weight:300 600;font-display:swap;src:url(tn/e3b3aa456c2e.ttf) format('truetype')}
+@font-face{font-family:'Quicksand';font-weight:700 900;font-display:swap;src:url(tn/169e077bb722.ttf) format('truetype')}
+:root{--ink:#173a5e;--blue:#0b7fab;--sky:#e8f7ff;--green:#1d9e62;--orange:#f2780c;--red:#e23b3b;--purple:#7b4fd0;--yellow:#ffc61a;--muted:#4d6a86}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Quicksand',system-ui,sans-serif;color:var(--ink);background:linear-gradient(180deg,#bfe9ff 0,#e8f7ff 340px,#fff7e6 100%);min-height:100vh;font-size:18px;line-height:1.45;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+h1,h2,h3,.baloo{font-family:'Quicksand',sans-serif;line-height:1.15}
+button{font-family:inherit;cursor:pointer}
+#logo{position:fixed;top:10px;left:10px;width:62px;height:62px;object-fit:contain;background:#fff;border-radius:50%;padding:4px;box-shadow:0 4px 14px rgba(11,80,120,.25);z-index:60}
+#badge{position:fixed;right:10px;bottom:calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));width:132px;z-index:60;pointer-events:none;filter:drop-shadow(0 3px 8px rgba(0,0,0,.25))}
+.topbar{position:sticky;top:0;z-index:50;display:flex;gap:8px;justify-content:flex-end;align-items:center;padding:12px 14px 8px 84px;flex-wrap:wrap}
+.toolbtn{height:46px;min-height:46px;padding:8px 14px;border:3px solid #fff;border-radius:999px;background:var(--blue);color:#fff;font-weight:900;font-size:15px;box-shadow:0 4px 10px rgba(11,80,120,.3)}
+.toolbtn.off{background:#8aa6bb}
+.toolbtn:active{transform:scale(.96)}
+.wrap{max-width:1080px;margin:0 auto;padding:6px 16px 200px}
+.screen{display:none}
+.screen.active{display:block;animation:fadein .35s ease}
+@keyframes fadein{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.hero{text-align:center;padding:8px 0 4px}
+.hero h1{font-size:clamp(30px,5.4vw,52px);color:#075e86;text-shadow:0 2px 0 #fff}
+.hero .sub{font-size:clamp(17px,2.6vw,22px);font-weight:800;color:#33597a;margin-top:6px}
+.hero-grid{display:grid;grid-template-columns:190px 1fr 170px;gap:10px;align-items:end;max-width:900px;margin:10px auto 0}
+.hero-grid .muse{width:190px;filter:drop-shadow(0 10px 14px rgba(11,80,120,.3))}
+.hero-grid .owl{width:170px;filter:drop-shadow(0 10px 14px rgba(11,80,120,.3))}
+.bubble{background:#fff;border:4px solid var(--yellow);border-radius:26px;padding:16px 18px;font-size:clamp(17px,2.4vw,21px);font-weight:800;box-shadow:0 8px 20px rgba(11,80,120,.15)}
+.bubble small{display:block;margin-top:8px;color:var(--muted);font-size:14px;font-weight:700}
+.subjects{display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:1fr;align-items:stretch;gap:18px;margin-top:18px}
+.subject-card{display:flex;flex-direction:column;height:100%;border:none;text-align:left;border-radius:28px;overflow:hidden;background:#fff;box-shadow:0 12px 28px rgba(11,80,120,.22);padding:0;transition:transform .15s;color:var(--ink)}
+.subject-card:hover{transform:translateY(-4px)}
+.subject-card img{width:100%;height:230px;object-fit:cover;display:block}
+.subject-card .body{padding:16px 20px 20px;flex:1;display:flex;flex-direction:column}
+.subject-card .go{margin-top:auto;padding-top:14px}
+.subject-card h2{font-size:30px}
+.subject-card p{font-weight:700;color:var(--muted);margin:6px 0 12px}
+.pill{display:inline-block;padding:5px 12px;border-radius:999px;font-weight:900;font-size:14px;margin:2px 4px 2px 0;color:#fff}
+.pill.blue{background:var(--blue)}.pill.green{background:var(--green)}.pill.orange{background:var(--orange)}.pill.purple{background:var(--purple)}.pill.red{background:var(--red)}.pill.grey{background:#6b87a0}
+.bigbtn{display:inline-flex;align-items:center;gap:8px;min-height:56px;padding:12px 26px;border:none;border-radius:999px;background:linear-gradient(180deg,#ffb03a,#f2780c);color:#fff;font-family:'Quicksand';font-size:21px;font-weight:800;box-shadow:0 6px 0 #b95a06,0 10px 18px rgba(242,120,12,.35)}
+.bigbtn:active{transform:translateY(4px);box-shadow:0 2px 0 #b95a06}
+.bigbtn.green{background:linear-gradient(180deg,#35c77f,#1d9e62);box-shadow:0 6px 0 #13734a,0 10px 18px rgba(29,158,98,.35)}
+.bigbtn.blue{background:linear-gradient(180deg,#2aa9d8,#0b7fab);box-shadow:0 6px 0 #075e86,0 10px 18px rgba(11,127,171,.35)}
+.bigbtn:disabled{opacity:.45;pointer-events:none}
+.ghostbtn{min-height:48px;padding:10px 20px;border:3px solid var(--blue);border-radius:999px;background:#fff;color:var(--blue);font-weight:900;font-size:17px}
+.ghostbtn:active{transform:scale(.96)}
+.back-row{display:flex;margin:10px 0 14px}
+.back-row.bottom{margin:22px 0 4px}
+.backbtn{display:inline-flex;align-items:center;gap:10px;min-height:58px;padding:12px 26px;border:4px solid var(--blue);border-radius:999px;background:#fff;color:#075e86;font-family:'Quicksand',sans-serif;font-size:22px;font-weight:800;box-shadow:0 6px 0 #b9d9ec,0 10px 18px rgba(11,80,120,.18)}
+.backbtn .back-arrow{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--blue);color:#fff;font-size:22px;line-height:1}
+.backbtn:active{transform:translateY(4px);box-shadow:0 2px 0 #b9d9ec}
+.panel{background:#fff;border-radius:26px;padding:20px;box-shadow:0 10px 24px rgba(11,80,120,.14);margin-top:18px}
+.panel h2{font-size:27px;margin-bottom:8px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:1fr;align-items:stretch;gap:16px;margin-top:16px}
+.kcard{height:100%;background:#fff;border-radius:24px;overflow:hidden;box-shadow:0 10px 22px rgba(11,80,120,.16);display:flex;flex-direction:column}
+.kcard .pic{height:140px;background-size:cover;background-position:center}
+.kcard .body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+.kcard h3{font-size:21px}
+.kcard .keys{font-weight:800;color:#33597a;font-size:16px}
+.kcard .remember{background:#fff3d6;border-radius:14px;padding:9px 12px;font-weight:900;color:#8a5a00;font-size:16px}
+.kcard .src{font-size:13.5px;color:var(--muted);font-weight:800}
+.listenbtn{margin-top:auto;min-height:48px;border:none;border-radius:999px;background:var(--purple);color:#fff;font-weight:900;font-size:16.5px;padding:10px 16px}
+.listenbtn:active{transform:scale(.96)}
+.mode-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:14px}
+.mode-row .modebtn{flex:1 1 220px;min-height:56px}
+.modebtn{min-height:48px;padding:10px 20px;border-radius:999px;border:3px solid #cfe6f2;background:#fff;font-weight:900;font-size:17px;color:var(--muted)}
+.modebtn.sel{border-color:var(--green);background:#e4f8ee;color:#13734a}
+.progress-wrap{background:#fff;border-radius:999px;height:26px;overflow:hidden;box-shadow:inset 0 2px 6px rgba(11,80,120,.2);margin:14px 0 6px}
+.progress-bar{height:100%;width:0;background:linear-gradient(90deg,#35c77f,#ffc61a);border-radius:999px;transition:width .4s ease}
+.qhead{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:10px}
+.qtitle{font-size:clamp(23px,3.6vw,32px);margin:4px 0 6px}
+.qinst{font-weight:800;color:#33597a;font-size:18px}
+.keyword-box{background:#eef7ff;border:3px dashed #7cc4e8;border-radius:18px;padding:12px 16px;margin:14px 0;font-weight:800}
+.keyword-box b{color:var(--blue)}
+.opts{display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:1fr;align-items:stretch;gap:14px;margin-top:16px}
+.opt{height:100%;min-height:72px;text-align:left;padding:16px 18px;border:4px solid #cfe6f2;border-radius:20px;background:#fff;font-size:19px;font-weight:800;color:var(--ink);display:flex;gap:12px;align-items:center}
+.opt .letter{flex:0 0 40px;width:40px;height:40px;border-radius:50%;background:var(--sky);color:var(--blue);display:grid;place-items:center;font-family:'Quicksand';font-size:20px}
+.opt:hover{border-color:#7cc4e8}
+.opt.correct{border-color:var(--green);background:#e4f8ee}
+.opt.correct .letter{background:var(--green);color:#fff}
+.opt.wrong{border-color:var(--red);background:#ffecec;animation:shake .35s}
+.opt.wrong .letter{background:var(--red);color:#fff}
+@keyframes shake{0%,100%{transform:none}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.tf-row{display:flex;gap:12px;align-items:center;background:#f4fbff;border:3px solid #d7ecf7;border-radius:18px;padding:13px 16px;margin-top:12px;flex-wrap:wrap}
+.tf-row p{flex:1 1 260px;font-weight:800;font-size:18.5px}
+.tf-btns{display:flex;gap:8px}
+.tfbtn{min-width:96px;min-height:52px;border-radius:999px;border:3px solid #cfe6f2;background:#fff;font-weight:900;font-size:18px;color:var(--ink)}
+.tfbtn.sel-true{border-color:var(--green);background:#e4f8ee;color:#13734a}
+.tfbtn.sel-false{border-color:var(--red);background:#ffecec;color:#b02a2a}
+.tf-row.ok{border-color:var(--green);background:#e4f8ee}
+.tf-row.bad{border-color:var(--red);background:#ffecec}
+.match-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
+.match-col{display:flex;flex-direction:column;gap:12px}
+.match-item{flex:1;display:flex;align-items:center;min-height:64px;padding:14px 16px;border:4px solid #cfe6f2;border-radius:18px;background:#fff;font-size:18.5px;font-weight:800;text-align:left;color:var(--ink)}
+.match-item.sel{border-color:var(--orange);background:#fff3e2}
+.match-item.done{border-color:var(--green);background:#e4f8ee;pointer-events:none}
+.match-item .pairtag{display:inline-block;min-width:30px;height:30px;line-height:30px;text-align:center;border-radius:50%;background:var(--green);color:#fff;font-weight:900;margin-right:8px}
+.tiles{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.tile{min-width:58px;min-height:58px;padding:8px 14px;border:4px solid #cfe6f2;border-radius:16px;background:#fff;font-family:'Quicksand';font-size:22px;font-weight:800;color:var(--ink)}
+.tile.used{opacity:.3;pointer-events:none}
+.answer-strip{min-height:64px;border:3px dashed #b9d9ec;border-radius:18px;background:#f4fbff;padding:10px 14px;margin-top:14px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-weight:900;font-size:20px}
+.answer-strip .placeholder{color:var(--muted);font-size:16.5px}
+.strip-chip{background:var(--purple);color:#fff;border-radius:12px;padding:7px 13px;border:none;font:inherit}
+.strip-chip.word{background:var(--blue)}
+.img-opts{display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:1fr;align-items:stretch;gap:14px;margin-top:16px}
+.img-opt{height:100%;display:flex;flex-direction:column;border:4px solid #cfe6f2;border-radius:20px;background:#fff;overflow:hidden;padding:0;text-align:center;color:var(--ink)}
+.img-opt .ph{height:190px;background-repeat:no-repeat;background-color:#e8f4fc}
+.img-opt .cap{flex:1;display:grid;place-items:center;padding:11px;font-weight:900;font-size:18.5px}
+.img-opt.correct{border-color:var(--green);background:#e4f8ee}
+.img-opt.wrong{border-color:var(--red);background:#ffecec;animation:shake .35s}
+.feedback{display:none;margin-top:18px;border-radius:20px;padding:16px 18px;font-weight:800;font-size:18.5px}
+.feedback.show{display:block}
+.feedback.good{background:#e4f8ee;border:3px solid var(--green)}
+.feedback.bad{background:#fff3e2;border:3px solid var(--orange)}
+.feedback .fb-title{font-family:'Quicksand';font-size:23px;margin-bottom:4px}
+.hintbox{display:none;margin-top:14px;background:#fff8e1;border:3px dashed var(--yellow);border-radius:18px;padding:13px 16px;font-weight:800}
+.hintbox.show{display:block}
+.qactions{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px;align-items:stretch}
+.qactions .bigbtn,.qactions .ghostbtn{min-height:56px;display:inline-flex;align-items:center;justify-content:center}
+textarea.essay{width:100%;min-height:170px;border:4px solid #cfe6f2;border-radius:20px;padding:16px;font-family:inherit;font-size:19px;font-weight:700;color:var(--ink);resize:vertical;margin-top:14px}
+textarea.essay:focus{outline:none;border-color:var(--blue)}
+.frame-chips{display:flex;flex-wrap:wrap;gap:9px;margin-top:12px}
+.frame-chip{min-height:46px;padding:9px 15px;border-radius:999px;border:3px solid #d9c8ff;background:#f4efff;font-weight:900;font-size:16px;color:#5b34a8}
+.sample{display:none;margin-top:18px;background:#f4fbff;border:3px solid #7cc4e8;border-radius:20px;padding:16px 18px}
+.sample.show{display:block}
+.sample h3{font-size:22px;margin-bottom:6px}
+.check-item{display:flex;gap:12px;align-items:flex-start;background:#fff;border:3px solid #d7ecf7;border-radius:16px;padding:12px 15px;margin-top:10px;font-weight:800;cursor:pointer;min-height:52px}
+.check-item input{width:26px;height:26px;flex:0 0 26px;margin-top:2px;accent-color:var(--green)}
+.stars{font-size:56px;letter-spacing:8px;text-align:center;color:#d8e6f0}
+.stars .on{color:var(--yellow);text-shadow:0 3px 0 #d99a00}
+.score-big{text-align:center;font-family:'Quicksand';font-size:clamp(30px,5vw,44px)}
+.review-item{border:3px solid #d7ecf7;border-radius:18px;padding:14px 16px;margin-top:12px;background:#fbfdfe}
+.review-item h3{font-size:19px}
+#guide{position:fixed;left:10px;right:10px;bottom:calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:55;background:rgba(255,255,255,.97);border:4px solid var(--yellow);border-radius:24px;box-shadow:0 12px 30px rgba(11,80,120,.3);display:flex;gap:12px;align-items:center;padding:10px 152px 10px 12px;max-width:1080px;margin:0 auto}
+#guide .muse-mini{width:74px;height:92px;object-fit:contain;flex:0 0 74px}
+#guide.speaking .muse-mini{animation:wave .55s ease-in-out infinite alternate;transform-origin:50% 90%}
+@keyframes wave{from{transform:rotate(-4deg) translateY(0)}to{transform:rotate(4deg) translateY(-5px)}}
+#subtitle{flex:1;font-weight:900;font-size:clamp(15.5px,2.3vw,19px);max-height:96px;overflow-y:auto}
+#subtitle .who{color:var(--orange);font-family:'Quicksand'}
+.guide-btns{display:flex;flex-direction:column;gap:7px}
+.gbtn{min-height:44px;min-width:104px;padding:8px 13px;border-radius:999px;border:none;background:var(--purple);color:#fff;font-weight:900;font-size:15px}
+.gbtn.stop{background:var(--red)}
+.gbtn:disabled{opacity:.4}
+.confetti{position:fixed;top:-20px;z-index:80;pointer-events:none;font-size:26px;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(540deg);opacity:.2}}
+.ctx-row{display:flex;gap:18px;align-items:flex-end;justify-content:center;flex-wrap:wrap;margin-top:14px}
+.ctx-row figure{text-align:center}
+.ctx-row img{filter:drop-shadow(0 8px 12px rgba(11,80,120,.25))}
+.ctx-row figcaption{font-weight:900;color:var(--muted);font-size:14.5px;margin-top:4px}
+.hero-grid .thay{width:170px;filter:drop-shadow(0 10px 14px rgba(11,80,120,.3))}
+.version-pill{display:inline-block;margin-top:10px;padding:7px 16px;border-radius:999px;background:#13734a;color:#fff;font-weight:900;font-size:15px}
+#audio-status{font-size:13.5px;font-weight:900;color:#13734a;margin-top:3px}
+.match-item.wrong{border-color:var(--red);background:#ffecec;animation:shake .35s}
+.match-item.sel{box-shadow:0 0 0 4px #ffd9a8}
+.strip-slot{display:inline-grid;place-items:center;min-width:44px;min-height:48px;border:3px dashed #b9d9ec;border-radius:12px;color:var(--muted);font-size:20px;background:#fff}
+.voice-note{text-align:center;color:var(--muted);font-weight:700;font-size:14.5px;margin-top:18px}
+
+.func-row{display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:1fr;align-items:stretch;gap:14px;margin-top:18px}
+.funcbtn{height:100%;min-height:66px;border:none;border-radius:22px;color:#fff;font-family:'Quicksand',sans-serif;font-size:20px;font-weight:800;padding:12px 16px;box-shadow:0 8px 18px rgba(11,80,120,.22);display:flex;align-items:center;justify-content:center;gap:8px;text-align:center;line-height:1.2}
+.funcbtn:active{transform:scale(.97)}
+.funcbtn.guide{background:linear-gradient(180deg,#ffb03a,#f2780c);box-shadow:0 6px 0 #b95a06,0 10px 18px rgba(242,120,12,.35)}
+.funcbtn.hello{background:linear-gradient(180deg,#2aa9d8,#0b7fab)}
+.funcbtn.owl{background:linear-gradient(180deg,#35c77f,#1d9e62)}
+.topic-result{display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:#f4fbff;border:3px solid #d7ecf7;border-radius:16px;padding:10px 14px;margin-top:10px;text-align:left}
+#guide-modal{position:fixed;inset:0;z-index:70;display:none;align-items:center;justify-content:center;padding:14px;background:rgba(10,50,80,.55)}
+#guide-modal.open{display:flex}
+.guide-box{background:#fff;border:5px solid var(--yellow);border-radius:28px;max-width:980px;width:100%;max-height:calc(100vh - 28px);overflow-y:auto;padding:20px 22px 22px;box-shadow:0 20px 50px rgba(0,0,0,.35)}
+.guide-box h2{font-size:clamp(26px,4vw,36px);color:#075e86;text-align:center}
+.guide-sub{text-align:center;font-weight:900;color:var(--muted);margin-top:4px}
+.guide-steps{display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:1fr;align-items:stretch;gap:14px;margin-top:18px}
+.guide-step{height:100%;background:#f4fbff;border:3px solid #d7ecf7;border-radius:20px;padding:16px;text-align:center;display:flex;flex-direction:column;gap:8px}
+.guide-step .num{width:44px;height:44px;margin:0 auto;border-radius:50%;background:var(--orange);color:#fff;font-family:'Quicksand';font-size:23px;display:grid;place-items:center}
+.guide-step .icon{font-size:36px;line-height:1}
+.guide-step h3{font-size:20px}
+.guide-step p{font-weight:800;color:#33597a;font-size:16.5px}
+.guide-note{margin-top:16px;background:#fff8e1;border:3px dashed var(--yellow);border-radius:18px;padding:13px 16px;font-weight:900;text-align:center;font-size:17.5px}
+.guide-subtitle{margin-top:16px;background:#173a5e;color:#fff;border-radius:18px;padding:16px 18px;font-size:clamp(18px,2.6vw,22px);font-weight:900;line-height:1.5}
+.guide-subtitle .who{color:var(--yellow);font-family:'Quicksand'}
+.guide-actions{display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:1fr;align-items:stretch;gap:12px;margin-top:18px}
+.guide-actions button{height:100%;min-height:58px;justify-content:center}
+#logo,#badge{z-index:90}
+@media (max-width:900px){
+  .cards{grid-template-columns:repeat(2,1fr)}
+  .guide-steps{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:760px){
+  .opts,.img-opts{grid-template-columns:1fr}
+  .subjects{grid-template-columns:1fr 1fr;gap:10px}
+  .subject-card{border-radius:20px}
+  .subject-card .body{padding:12px 12px 14px}
+  .subject-card h2{font-size:19px}
+  .subject-card p{font-size:13.5px}
+  .subject-card .pill{font-size:11.5px;padding:4px 8px}
+  .subject-card .bigbtn{font-size:15px;min-height:48px;padding:9px 12px}
+  .cards{grid-template-columns:repeat(2,1fr);gap:10px}
+  .kcard{border-radius:18px}
+  .kcard .pic{height:88px}
+  .kcard .body{padding:11px 12px 13px;gap:7px}
+  .kcard h3{font-size:16.5px}
+  .kcard .keys{font-size:13.5px}
+  .kcard .remember{font-size:13.5px;padding:8px 10px}
+  .kcard .src{font-size:11.5px}
+  .kcard .pill{font-size:11.5px;padding:4px 8px}
+  .listenbtn{font-size:14px;min-height:46px;padding:9px 10px}
+  .func-row{gap:9px}
+  .funcbtn{font-size:15.5px;min-height:74px;padding:10px 8px;border-radius:18px}
+  .guide-steps{gap:10px}
+  .guide-step{padding:12px 10px}
+  .guide-step p{font-size:14.5px}
+  .guide-actions{grid-template-columns:1fr 1fr 1fr;gap:9px}
+  .guide-actions .bigbtn,.guide-actions .ghostbtn{font-size:15px;padding:10px 8px}
+  .topbar .toolbtn{flex:1 1 40%}
+  .guide-box{padding:16px 14px 18px}
+  #subject-head h2{font-size:26px!important}
+  #subject-head img[alt^="Thầy"]{width:84px!important}
+  .hero-grid{grid-template-columns:1fr 1fr;grid-template-areas:"muse owl" "bubble bubble";align-items:end}
+  .hero-grid .muse{grid-area:muse;width:82px;justify-self:center}
+  .hero-grid .thay{grid-area:owl;width:80px;justify-self:center}
+  .hero-grid .bubble{grid-area:bubble;font-size:16px;padding:12px 14px}
+  .hero h1{font-size:28px}
+  #subtitle{max-height:88px;line-height:1.35}
+  #audio-status{display:block;clear:both;line-height:1.35;padding-top:3px}
+  #guide{align-items:flex-start}
+  #guide .muse-mini{width:46px;height:58px;flex-basis:46px}
+  .subject-card img{height:112px}
+  #badge{width:84px;bottom:calc(198px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  #guide{padding-right:14px}
+  #guide .muse-mini{width:54px;height:68px;flex-basis:54px}
+  .gbtn{min-width:88px}
+  .wrap{padding-bottom:220px}
+  #logo{width:50px;height:50px}
+  .topbar{padding-left:70px}
+  .toolbtn{font-size:13.5px;padding:7px 11px}
+  .match-grid{gap:9px}
+  .match-item{font-size:16px;padding:11px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* ===== Bản 1.3: nâng cấp hình thức chuyên nghiệp ===== */
+:root{--shadow-sm:0 4px 12px rgba(11,80,120,.14);--shadow-md:0 10px 26px rgba(11,80,120,.18);--shadow-lg:0 18px 40px rgba(11,80,120,.24);--line:#d7ecf7}
+body{background:
+ radial-gradient(560px 300px at 8% -60px,rgba(255,198,26,.35),transparent 65%),
+ radial-gradient(640px 340px at 96% 40px,rgba(53,199,127,.25),transparent 65%),
+ radial-gradient(720px 420px at 50% 108%,rgba(123,79,208,.16),transparent 65%),
+ linear-gradient(180deg,#a8ddff 0,#e8f7ff 340px,#fff7e6 100%);
+ -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+h1,h2,h3{letter-spacing:.2px}
+button{transition:transform .15s ease,box-shadow .15s ease,filter .15s ease,border-color .15s ease,background-color .15s ease}
+button:focus-visible,textarea:focus-visible{outline:4px solid var(--yellow);outline-offset:2px}
+.wrap{max-width:1120px}
+#logo{border:3px solid #fff;box-shadow:var(--shadow-md)}
+.topbar{gap:10px}
+.toolbtn{border-color:rgba(255,255,255,.85);box-shadow:var(--shadow-sm)}
+.toolbtn:hover{transform:translateY(-2px);filter:brightness(1.07)}
+.hero{padding-top:14px}
+.hero h1{color:#043a5e;font-weight:700;-webkit-text-stroke:1.6px #043a5e;paint-order:stroke fill;text-shadow:0 3px 0 #fff,0 0 12px #fff,0 0 4px #fff}
+.hero .sub{display:inline-block;background:rgba(255,255,255,.78);border:2px solid #fff;border-radius:999px;padding:7px 18px;box-shadow:var(--shadow-sm)}
+.version-pill{background:linear-gradient(180deg,#35c77f,#13734a);box-shadow:0 5px 14px rgba(19,115,74,.4);letter-spacing:.4px;margin-left:8px;vertical-align:middle}
+.bubble{border-width:3px;border-radius:28px;box-shadow:var(--shadow-md);line-height:1.5}
+.subjects{gap:22px;margin-top:22px}
+.subject-card{border:3px solid rgba(255,255,255,.9);border-radius:30px;box-shadow:var(--shadow-md)}
+.subject-card:hover{transform:translateY(-6px);box-shadow:var(--shadow-lg)}
+.subject-card img{height:238px}
+.subjects .subject-card:first-child img{border-bottom:7px solid var(--blue)}
+.subjects .subject-card:last-child img{border-bottom:7px solid var(--orange)}
+.subject-card .body{padding:18px 22px 22px;gap:4px}
+.subject-card h2{font-size:32px}
+.subject-card p{line-height:1.5}
+.pill{box-shadow:0 3px 8px rgba(11,80,120,.22);padding:6px 13px}
+.bigbtn:hover{filter:brightness(1.06);transform:translateY(-2px)}
+.ghostbtn:hover{background:var(--sky);transform:translateY(-2px)}
+.backbtn:hover{transform:translateY(-2px);box-shadow:0 8px 0 #b9d9ec,0 14px 22px rgba(11,80,120,.2)}
+.func-row{gap:16px;margin-top:22px}
+.funcbtn{border:3px solid rgba(255,255,255,.85)}
+.funcbtn:hover{transform:translateY(-3px);filter:brightness(1.06);box-shadow:var(--shadow-lg)}
+.panel{border:2px solid #e6f2fa;border-radius:30px;box-shadow:var(--shadow-md);padding:24px 26px;line-height:1.55}
+.panel h2{color:#075e86}
+.cards{gap:18px;margin-top:18px}
+.kcard{border:2px solid #e6f2fa;border-radius:26px;box-shadow:var(--shadow-sm)}
+.kcard:hover{transform:translateY(-5px);box-shadow:var(--shadow-md)}
+.kcard .pic{height:152px;box-shadow:inset 0 -26px 30px -18px rgba(7,60,90,.45)}
+.kcard .body{padding:16px 18px 18px;gap:9px}
+.kcard h3{font-size:22px;color:#075e86;line-height:1.25}
+.kcard .keys{background:#f4fbff;border:1.5px solid var(--line);border-radius:14px;padding:9px 12px;line-height:1.55}
+.kcard .remember{border-left:6px solid var(--yellow);line-height:1.5}
+.kcard .src{letter-spacing:.2px}
+.listenbtn{background:linear-gradient(180deg,#9a6fe0,#7b4fd0);box-shadow:0 5px 14px rgba(123,79,208,.35)}
+.listenbtn:hover{filter:brightness(1.08);transform:translateY(-2px)}
+.modebtn:hover{border-color:#7cc4e8;transform:translateY(-2px)}
+.modebtn.sel{box-shadow:0 6px 16px rgba(29,158,98,.3)}
+.progress-wrap{height:30px;border:3px solid #fff;box-shadow:inset 0 2px 6px rgba(11,80,120,.25),var(--shadow-sm)}
+.progress-bar{background:repeating-linear-gradient(45deg,rgba(255,255,255,.28) 0 14px,transparent 14px 28px),linear-gradient(90deg,#35c77f,#ffc61a)}
+.qtitle{color:#075e86;line-height:1.3}
+.qinst{line-height:1.5}
+.keyword-box{background:linear-gradient(180deg,#f4fbff,#eef7ff);border-radius:20px;line-height:1.55;box-shadow:var(--shadow-sm)}
+.opt{position:relative;border-radius:22px;box-shadow:var(--shadow-sm);line-height:1.45}
+.opt:hover{transform:translateY(-3px);box-shadow:var(--shadow-md)}
+.opt.correct,.opt.wrong{border-width:4px}
+.opt.correct::after,.opt.wrong::after{position:absolute;top:-14px;right:-10px;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:900;font-size:19px;box-shadow:var(--shadow-sm)}
+.opt.correct::after{content:"✓";background:var(--green)}
+.opt.wrong::after{content:"✕";background:var(--red)}
+.tf-row{border-radius:20px;box-shadow:var(--shadow-sm)}
+.tfbtn:hover{transform:translateY(-2px);border-color:#7cc4e8}
+.tfbtn.sel-true,.tfbtn.sel-false{box-shadow:var(--shadow-sm)}
+.match-item{border-radius:20px;box-shadow:var(--shadow-sm);line-height:1.45}
+.match-item:hover{transform:translateY(-2px);border-color:#7cc4e8}
+.match-item.sel{border-color:var(--orange)}
+.tile{box-shadow:var(--shadow-sm)}
+.tile:hover{transform:translateY(-3px);border-color:#7cc4e8}
+.answer-strip{border-radius:20px;box-shadow:inset 0 2px 6px rgba(11,80,120,.12)}
+.strip-chip{box-shadow:var(--shadow-sm)}
+.img-opt{position:relative;border-radius:22px;box-shadow:var(--shadow-sm)}
+.img-opt:hover{transform:translateY(-3px);box-shadow:var(--shadow-md)}
+.img-opt .ph{border-bottom:3px solid var(--line)}
+.img-opt .cap{line-height:1.4;background:#fbfdfe}
+.img-opt.correct{box-shadow:0 0 0 3px var(--green),var(--shadow-md)}
+.img-opt.wrong{box-shadow:0 0 0 3px var(--red),var(--shadow-md)}
+.feedback{border-radius:22px;box-shadow:var(--shadow-sm);line-height:1.55}
+.hintbox{border-radius:20px;line-height:1.55}
+textarea.essay{border-radius:22px;line-height:1.6;box-shadow:inset 0 2px 8px rgba(11,80,120,.08)}
+textarea.essay:focus{box-shadow:0 0 0 4px rgba(255,198,26,.55)}
+.frame-chip:hover{transform:translateY(-2px);background:#eadfff}
+.sample{border-radius:22px;line-height:1.6;box-shadow:var(--shadow-sm)}
+.check-item{border-radius:18px}
+.check-item:hover{border-color:#7cc4e8;background:#f4fbff}
+.stars{font-size:62px}
+.score-big{color:#075e86}
+.topic-result{border-radius:18px}
+.review-item{border-left:7px solid var(--yellow);border-radius:18px;line-height:1.55}
+#guide{background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-radius:26px;box-shadow:var(--shadow-lg)}
+#subtitle{line-height:1.45}
+.gbtn:hover{filter:brightness(1.1);transform:translateY(-1px)}
+.guide-box{border-radius:30px}
+.guide-step{box-shadow:var(--shadow-sm)}
+.guide-step:hover{transform:translateY(-3px)}
+.guide-step:nth-child(3n+1){border-top:7px solid var(--blue)}
+.guide-step:nth-child(3n+2){border-top:7px solid var(--orange)}
+.guide-step:nth-child(3n){border-top:7px solid var(--green)}
+.ctx-row figure{background:rgba(255,255,255,.72);border:2px solid #fff;border-radius:24px;padding:12px 16px;box-shadow:var(--shadow-sm)}
+@media (max-width:640px){
+ .subjects{grid-template-columns:1fr;gap:16px}
+ .subject-card img{height:190px}
+ .subject-card .body{padding:16px 18px 20px}
+ .subject-card h2{font-size:27px}
+ .subject-card p{font-size:16px}
+ .subject-card .pill{font-size:13.5px;padding:5px 11px}
+ .subject-card .bigbtn{font-size:19px;min-height:54px;padding:11px 22px}
+ .cards{grid-template-columns:1fr;gap:14px}
+ .kcard .pic{height:168px}
+ .kcard h3{font-size:21px}
+ .kcard .keys,.kcard .remember{font-size:15.5px}
+ .kcard .src{font-size:13px}
+ .listenbtn{font-size:16px;min-height:52px}
+ .func-row{grid-template-columns:1fr;gap:11px}
+ .funcbtn{min-height:58px;font-size:18px}
+ .panel{padding:20px 18px}
+ .guide-actions{grid-template-columns:1fr}
+ .guide-actions .bigbtn,.guide-actions .ghostbtn{font-size:17px;min-height:54px}
+ .hero .sub{border-radius:20px}
+ .version-pill{margin:10px 0 0}
+}
+
+#pause-cover{position:fixed;inset:0;z-index:95;display:none;align-items:center;justify-content:center;padding:14px;background:rgba(10,50,80,.92)}
+#pause-cover.open{display:flex}
+@media (min-width:761px){.guide-btns{display:grid;grid-template-columns:1fr 1fr}.guide-btns .stop{grid-column:1/-1}}
+@media (max-width:760px){.topbar{position:static;gap:6px}.toolbtn{height:40px;min-height:40px;font-size:12.5px;padding:4px 8px}#guide{flex-wrap:wrap;row-gap:6px}#guide>div:not(.guide-btns){flex:1 1 0}.guide-btns{flex-direction:row;width:100%}.gbtn{flex:1;min-width:0;min-height:40px;font-size:13px;padding:6px 4px}#subtitle{max-height:66px}#badge{bottom:calc(178px + env(safe-area-inset-bottom,0px))}}\n</style>
+</head>
+<body>
+<img id="logo" src="tn/04ef63c8f6d1.png" alt="Logo Trường TH và THCS Đa Phước">
+<img id="badge" src="tn/2636ccb58c28.png" alt="thayhanhtieuhoc">
+<div class="topbar">
+  <button class="toolbtn" id="btn-home">⌂ Trang chính</button>
+  <button class="toolbtn off" id="btn-music">♪ Nhạc nền: Tắt</button>
+  <button class="toolbtn" id="btn-voice">🔊 Giọng đọc: Bật</button>
+  <button class="toolbtn off" id="btn-slow">🐢 Đọc chậm: Tắt</button>
+  <button class="toolbtn" id="btn-full">⛶ Toàn màn hình</button>
+</div>
+<div class="wrap">
+  <section class="screen active" id="scr-home">
+    <div class="hero">
+      <h1>Ôn tập cuối học kì I<br>Khoa học • Lịch sử và Địa lí lớp 4</h1>
+      <p class="sub">Xem thẻ kiến thức → Làm 10 câu → Tự kiểm tra và sửa bài</p><span class="version-pill">Phiên bản 1.4</span>
+      <div class="hero-grid">
+        <img class="muse" src="tn/f38de63c5b1d.webp" alt="Muse, trợ lý của thầy Trần Hữu Hạnh, vẫy tay chào các bạn">
+        <div class="bubble">Chào các bạn! Mình là Muse, trợ lý của thầy Trần Hữu Hạnh. Các bạn chọn một môn để bắt đầu nhé. Làm sai không sao, Muse sẽ gợi ý để các bạn làm lại!</div>
+        <img class="thay" src="tn/1163fe8912cb.png" alt="Thầy Trần Hữu Hạnh chào các em">
+      </div>
+    </div>
+    <div class="func-row" role="group" aria-label="Chức năng">
+      <button class="funcbtn guide" data-open-guide>📖 Hướng dẫn làm bài</button>
+      <button class="funcbtn hello" id="btn-welcome">🔊 Nghe Muse chào</button>
+      <button class="funcbtn owl" id="btn-owl">🦉 Nghe chú Cú Chuyên Cần nhắc</button>
+    </div>
+    <div class="subjects">
+      <button class="subject-card" data-subject="kh">
+        <img src="tn/ef2746d014c1.webp" alt="Minh họa Khoa học: vòng tuần hoàn nước, cây quang hợp, gió và âm thanh">
+        <div class="body">
+          <h2 style="color:#075e86">🔬 Khoa học</h2>
+          <p>Bài 1–18 • Sách Kết nối tri thức với cuộc sống</p>
+          <span class="pill blue">Chủ đề 1: Chất</span><span class="pill green">Chủ đề 2: Năng lượng</span><span class="pill orange">Chủ đề 3: Thực vật và động vật</span>
+          <p class="go"><span class="bigbtn blue">Vào ôn Khoa học →</span></p>
+        </div>
+      </button>
+      <button class="subject-card" data-subject="ls">
+        <img src="tn/ea59488a1337.webp" alt="Minh họa Lịch sử và Địa lí: ruộng bậc thang, đồng bằng lúa và sông Hồng">
+        <div class="body">
+          <h2 style="color:#8a5a00">🗺️ Lịch sử và Địa lí</h2>
+          <p>Bài 1–14 • Sách Kết nối tri thức với cuộc sống</p>
+          <span class="pill orange">Địa phương em</span><span class="pill red">🏡 Địa phương An Giang</span><span class="pill green">Trung du và miền núi phía Bắc</span><span class="pill blue">Đồng bằng Bắc Bộ</span>
+          <p class="go"><span class="bigbtn">Vào ôn Lịch sử – Địa lí →</span></p>
+        </div>
+      </button>
+    </div>
+    <div class="panel">
+      <h2>⭐ Nội dung ôn tập học kì I</h2>
+      <p style="font-weight:800">Khoa học có <b>6 thẻ kiến thức</b>, Lịch sử – Địa lí có <b>9 thẻ</b> (gồm 3 thẻ <b>Địa phương An Giang</b>) phủ đều các chủ đề học kì I và <b>10 câu</b>: 8 câu trắc nghiệm nhiều dạng (chọn đáp án, đúng/sai, ghép nối, điền khuyết, sắp xếp, chọn hình, mảnh ghép chữ, tình huống) + 2 câu tự luận có khung câu gợi ý. Mỗi câu đều ghi <b>chủ đề</b> và <b>bài/trang sách</b> để các em biết mình đang ôn phần nào.</p>
+      <div class="ctx-row">
+        <figure><img src="tn/533fa68a2da9.png" alt="Hai nhân vật Muse ngồi bàn học cùng các em" style="width:210px"><figcaption>Muse học cùng các em</figcaption></figure>
+        <figure><img src="tn/49ed342d4dd4.png" alt="Hai nhân vật Muse nghe điện thoại, gợi ý cho nhau" style="width:190px"><figcaption>Khó thì bấm Gợi ý nhé!</figcaption></figure>
+        <figure><img src="tn/a18c5789886f.png" alt="Chú Cú Chuyên Cần nói Bắt đầu thôi" style="width:96px"><figcaption>Cú Chuyên Cần: Bắt đầu thôi!</figcaption></figure>
+      </div>
+    </div>
+    <p class="voice-note">Bấm nút loa ở mỗi thẻ và mỗi câu để nghe giọng đọc. Dòng trạng thái tiếng ở thanh dưới cho biết đang đọc hay chưa phát được.</p>
+  </section>
+
+  <section class="screen" id="scr-subject">
+    <div class="back-row"><button class="backbtn" data-back="scr-home" aria-label="Quay lại màn hình chọn môn"><span class="back-arrow">←</span> Quay lại</button></div>
+    <div id="subject-head"></div>
+    <div class="panel">
+      <div class="mode-row" style="margin-top:0">
+        <b style="font-size:18px">Chọn cách làm:</b>
+        <button class="modebtn sel" id="mode-easy">🌱 Dễ – có từ khóa hỗ trợ</button>
+        <button class="modebtn" id="mode-hard">🚀 Thử thách – tự nhớ kiến thức</button>
+      </div>
+      <p id="best-line" style="font-weight:900;color:#8a5a00;margin-top:10px"></p>
+      <div class="qactions">
+        <img src="tn/a18c5789886f.png" alt="Chú Cú Chuyên Cần nhắc bắt đầu thôi" style="width:62px"><button class="bigbtn green" id="btn-start">▶ Bắt đầu làm 10 câu</button>
+        <button class="ghostbtn" data-open-guide>📖 Hướng dẫn làm bài</button>
+        <button class="ghostbtn" id="btn-subject-listen">🔊 Nghe giới thiệu môn này</button>
+      </div>
+    </div>
+    <h2 class="baloo" style="font-size:28px;margin-top:24px">🃏 Thẻ kiến thức cốt lõi – bấm để nghe</h2>
+    <div class="cards" id="cards"></div>
+    <div class="back-row bottom"><button class="backbtn" data-back="scr-home" aria-label="Quay lại màn hình chọn môn"><span class="back-arrow">←</span> Quay lại</button></div>
+  </section>
+
+  <section class="screen" id="scr-quiz">
+    <div class="back-row"><button class="backbtn" data-back="scr-subject" aria-label="Quay lại thẻ kiến thức"><span class="back-arrow">←</span> Quay lại</button></div>
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
+      <h2 class="baloo" id="quiz-subject" style="font-size:26px"></h2>
+      <img src="tn/49ed342d4dd4.png" alt="Muse gợi ý qua điện thoại" style="width:86px"><span class="pill grey" id="quiz-time" style="font-size:16px;padding:8px 16px">⏱ 00:00</span><button class="ghostbtn" id="btn-pause">⏸ Tạm dừng</button><span class="pill purple" id="quiz-score" style="font-size:16px;padding:8px 16px">⭐ 0 điểm</span>
+    </div>
+    <div class="progress-wrap"><div class="progress-bar" id="progress-bar"></div></div>
+    <p style="font-weight:900;color:var(--muted)" id="progress-text"></p>
+    <div class="panel" id="qpanel"></div>
+  </section>
+
+  <section class="screen" id="scr-summary">
+    <div class="back-row"><button class="backbtn" data-back="scr-subject" aria-label="Quay lại thẻ kiến thức"><span class="back-arrow">←</span> Quay lại</button></div>
+    <div class="panel" style="text-align:center">
+      <div class="ctx-row" style="margin-top:0">
+        <figure><img src="tn/abcbdaad8951.png" alt="Thầy Hạnh chấm bài, khen ngợi các em" style="width:150px"><figcaption>Thầy khen các em!</figcaption></figure>
+        <figure><img src="tn/25332c67c8a1.webp" alt="Muse ăn mừng cùng các em" style="width:140px"></figure>
+        <figure><img src="tn/2d4ff9e333ab.png" alt="Thầy Hạnh ở thư viện" style="width:118px"><figcaption>Đọc thêm sách nhé các em!</figcaption></figure>
+      </div>
+      <h2 id="sum-title" style="font-size:32px"></h2>
+      <div class="stars" id="sum-stars"></div>
+      <p class="score-big" id="sum-score"></p>
+      <p style="font-weight:800" id="sum-detail"></p>
+      <p style="font-weight:900;color:#8a5a00" id="sum-record"></p>
+      <div id="sum-levels" style="text-align:left;margin-top:14px"></div>
+      <div class="qactions" style="justify-content:center">
+        <button class="bigbtn" id="btn-review" style="display:none">🎯 Làm lại câu cần ôn</button>
+        <button class="bigbtn green" id="btn-redo">↻ Làm lại môn này</button>
+        <button class="bigbtn blue" id="btn-other">Đổi môn khác →</button>
+        <button class="ghostbtn" id="btn-sum-listen">🔊 Nghe Muse nhận xét</button>
+      </div>
+    </div>
+    <div class="panel" id="sum-review-panel">
+      <h2>🔍 Xem lại câu cần ôn thêm</h2>
+      <div id="sum-review"></div>
+    </div>
+    <div class="back-row bottom"><button class="backbtn" data-back="scr-home" aria-label="Quay lại màn hình chọn môn"><span class="back-arrow">←</span> Quay lại</button></div>
+  </section>
+</div>
+
+
+<div id="guide-modal" role="dialog" aria-modal="true" aria-labelledby="guide-title">
+  <div class="guide-box">
+    <h2 id="guide-title">📖 Hướng dẫn làm bài</h2>
+    <p class="guide-sub">Phiên bản 1.4 • Các em nghe Muse đọc và đọc theo phụ đề chữ to ở dưới nhé!</p>
+    <div class="guide-steps"><div class="guide-step"><div class="num">1</div><div class="icon">👆</div><h3>Chọn một môn</h3><p>Bấm thẻ Khoa học hoặc thẻ Lịch sử và Địa lí ở trang chính.</p></div><div class="guide-step"><div class="num">2</div><div class="icon">🔊</div><h3>Nghe thẻ kiến thức</h3><p>Bấm “Nghe thẻ kiến thức” ở từng thẻ để nhớ nội dung chính trước khi làm bài.</p></div><div class="guide-step"><div class="num">3</div><div class="icon">✏️</div><h3>Làm 10 câu</h3><p>8 câu trắc nghiệm nhiều dạng và 2 câu tự luận. Bấm “Bắt đầu làm 10 câu” để vào bài.</p></div><div class="guide-step"><div class="num">4</div><div class="icon">🎧</div><h3>Nghe câu hỏi</h3><p>Ở mỗi câu, bấm “Nghe câu hỏi” nếu em muốn nghe đọc đề. Bấm “Nghe lại”, “Lùi 5 giây” hoặc “Đọc chậm” nếu nghe chưa kịp.</p></div><div class="guide-step"><div class="num">5</div><div class="icon">💡</div><h3>Sai thì làm lại</h3><p>Làm sai không sao! Bấm “Gợi ý”, nghe Muse giải thích rồi chọn lại. Làm lại không bị trừ thêm điểm.</p></div><div class="guide-step"><div class="num">6</div><div class="icon">📖</div><h3>Tự luận và đáp án mẫu</h3><p>Viết bằng khung câu gợi ý. Viết xong bấm xem đáp án mẫu, tự đối chiếu và bổ sung ý còn thiếu.</p></div></div>
+    <p class="guide-note">← Bấm nút <b>Quay lại</b> để trở về màn hình trước. ⛶ Bấm nút <b>Toàn màn hình</b> ở trên cùng để chiếu to trên lớp.</p>
+    <div class="guide-subtitle" id="guide-subtitle"><span class="who">Muse:</span> Hướng dẫn làm bài. Bước một, các em chọn một môn: Khoa học, hoặc Lịch sử và Địa lí. Bước hai, các em bấm nghe từng thẻ kiến thức để nhớ nội dung chính. Bước ba, bấm nút Bắt đầu làm mười câu, gồm tám câu trắc nghiệm và hai câu tự luận. Ở mỗi câu, các em bấm nút Nghe câu hỏi nếu muốn nghe đọc đề. Làm sai không sao, các em nghe gợi ý rồi làm lại nhé. Với câu tự luận, viết xong các em bấm xem đáp án mẫu để tự đối chiếu. Bấm nút Quay lại để trở về màn hình trước, và bấm nút Toàn màn hình để chiếu to trên lớp. Chúc các em làm bài thật tốt!</div>
+    <div class="guide-actions">
+      <button class="bigbtn blue" id="btn-guide-listen">🔊 Nghe hướng dẫn</button>
+      <button class="ghostbtn" id="btn-guide-back">← Quay lại</button>
+      <button class="ghostbtn" id="btn-guide-close">✕ Đóng hướng dẫn</button>
+    </div>
+  </div>
+</div>
+<div id="pause-cover" role="dialog" aria-modal="true" aria-label="Đang tạm dừng"><div class="guide-box" style="max-width:420px;text-align:center"><h2>⏸ Tạm dừng</h2><p class="guide-sub">Đồng hồ đang dừng. Bài làm của em vẫn còn nguyên.</p><button class="bigbtn green" id="btn-resume" style="margin-top:16px">▶ Làm tiếp</button></div></div>
+<div id="guide">
+  <img class="muse-mini" src="tn/f38de63c5b1d.webp" alt="">
+  <div style="flex:1;min-width:0"><div id="subtitle"><span class="who">Muse:</span> Chào các bạn! Mình là Muse, trợ lý của thầy Trần Hữu Hạnh. Các bạn chọn một môn để bắt đầu nhé. Làm sai không sao, Muse sẽ gợi ý để các bạn làm lại!</div><div id="audio-status">Tiếng: sẵn sàng • Phiên bản 1.4</div></div>
+  <div class="guide-btns">
+    <button class="gbtn" id="btn-replay">🔊 Nghe lại</button>
+    <button class="gbtn" id="btn-rew">⏪ Lùi 5 giây</button>
+    <button class="gbtn stop" id="btn-stop" disabled>■ Dừng đọc</button>
+  </div>
+</div>
+<audio id="player" preload="none"></audio>
+<div hidden aria-hidden="true"><audio preload="none" data-clip-id="guide" src="tn/525c12043036.mp3"></audio><audio preload="none" data-clip-id="welcome" src="tn/8d8060d5e893.mp3"></audio><audio preload="none" data-clip-id="owl" src="tn/825cd37f8dc5.mp3"></audio><audio preload="none" data-clip-id="kh-intro" src="tn/b3743ab05dc8.mp3"></audio><audio preload="none" data-clip-id="ls-intro" src="tn/6e395f5ba2ee.mp3"></audio><audio preload="none" data-clip-id="correct" src="tn/cd409ac8a243.mp3"></audio><audio preload="none" data-clip-id="wrong" src="tn/d90f9529dc18.mp3"></audio><audio preload="none" data-clip-id="summary" src="tn/9e57dff8b707.mp3"></audio><audio preload="none" data-clip-id="essay-done" src="tn/79b42596898e.mp3"></audio><audio preload="none" data-clip-id="card-kh1" src="tn/e5e4e061477f.mp3"></audio><audio preload="none" data-clip-id="card-kh2" src="tn/3b438a6bd96d.mp3"></audio><audio preload="none" data-clip-id="card-kh3" src="tn/3febf23128ca.mp3"></audio><audio preload="none" data-clip-id="card-kh4" src="tn/452efdbbb30f.mp3"></audio><audio preload="none" data-clip-id="card-kh5" src="tn/3004a0862bda.mp3"></audio><audio preload="none" data-clip-id="card-kh6" src="tn/24bfa930c7e2.mp3"></audio><audio preload="none" data-clip-id="card-ls1" src="tn/147315116e69.mp3"></audio><audio preload="none" data-clip-id="card-ls2" src="tn/2a06b29c808f.mp3"></audio><audio preload="none" data-clip-id="card-ls3" src="tn/611ef9302814.mp3"></audio><audio preload="none" data-clip-id="card-ls4" src="tn/360b73b586aa.mp3"></audio><audio preload="none" data-clip-id="card-ls5" src="tn/c98f7f852612.mp3"></audio><audio preload="none" data-clip-id="card-ls6" src="tn/897ff5fe694c.mp3"></audio><audio preload="none" data-clip-id="card-dp1" src="tn/6421d1ad5ab5.mp3"></audio><audio preload="none" data-clip-id="card-dp2" src="tn/3033413bb3ce.mp3"></audio><audio preload="none" data-clip-id="card-dp3" src="tn/8f2663b070c4.mp3"></audio><audio preload="none" data-clip-id="kh-q1" src="tn/189b15865660.mp3"></audio><audio preload="none" data-clip-id="kh-q1-exp" src="tn/2f51bab8374c.mp3"></audio><audio preload="none" data-clip-id="kh-q2" src="tn/5f4bf1328d96.mp3"></audio><audio preload="none" data-clip-id="kh-q2-exp" src="tn/b89f2ef17859.mp3"></audio><audio preload="none" data-clip-id="kh-q3" src="tn/b95a39ffbb9f.mp3"></audio><audio preload="none" data-clip-id="kh-q3-exp" src="tn/6f6ed0641547.mp3"></audio><audio preload="none" data-clip-id="kh-q4" src="tn/73987a8cbd67.mp3"></audio><audio preload="none" data-clip-id="kh-q4-exp" src="tn/82ab6691b680.mp3"></audio><audio preload="none" data-clip-id="kh-q5" src="tn/905b6792269e.mp3"></audio><audio preload="none" data-clip-id="kh-q5-exp" src="tn/86783eb3c389.mp3"></audio><audio preload="none" data-clip-id="kh-q6" src="tn/515dcee081b0.mp3"></audio><audio preload="none" data-clip-id="kh-q6-exp" src="tn/2f749bbf26ee.mp3"></audio><audio preload="none" data-clip-id="kh-q7" src="tn/65b9d259af95.mp3"></audio><audio preload="none" data-clip-id="kh-q7-exp" src="tn/e1fef1a3448e.mp3"></audio><audio preload="none" data-clip-id="kh-q8" src="tn/a80f3ea7c0da.mp3"></audio><audio preload="none" data-clip-id="kh-q8-exp" src="tn/8b6f3bcc1aed.mp3"></audio><audio preload="none" data-clip-id="kh-q9" src="tn/011dd47d0272.mp3"></audio><audio preload="none" data-clip-id="kh-q10" src="tn/d5b86c8bf52f.mp3"></audio><audio preload="none" data-clip-id="ls-q1" src="tn/108283812380.mp3"></audio><audio preload="none" data-clip-id="ls-q1-exp" src="tn/2f2f17c603e8.mp3"></audio><audio preload="none" data-clip-id="ls-q2" src="tn/66b30d30db21.mp3"></audio><audio preload="none" data-clip-id="ls-q2-exp" src="tn/673335ff5d8a.mp3"></audio><audio preload="none" data-clip-id="ls-q3" src="tn/a2565acc219a.mp3"></audio><audio preload="none" data-clip-id="ls-q3-exp" src="tn/c84cd1c7066e.mp3"></audio><audio preload="none" data-clip-id="ls-q4" src="tn/5e72af097db1.mp3"></audio><audio preload="none" data-clip-id="ls-q4-exp" src="tn/73d4f5af6f56.mp3"></audio><audio preload="none" data-clip-id="ls-q5" src="tn/22eb5d5a94d0.mp3"></audio><audio preload="none" data-clip-id="ls-q5-exp" src="tn/6c13d4441a85.mp3"></audio><audio preload="none" data-clip-id="ls-q6" src="tn/1201bc0cf352.mp3"></audio><audio preload="none" data-clip-id="ls-q6-exp" src="tn/3217138c2265.mp3"></audio><audio preload="none" data-clip-id="ls-q7" src="tn/f2d1901f4647.mp3"></audio><audio preload="none" data-clip-id="ls-q7-exp" src="tn/bad0c51874e4.mp3"></audio><audio preload="none" data-clip-id="ls-q8" src="tn/a36e49105687.mp3"></audio><audio preload="none" data-clip-id="ls-q8-exp" src="tn/e3cf9e373804.mp3"></audio><audio preload="none" data-clip-id="ls-q9" src="tn/f563319bb5f5.mp3"></audio><audio preload="none" data-clip-id="ls-q10" src="tn/ffacbac57e4a.mp3"></audio></div>
+<script>
+var VOICE_TEXT = {"guide": "Hướng dẫn làm bài. Bước một, các em chọn một môn: Khoa học, hoặc Lịch sử và Địa lí. Bước hai, các em bấm nghe từng thẻ kiến thức để nhớ nội dung chính. Bước ba, bấm nút Bắt đầu làm mười câu, gồm tám câu trắc nghiệm và hai câu tự luận. Ở mỗi câu, các em bấm nút Nghe câu hỏi nếu muốn nghe đọc đề. Làm sai không sao, các em nghe gợi ý rồi làm lại nhé. Với câu tự luận, viết xong các em bấm xem đáp án mẫu để tự đối chiếu. Bấm nút Quay lại để trở về màn hình trước, và bấm nút Toàn màn hình để chiếu to trên lớp. Chúc các em làm bài thật tốt!", "welcome": "Chào các bạn! Mình là Muse, trợ lý của thầy Trần Hữu Hạnh. Các bạn chọn một môn để bắt đầu nhé. Làm sai không sao, Muse sẽ gợi ý để các bạn làm lại!", "owl": "Chú Cú Chuyên Cần nhắc các em: đọc chậm, nghĩ kĩ, làm từng câu một. Chăm chỉ ôn tập, các em sẽ nhớ bài thật lâu!", "kh-intro": "Phần Khoa học có ba chủ đề: Chất, Năng lượng, và Thực vật, động vật. Các em bấm vào từng thẻ để nghe kiến thức cốt lõi, sau đó bấm nút Làm bài mười câu.", "ls-intro": "Phần Lịch sử và Địa lí có ba chủ đề trong sách: Địa phương em, Trung du và miền núi phía Bắc, Đồng bằng Bắc Bộ. Ngoài ra còn có phần Địa phương An Giang với vị trí, thiên nhiên, danh nhân và lễ hội quê hương. Các em xem thẻ kiến thức trước, rồi làm mười câu nhé.", "correct": "Đúng rồi, giỏi lắm các em!", "wrong": "Chưa đúng rồi các em. Đừng lo, các em nghe gợi ý rồi thử lại nhé.", "summary": "Các em đã làm xong bài rồi. Hãy xem số sao, xem lại những câu chưa đúng và ôn lại chủ đề còn yếu. Làm lại để nhớ bài lâu hơn nhé các em!", "essay-done": "Các em viết xong rồi. Bây giờ các em đối chiếu với đáp án mẫu và tự tích vào những ý mình đã viết được. Thiếu ý nào, các em bổ sung thêm nhé.", "card-kh1": "Chủ đề Chất, bài một đến bài ba. Nước không màu, không mùi, không vị, không có hình dạng nhất định. Nước chảy từ cao xuống thấp, lan ra mọi phía, thấm qua một số vật và hòa tan một số chất. Nước bốc hơi, ngưng tụ thành mây, mưa xuống, rồi lại chảy về sông, biển. Đó là vòng tuần hoàn của nước. Các em nhớ bảo vệ và tiết kiệm nguồn nước nhé.", "card-kh2": "Chủ đề Chất, bài bốn đến bài sáu. Không khí có ở khắp nơi quanh ta. Trong không khí, khí ni tơ nhiều nhất, rồi đến khí ô xi, khí các bô níc và các khí khác. Không khí cần cho sự sống và sự cháy. Gió là do không khí chuyển động. Khi có bão, các em ở trong nhà an toàn, tránh xa cây to và cột điện.", "card-kh3": "Chủ đề Năng lượng, bài tám và bài chín. Ánh sáng truyền theo đường thẳng. Mặt Trời, ngọn nến đang cháy là vật phát sáng. Quyển sách, cái bàn là vật được chiếu sáng. Kính trong cho ánh sáng truyền qua, còn tấm gỗ chắn ánh sáng. Ánh sáng giúp các em nhìn thấy mọi vật và giúp cây quang hợp.", "card-kh4": "Chủ đề Năng lượng, bài mười và bài mười một. Âm thanh do vật rung động phát ra. Âm thanh lan truyền qua chất rắn, chất lỏng và chất khí. Tiếng trống, tiếng chuông giúp các em học tập và vui chơi. Nhưng tiếng ồn lớn, kéo dài sẽ làm các em mệt và khó tập trung.", "card-kh5": "Chủ đề Năng lượng, bài mười hai và bài mười ba. Nhiệt truyền từ vật nóng hơn sang vật lạnh hơn. Kim loại như sắt, nhôm, đồng dẫn nhiệt tốt. Gỗ, nhựa và xốp dẫn nhiệt kém, nên người ta dùng chúng làm tay cầm nồi, hộp đựng đá lạnh.", "card-kh6": "Chủ đề Thực vật và động vật, bài mười lăm đến bài mười bảy. Thực vật cần ánh sáng, nhiệt độ thích hợp, không khí, nước và chất khoáng. Cây tự tổng hợp chất dinh dưỡng từ khí các bô níc và nước nhờ quang hợp, đồng thời thải ra khí ô xi. Động vật cần ánh sáng, nhiệt độ thích hợp, không khí, thức ăn và nước. Động vật lấy thức ăn từ thực vật hoặc động vật khác.", "card-ls1": "Chủ đề Địa phương em, bài hai và bài ba. Địa phương em là nơi các em sinh sống. Khi tìm hiểu địa phương, các em nêu vị trí, thiên nhiên, dân cư, hoạt động sản xuất, văn hóa và lịch sử. Bản đồ, lược đồ, tranh ảnh và hiện vật là những phương tiện giúp các em học Lịch sử và Địa lí.", "card-ls2": "Chủ đề Trung du và miền núi phía Bắc, bài bốn. Vùng này địa hình chủ yếu là đồi núi, có cao nguyên và vùng trung du. Sông ở đây nhiều thác, ghềnh. Mùa đông ở đây lạnh nhất cả nước.", "card-ls3": "Chủ đề Trung du và miền núi phía Bắc, bài năm đến bài bảy. Dân cư ở đây thưa thớt, gồm nhiều dân tộc như Mường, Thái, Mông, Tày, Nùng và Kinh. Người dân trồng lúa trên ruộng bậc thang, làm thủy điện và khai thác khoáng sản. Vùng có chợ phiên, lễ hội Gầu Tào, Lồng Tồng, hát Then và múa xòe. Đền Hùng là nơi thờ các vua Hùng, lễ giỗ Tổ Hùng Vương vào mồng mười tháng ba âm lịch.", "card-ls4": "Chủ đề Đồng bằng Bắc Bộ, bài tám. Đồng bằng Bắc Bộ địa hình tương đối bằng phẳng, do hai hệ thống sông Hồng và sông Thái Bình bồi đắp. Nhiệt độ trung bình năm trên hai mươi ba độ C, mùa đông khoảng ba tháng dưới hai mươi độ C.", "card-ls5": "Chủ đề Đồng bằng Bắc Bộ, bài chín và bài mười. Đây là vùng dân cư đông nhất cả nước, chủ yếu là người Kinh. Người dân trồng lúa nước và làm nhiều nghề thủ công truyền thống. Vùng có nhiều lễ hội và phong tục đẹp.", "card-ls6": "Bài mười một đến bài mười ba. Sông Hồng gắn với văn minh sông Hồng. Lý Thái Tổ dời đô về Đại La và đổi tên thành Thăng Long, nghĩa là rồng bay lên. Văn Miếu thờ Khổng Tử, Quốc Tử Giám là trường học, nơi đây có bia Tiến sĩ và Khuê Văn Các.", "kh-q1": "Câu một. Tính chất nào sau đây đúng với nước? A. Nước có màu xanh và có vị ngọt. B. Nước không màu, không mùi, không vị, không có hình dạng nhất định. C. Nước luôn có hình vuông. D. Nước chỉ chảy từ thấp lên cao.", "kh-q1-exp": "Nước không màu, không mùi, không vị và không có hình dạng nhất định. Nước chảy từ cao xuống thấp các em nhé.", "kh-q2": "Câu hai. Các em chọn Đúng hoặc Sai cho từng ý về không khí. Ý một: Không khí có ở khắp nơi quanh ta. Ý hai: Trong không khí, khí ô xi nhiều nhất. Ý ba: Gió là do không khí chuyển động.", "kh-q2-exp": "Ý một đúng, ý hai sai vì khí ni tơ nhiều nhất, ý ba đúng vì gió do không khí chuyển động.", "kh-q3": "Câu ba. Các em ghép mỗi dạng năng lượng với ví dụ đúng. Ánh sáng, âm thanh và nhiệt ghép với: mặt trống rung phát ra tiếng, đèn pin chiếu sáng quyển sách, cốc nước nóng làm tay ấm lên.", "kh-q3-exp": "Ánh sáng ghép với đèn pin chiếu sáng, âm thanh ghép với mặt trống rung, nhiệt ghép với cốc nước nóng làm tay ấm lên.", "kh-q4": "Câu bốn. Các em chọn từ đúng điền vào chỗ trống. Thực vật cần ánh sáng, nhiệt độ thích hợp, không khí, nước và chất gì để sống và phát triển?", "kh-q4-exp": "Thực vật cần chất khoáng trong đất để sống và phát triển tốt.", "kh-q5": "Câu năm. Các em sắp xếp vòng tuần hoàn của nước theo đúng thứ tự. Bấm lần lượt các thẻ: mưa rơi xuống, nước bốc hơi, hơi nước ngưng tụ thành mây, nước chảy về sông và biển.", "kh-q5-exp": "Thứ tự đúng là: nước bốc hơi, hơi nước ngưng tụ thành mây, mưa rơi xuống, rồi nước chảy về sông và biển.", "kh-q6": "Câu sáu. Các em chọn hình vật dẫn nhiệt tốt nhất trong bốn vật: thìa kim loại, thìa gỗ, cốc nhựa và hộp xốp.", "kh-q6-exp": "Thìa kim loại dẫn nhiệt tốt nhất. Gỗ, nhựa và xốp dẫn nhiệt kém.", "kh-q7": "Câu bảy. Mảnh ghép chữ. Quá trình cây dùng ánh sáng để tự tổng hợp chất dinh dưỡng từ khí các bô níc và nước gọi là gì? Các em bấm các chữ cái theo đúng thứ tự để ghép thành hai từ.", "kh-q7-exp": "Đó là quang hợp. Nhờ quang hợp, cây tạo chất dinh dưỡng và thải ra khí ô xi.", "kh-q8": "Câu tám. Một bạn để chậu cây trong tủ tối nhiều ngày, lá cây vàng dần. Vì sao cây bị vàng lá? A. Cây thiếu ánh sáng. B. Cây thừa ánh sáng. C. Cây không cần ánh sáng. D. Tủ tối làm cây lớn nhanh hơn.", "kh-q8-exp": "Cây thiếu ánh sáng nên không quang hợp tốt, lá vàng dần. Các em nên đặt cây nơi có ánh sáng.", "kh-q9": "Câu chín, tự luận. Các em so sánh sự trao đổi chất của thực vật và động vật: chúng lấy vào những gì và thải ra những gì? Dùng khung câu gợi ý để viết nhé.", "kh-q10": "Câu mười, tự luận. Các em nêu hai việc em làm để bảo vệ nguồn nước hoặc bầu không khí, và giải thích vì sao việc đó có ích.", "ls-q1": "Câu một, Địa phương An Giang. Tỉnh An Giang nằm ở vùng nào của nước ta? A. Đồng bằng Bắc Bộ. B. Trung du và miền núi phía Bắc. C. Đồng bằng sông Cửu Long, phía Tây Nam Việt Nam. D. Vùng Tây Nguyên.", "ls-q1-exp": "An Giang ở phía Tây Nam Việt Nam, thuộc vùng Đồng bằng sông Cửu Long. Phía Bắc tỉnh giáp Cam pu chia, phía Tây giáp Vịnh Thái Lan các em nhé.", "ls-q2": "Câu hai. Các em chọn Đúng hoặc Sai cho từng ý về Đồng bằng Bắc Bộ. Ý một: Đây là vùng dân cư đông nhất cả nước. Ý hai: Dân cư chủ yếu là người Kinh. Ý ba: Vùng này dân cư thưa thớt nhất cả nước.", "ls-q2-exp": "Ý một và ý hai đúng. Ý ba sai vì Đồng bằng Bắc Bộ dân cư đông nhất cả nước.", "ls-q3": "Câu ba, Địa phương An Giang. Các em bấm một thẻ bên trái, rồi bấm thẻ bên phải ghép đúng. Núi Cấm, kênh Vĩnh Tế, Quản cơ Trần Văn Thành và Lễ hội Vía Bà Chúa Xứ Núi Sam ghép với: đỉnh cao khoảng bảy trăm mười sáu mét; kênh đào lớn nhất lịch sử phong kiến Việt Nam; căn cứ Láng Linh, Bảy Thưa, danh hiệu Binh Gia Nghị; tổ chức đêm hai mươi ba đến hai mươi bảy tháng tư âm lịch tại Miếu Bà Chúa Xứ.", "ls-q3-exp": "Núi Cấm cao khoảng bảy trăm mười sáu mét. Kênh Vĩnh Tế là kênh đào lớn nhất lịch sử phong kiến Việt Nam. Quản cơ Trần Văn Thành lập căn cứ Láng Linh, Bảy Thưa, danh hiệu Binh Gia Nghị. Lễ hội Vía Bà Chúa Xứ Núi Sam tổ chức từ đêm hai mươi ba đến hai mươi bảy tháng tư âm lịch.", "ls-q4": "Câu bốn. Các em chọn từ đúng điền vào chỗ trống. Đồng bằng Bắc Bộ do hai hệ thống sông nào bồi đắp?", "ls-q4-exp": "Đồng bằng Bắc Bộ do hai hệ thống sông Hồng và sông Thái Bình bồi đắp.", "ls-q5": "Câu năm. Các em sắp xếp các tên gọi của thủ đô theo thứ tự thời gian: Hà Nội ngày nay, Đại La, Thăng Long.", "ls-q5-exp": "Thứ tự đúng là Đại La, rồi Thăng Long, rồi Hà Nội ngày nay. Thăng Long nghĩa là rồng bay lên.", "ls-q6": "Câu sáu. Các em chọn hình ruộng bậc thang ở Trung du và miền núi phía Bắc.", "ls-q6-exp": "Ruộng bậc thang nằm trên sườn đồi núi, từng bậc như bậc thang. Đó là hình ở vùng núi phía Bắc.", "ls-q7": "Câu bảy. Mảnh ghép chữ. Nơi thờ các vua Hùng, có lễ giỗ Tổ vào mồng mười tháng ba âm lịch, tên là gì? Các em bấm các chữ cái theo đúng thứ tự.", "ls-q7-exp": "Đó là Đền Hùng. Lễ giỗ Tổ Hùng Vương vào mồng mười tháng ba âm lịch.", "ls-q8": "Câu tám. Khi đi tham quan di tích, một bạn định khắc tên lên bia đá. Em nên làm gì? A. Khắc cùng bạn cho vui. B. Nhắc bạn không khắc, vì làm hỏng di tích. C. Đứng xem và không nói gì. D. Vẽ thêm hình lên bia.", "ls-q8-exp": "Các em nhắc bạn không khắc lên bia, vì di tích cần được giữ gìn sạch đẹp cho mọi người.", "ls-q9": "Câu chín, tự luận Địa phương An Giang. Các em trình bày những nét chính về quê hương An Giang: vị trí, thiên nhiên, và một danh nhân hoặc lễ hội của tỉnh. Dùng khung câu gợi ý để viết nhé.", "ls-q10": "Câu mười, tự luận. Vì sao Đồng bằng Bắc Bộ thuận lợi để trồng lúa nước? Em làm gì để bảo vệ môi trường hoặc di tích ở địa phương em?", "card-dp1": "Địa phương An Giang, chủ đề một: Thiên nhiên và con người An Giang. Tỉnh An Giang ở phía Tây Nam Việt Nam, thuộc vùng Đồng bằng sông Cửu Long, diện tích khoảng chín nghìn tám trăm tám mươi tám phẩy chín mươi mốt ki lô mét vuông, lớn nhất vùng Đồng bằng sông Cửu Long. Phía Bắc giáp Cam pu chia, phía Đông giáp Đồng Tháp, phía Nam giáp thành phố Cần Thơ và Cà Mau, phía Tây giáp Vịnh Thái Lan. Địa hình thấp, bằng phẳng, đồng bằng chiếm phần lớn, nhưng cũng có núi rừng, biển và hải đảo. An Giang là tỉnh duy nhất ở Đồng bằng sông Cửu Long có đồi núi, đỉnh Núi Cấm cao khoảng bảy trăm mười sáu mét. Khí hậu nhiệt đới gió mùa, mùa mưa từ tháng năm đến tháng mười, mùa khô từ tháng mười một đến tháng tư năm sau. Tỉnh có sông Tiền, sông Hậu và kênh Vĩnh Tế, kênh đào lớn nhất trong lịch sử phong kiến Việt Nam.", "card-dp2": "Địa phương An Giang, chủ đề hai: Danh nhân địa phương. Quản cơ Trần Văn Thành, không rõ năm sinh, mất năm một nghìn tám trăm bảy mươi ba. Năm một nghìn tám trăm sáu mươi bảy, khi Pháp chiếm An Giang, ông lập căn cứ chống Pháp tại vùng Láng Linh, Bảy Thưa, lấy danh hiệu nghĩa binh là Binh Gia Nghị. Ông kiên quyết không để thực dân Pháp mua chuộc. Người dân An Giang lập đền thờ để tưởng nhớ ông.", "card-dp3": "Địa phương An Giang, chủ đề ba: Lịch sử và văn hóa An Giang. Lễ hội Vía Bà Chúa Xứ Núi Sam là một trong những lễ hội lớn của người dân Nam Bộ, tổ chức từ đêm hai mươi ba đến hai mươi bảy tháng tư âm lịch hằng năm tại Miếu Bà Chúa Xứ, phường Vĩnh Tế, tỉnh An Giang. Lễ hội gồm phần lễ và phần hội, có lễ phục hiện rước tượng Bà, lễ tắm Bà và nhiều trò chơi dân gian. Ngày mười chín tháng mười hai năm hai nghìn mười bốn, lễ hội được đưa vào danh mục di sản văn hóa phi vật thể quốc gia."};
+var SUBJECTS = {
+kh:{name:"🔬 Khoa học",intro:"kh-intro",hero:"tn/ef2746d014c1.webp",heroAlt:"Minh họa Khoa học",
+ cards:[
+  {id:"card-kh1",topic:"Chủ đề 1: Chất",title:"💧 Nước và vòng tuần hoàn",src:"Bài 1–3 • SGK tr.5–16",img:"tn/ef2746d014c1.webp",pos:"62% 45%",
+   keys:"Từ khóa: không màu • không mùi • không vị • chảy cao → thấp • bốc hơi • ngưng tụ • mưa",
+   remember:"Câu nhớ: Nước đi một vòng: bốc hơi – thành mây – mưa xuống – về sông biển."},
+  {id:"card-kh2",topic:"Chủ đề 1: Chất",title:"🌬️ Không khí, gió và bão",src:"Bài 4–6 • SGK tr.17–28",img:"tn/ef2746d014c1.webp",pos:"85% 30%",
+   keys:"Từ khóa: khắp nơi • ni-tơ nhiều nhất • ô-xi • sự sống • sự cháy • gió = không khí chuyển động",
+   remember:"Câu nhớ: Không khí quanh ta, ni-tơ nhiều nhất; gió là không khí đang chạy."},
+  {id:"card-kh3",topic:"Chủ đề 2: Năng lượng",title:"☀️ Ánh sáng",src:"Bài 8–9 • SGK tr.31–38",img:"tn/ef2746d014c1.webp",pos:"12% 25%",
+   keys:"Từ khóa: truyền thẳng • vật phát sáng • vật được chiếu sáng • kính trong cho qua • gỗ chắn sáng",
+   remember:"Câu nhớ: Ánh sáng đi thẳng, giúp em nhìn rõ và cây lớn lên."},
+  {id:"card-kh4",topic:"Chủ đề 2: Năng lượng",title:"🥁 Âm thanh",src:"Bài 10–11 • SGK tr.39–44",img:"tn/ef2746d014c1.webp",pos:"82% 82%",
+   keys:"Từ khóa: vật rung động • lan truyền qua rắn – lỏng – khí • tiếng ồn có hại",
+   remember:"Câu nhớ: Vật rung thì có tiếng; tiếng ồn lớn làm em mệt."},
+  {id:"card-kh5",topic:"Chủ đề 2: Năng lượng",title:"🌡️ Nhiệt và dẫn nhiệt",src:"Bài 12–13 • SGK tr.45–50",img:"tn/e797c84a13cd.webp",pos:"62% 45%",
+   keys:"Từ khóa: nóng → lạnh • kim loại dẫn nhiệt tốt • gỗ, nhựa, xốp dẫn nhiệt kém",
+   remember:"Câu nhớ: Nhiệt chạy từ nóng sang lạnh; kim loại dẫn nhanh, xốp dẫn chậm."},
+  {id:"card-kh6",topic:"Chủ đề 3: Thực vật và động vật",title:"🌱 Thực vật và động vật cần gì?",src:"Bài 15–17 • SGK tr.53–67",img:"tn/ef2746d014c1.webp",pos:"22% 62%",
+   keys:"Từ khóa: ánh sáng • nước • không khí • chất khoáng • quang hợp • thải ô-xi • thức ăn",
+   remember:"Câu nhớ: Cây tự nấu ăn nhờ quang hợp; con vật lấy thức ăn từ cây và con vật khác."}
+ ],
+ questions:[
+  {type:"mc",level:1,topic:"Chủ đề 1: Chất",src:"Bài 1 • SGK tr.5",form:"Trắc nghiệm 4 đáp án A/B/C/D",
+   title:"Tính chất nào sau đây đúng với nước?",
+   keywords:"nước sạch trong cốc: nhìn thấy đáy cốc, ngửi không có mùi, nếm không có vị",
+   options:["Nước có màu xanh và có vị ngọt","Nước không màu, không mùi, không vị, không có hình dạng nhất định","Nước luôn có hình vuông","Nước chỉ chảy từ thấp lên cao"],answer:1,
+   hints:["Các em nhớ lại cốc nước lọc ở nhà: nước có màu gì?","Nước đổ vào cốc thì có hình cái cốc, đổ vào chai thì có hình cái chai.","Đáp án đúng nói nước không màu, không mùi, không vị."],
+   explain:"Nước không màu, không mùi, không vị và không có hình dạng nhất định. Nước chảy từ cao xuống thấp."},
+  {type:"tf",level:1,topic:"Chủ đề 1: Chất",src:"Bài 4, 6 • SGK tr.17, 25",form:"Đúng / Sai",
+   title:"Chọn Đúng hoặc Sai cho từng ý về không khí",
+   keywords:"thành phần không khí: ni-tơ nhiều nhất, rồi đến ô-xi, các-bô-níc và khí khác",
+   statements:[{t:"Không khí có ở khắp nơi quanh ta.",a:true},{t:"Trong không khí, khí ô-xi nhiều nhất.",a:false},{t:"Gió là do không khí chuyển động.",a:true}],
+   hints:["Ý 1: trong phòng, ngoài sân, trong cốc rỗng đều có không khí.","Ý 2: khí nhiều nhất không phải ô-xi đâu các em.","Khí nhiều nhất là ni-tơ; gió do không khí chuyển động."],
+   explain:"Không khí có ở khắp nơi; khí ni-tơ nhiều nhất (không phải ô-xi); gió do không khí chuyển động."},
+  {type:"match",level:1,topic:"Chủ đề 2: Năng lượng",src:"Bài 8, 10, 12 • SGK tr.31, 39, 45",form:"Ghép nối bấm chọn cặp",
+   title:"Ghép mỗi dạng năng lượng với ví dụ đúng",
+   keywords:"ánh sáng giúp nhìn thấy • âm thanh do rung động • nhiệt làm vật ấm lên",
+   left:["☀️ Ánh sáng","🥁 Âm thanh","🌡️ Nhiệt"],
+   right:["Mặt trống rung phát ra tiếng","Đèn pin chiếu sáng quyển sách","Cốc nước nóng làm tay ấm lên"],
+   pairs:[1,0,2],
+   hints:["Đèn pin phát ra cái gì giúp em đọc sách?","Mặt trống rung thì phát ra tiếng.","Cốc nước nóng truyền nhiệt sang tay em."],
+   explain:"Ánh sáng – đèn pin chiếu sáng; Âm thanh – mặt trống rung; Nhiệt – cốc nước nóng làm tay ấm."},
+  {type:"fill",level:1,topic:"Chủ đề 3: Thực vật và động vật",src:"Bài 15 • SGK tr.53",form:"Điền khuyết chọn từ",
+   title:"Thực vật cần ánh sáng, nhiệt độ thích hợp, không khí, nước và ___ để sống, phát triển.",
+   keywords:"rễ cây hút từ đất: nước và chất khoáng",
+   options:["chất khoáng","chất dẻo","sắt thép","thủy tinh"],answer:0,
+   hints:["Chất này có trong đất, rễ cây hút lên.","Người ta bón phân để bổ sung chất này cho cây.","Đó là chất khoáng."],
+   explain:"Thực vật cần chất khoáng trong đất để sống và phát triển tốt."},
+  {type:"order",level:2,topic:"Chủ đề 1: Chất",src:"Bài 2 • SGK tr.9",form:"Sắp xếp trình tự",
+   title:"Sắp xếp vòng tuần hoàn của nước theo đúng thứ tự",
+   keywords:"bốc hơi → ngưng tụ thành mây → mưa → chảy về sông, biển",
+   items:["🌧️ Mưa rơi xuống","♨️ Nước bốc hơi","☁️ Hơi nước ngưng tụ thành mây","🏞️ Nước chảy về sông, biển"],
+   answer:[1,2,0,3],
+   hints:["Đầu tiên, mặt trời làm nước ở sông, biển bay lên.","Hơi nước gặp lạnh thì thành mây, mây nặng thì mưa.","Thứ tự: bốc hơi – thành mây – mưa – về sông biển."],
+   explain:"Nước bốc hơi → ngưng tụ thành mây → mưa rơi xuống → chảy về sông, biển, rồi lại bốc hơi."},
+  {type:"image",level:2,topic:"Chủ đề 2: Năng lượng",src:"Bài 13 • SGK tr.48",form:"Chọn hình đúng",
+   title:"Chọn hình vật dẫn nhiệt tốt nhất",
+   keywords:"kim loại dẫn nhiệt tốt • gỗ, nhựa, xốp dẫn nhiệt kém",
+   options:[
+     {label:"Thìa kim loại",img:"tn/e597e744d429.jpg",size:"contain",pos:"50% 50%"},
+     {label:"Thìa gỗ",img:"tn/403acbe8a401.jpg",size:"contain",pos:"50% 50%"},
+     {label:"Cốc nhựa",img:"tn/d38aa6d2b1e5.jpg",size:"contain",pos:"50% 50%"},
+     {label:"Hộp xốp",img:"tn/8bb1aafed326.jpg",size:"contain",pos:"50% 50%"}],
+   answer:0,
+   hints:["Vật nào làm bằng kim loại?","Nồi, chảo nấu ăn thường làm bằng kim loại vì dẫn nhiệt tốt.","Thìa kim loại dẫn nhiệt tốt nhất."],
+   explain:"Kim loại dẫn nhiệt tốt. Gỗ, nhựa và xốp dẫn nhiệt kém nên dùng làm tay cầm, hộp giữ lạnh."},
+  {type:"puzzle",level:2,topic:"Chủ đề 3: Thực vật và động vật",src:"Bài 15 • SGK tr.53",form:"Mảnh ghép chữ",
+   title:"Quá trình cây dùng ánh sáng để tự tổng hợp chất dinh dưỡng từ khí các-bô-níc và nước gọi là gì? Bấm các chữ cái theo đúng thứ tự.",
+   keywords:"cây lấy khí các-bô-níc + nước, nhờ ánh sáng tạo chất dinh dưỡng, thải ô-xi",
+   word:"QUANG HỢP",tiles:["H","Q","P","A","Ợ","U","G","N"],
+   hints:["Từ này có 8 chữ cái, gồm hai tiếng.","Tiếng đầu bắt đầu bằng chữ Q, nghĩa là ánh sáng.","Đó là QUANG HỢP."],
+   explain:"Quang hợp giúp cây tạo chất dinh dưỡng và thải ra khí ô-xi cho con người, động vật hô hấp."},
+  {type:"mc",level:3,topic:"Chủ đề 3: Thực vật và động vật",src:"Bài 9, 15 • SGK tr.35, 53",form:"Tình huống",
+   title:"Một bạn để chậu cây trong tủ tối nhiều ngày, lá cây vàng dần. Vì sao cây bị vàng lá?",
+   keywords:"cây cần ánh sáng để quang hợp",
+   options:["Cây thiếu ánh sáng","Cây thừa ánh sáng","Cây không cần ánh sáng","Tủ tối làm cây lớn nhanh hơn"],answer:0,
+   hints:["Trong tủ tối, cây thiếu điều gì?","Không có ánh sáng, cây không quang hợp được.","Cây thiếu ánh sáng nên lá vàng."],
+   explain:"Cây thiếu ánh sáng nên không quang hợp tốt, lá vàng dần. Hãy đặt cây nơi có ánh sáng và tưới nước đủ."},
+  {type:"essay",level:2,topic:"Chủ đề 3: Thực vật và động vật",src:"Bài 15–16 • SGK tr.53, 59",form:"Tự luận",
+   title:"So sánh sự trao đổi chất của thực vật và động vật: chúng lấy vào những gì và thải ra những gì?",
+   keywords:"thực vật: lấy các-bô-níc, nước, chất khoáng – thải ô-xi • động vật: lấy thức ăn, nước, ô-xi – thải các-bô-níc, chất thải",
+   frames:["Thực vật lấy vào khí các-bô-níc, nước và chất khoáng.","Nhờ quang hợp, thực vật thải ra khí ô-xi.","Động vật lấy vào thức ăn, nước và khí ô-xi.","Động vật thải ra khí các-bô-níc và các chất thải khác."],
+   sample:"Thực vật lấy vào khí các-bô-níc, nước và chất khoáng; nhờ quang hợp, cây tự tổng hợp chất dinh dưỡng và thải ra khí ô-xi. Cây cũng hô hấp: lấy khí ô-xi, thải ra khí các-bô-níc. Động vật lấy vào thức ăn (từ thực vật hoặc động vật khác), nước và khí ô-xi; động vật thải ra khí các-bô-níc và các chất thải khác.",
+   checks:["Em nêu được thực vật lấy vào các-bô-níc, nước, chất khoáng","Em nêu được thực vật thải ra khí ô-xi","Em nêu được động vật lấy vào thức ăn, nước, ô-xi","Em nêu được động vật thải ra các-bô-níc và chất thải"]},
+  {type:"essay",level:3,topic:"Chủ đề 1: Chất",src:"Bài 3, 5 • SGK tr.13, 21",form:"Tự luận",
+   title:"Nêu 2 việc em làm để bảo vệ nguồn nước hoặc bầu không khí và giải thích vì sao việc đó có ích.",
+   keywords:"tiết kiệm nước • không xả rác xuống sông • trồng cây • đi bộ, đi xe đạp • không đốt rác bừa bãi",
+   frames:["Việc thứ nhất em làm là … vì …","Việc thứ hai em làm là … vì …","Nhờ đó, nguồn nước / bầu không khí sẽ …"],
+   sample:"Ví dụ: Em tắt vòi nước khi đánh răng để tiết kiệm nước, vì nước sạch rất quý. Em không xả rác xuống sông, kênh và cùng bạn trồng cây xanh, vì cây giúp làm sạch không khí và giữ môi trường trong lành.",
+   checks:["Em nêu được việc thứ nhất kèm lí do","Em nêu được việc thứ hai kèm lí do","Việc em nêu làm được trong cuộc sống hằng ngày"]}
+ ]},
+ls:{name:"🗺️ Lịch sử và Địa lí",intro:"ls-intro",hero:"tn/ea59488a1337.webp",heroAlt:"Minh họa Lịch sử và Địa lí",
+ cards:[
+  {id:"card-ls1",topic:"Chủ đề 1: Địa phương em",title:"🏡 Địa phương em",src:"Bài 1–3 • SGK tr.6, 12–17",img:"tn/ea59488a1337.webp",pos:"88% 48%",
+   keys:"Từ khóa: vị trí • thiên nhiên • dân cư • sản xuất • văn hóa • lịch sử • bản đồ, tranh ảnh, hiện vật",
+   remember:"Câu nhớ: Tìm hiểu địa phương: ở đâu – thiên nhiên – con người – việc làm – văn hóa."},
+  {id:"card-dp1",topic:"🏡 Địa phương An Giang – Chủ đề 1",title:"🗺️ Vị trí và thiên nhiên An Giang",src:"Tài liệu GD địa phương An Giang lớp 4 • Chủ đề 1 • tr.8–9",img:"tn/70e235323224.jpg",pos:"50% 45%",
+   keys:"Từ khóa: Tây Nam • Đồng bằng sông Cửu Long • 9.888,91 km² lớn nhất ĐBSCL • Bắc giáp Cam-pu-chia • Tây giáp Vịnh Thái Lan • Núi Cấm khoảng 716 m • sông Tiền, sông Hậu • kênh Vĩnh Tế",
+   remember:"Câu nhớ: An Giang ở Tây Nam, đồng bằng lớn nhất vùng; Núi Cấm cao, kênh Vĩnh Tế là kênh đào lớn nhất thời phong kiến."},
+  {id:"card-dp2",topic:"🏡 Địa phương An Giang – Chủ đề 2",title:"⚔️ Quản cơ Trần Văn Thành",src:"Tài liệu GD địa phương An Giang lớp 4 • Chủ đề 2 • tr.18–19",img:"tn/43cb5880f086.jpg",pos:"50% 6%",
+   keys:"Từ khóa: không rõ năm sinh – 1873 • năm 1867 Pháp chiếm An Giang • căn cứ Láng Linh – Bảy Thưa • danh hiệu nghĩa binh “Binh Gia Nghị”",
+   remember:"Câu nhớ: Láng Linh – Bảy Thưa, Binh Gia Nghị chống Pháp."},
+  {id:"card-dp3",topic:"🏡 Địa phương An Giang – Chủ đề 3",title:"🏮 Lễ hội Vía Bà Chúa Xứ Núi Sam",src:"Tài liệu GD địa phương An Giang lớp 4 • Chủ đề 3 • tr.30–34",img:"tn/4b72454a1cc5.jpg",pos:"50% 50%",
+   keys:"Từ khóa: đêm 23–27 tháng 4 âm lịch • Miếu Bà Chúa Xứ, phường Vĩnh Tế • phần lễ + phần hội • di sản văn hóa phi vật thể quốc gia (19/12/2014) • UNESCO ghi danh di sản văn hóa phi vật thể của nhân loại (12/2024)",
+   remember:"Câu nhớ: Tháng tư âm lịch, Vía Bà Núi Sam – lễ hội lớn của Nam Bộ."},
+  {id:"card-ls2",topic:"Chủ đề 2: Trung du và miền núi phía Bắc",title:"⛰️ Thiên nhiên vùng núi phía Bắc",src:"Bài 4 • SGK tr.18",img:"tn/ea59488a1337.webp",pos:"18% 38%",
+   keys:"Từ khóa: đồi núi • cao nguyên • trung du • sông nhiều thác ghềnh • mùa đông lạnh nhất cả nước",
+   remember:"Câu nhớ: Núi cao, sông thác, đông lạnh nhất nước."},
+  {id:"card-ls3",topic:"Chủ đề 2: Trung du và miền núi phía Bắc",title:"🌾 Dân cư, văn hóa, Đền Hùng",src:"Bài 5–7 • SGK tr.24–35",img:"tn/ea59488a1337.webp",pos:"22% 62%",
+   keys:"Từ khóa: dân cư thưa thớt • nhiều dân tộc • ruộng bậc thang • thủy điện • chợ phiên • hát Then, múa xòe • giỗ Tổ 10/3 âm lịch",
+   remember:"Câu nhớ: Ruộng bậc thang trên núi; mồng mười tháng ba giỗ Tổ Hùng Vương."},
+  {id:"card-ls4",topic:"Chủ đề 3: Đồng bằng Bắc Bộ",title:"🏞️ Thiên nhiên Đồng bằng Bắc Bộ",src:"Bài 8 • SGK tr.36",img:"tn/ea59488a1337.webp",pos:"58% 48%",
+   keys:"Từ khóa: bằng phẳng • sông Hồng • sông Thái Bình • trên 23°C • mùa đông khoảng 3 tháng dưới 20°C",
+   remember:"Câu nhớ: Đồng bằng phẳng do sông Hồng, sông Thái Bình bồi đắp."},
+  {id:"card-ls5",topic:"Chủ đề 3: Đồng bằng Bắc Bộ",title:"👨‍👩‍👧 Dân cư và sản xuất",src:"Bài 9–10 • SGK tr.41–49",img:"tn/ea59488a1337.webp",pos:"70% 62%",
+   keys:"Từ khóa: dân cư đông nhất cả nước • chủ yếu người Kinh • trồng lúa nước • nghề thủ công truyền thống • lễ hội",
+   remember:"Câu nhớ: Đồng bằng đông dân, lúa nước xanh đồng."},
+  {id:"card-ls6",topic:"Chủ đề 3: Đồng bằng Bắc Bộ",title:"🐉 Sông Hồng – Thăng Long – Văn Miếu",src:"Bài 11–13 • SGK tr.50–62",img:"tn/305d868e07de.webp",pos:"55% 45%",
+   keys:"Từ khóa: văn minh sông Hồng • Lý Thái Tổ • Đại La → Thăng Long (rồng bay lên) • Khổng Tử • bia Tiến sĩ • Khuê Văn Các",
+   remember:"Câu nhớ: Thăng Long rồng bay; Văn Miếu có bia Tiến sĩ."}
+ ],
+ questions:[
+  {type:"mc",level:1,topic:"🏡 Địa phương An Giang – Chủ đề 1",src:"Tài liệu GDĐP An Giang • tr.8",form:"Trắc nghiệm 4 đáp án A/B/C/D",
+   title:"Tỉnh An Giang nằm ở vùng nào của nước ta?",
+   keywords:"phía Tây Nam Việt Nam • diện tích khoảng 9.888,91 km², lớn nhất vùng",
+   options:["Đồng bằng Bắc Bộ","Trung du và miền núi phía Bắc","Đồng bằng sông Cửu Long, phía Tây Nam Việt Nam","Vùng Tây Nguyên"],answer:2,
+   hints:["Quê hương An Giang ở miền Tây Nam Bộ các em nhé.","Vùng này có sông Tiền, sông Hậu và kênh Vĩnh Tế.","An Giang thuộc Đồng bằng sông Cửu Long."],
+   explain:"An Giang ở phía Tây Nam Việt Nam, thuộc vùng Đồng bằng sông Cửu Long; phía Bắc giáp Cam-pu-chia, phía Tây giáp Vịnh Thái Lan (Tài liệu GDĐP An Giang, tr.8)."},
+  {type:"tf",level:1,topic:"Chủ đề 3: Đồng bằng Bắc Bộ",src:"Bài 9 • SGK tr.41",form:"Đúng / Sai",
+   title:"Chọn Đúng hoặc Sai cho từng ý về Đồng bằng Bắc Bộ",
+   keywords:"dân cư đông nhất cả nước • chủ yếu người Kinh",
+   statements:[{t:"Đây là vùng dân cư đông nhất cả nước.",a:true},{t:"Dân cư chủ yếu là người Kinh.",a:true},{t:"Vùng này dân cư thưa thớt nhất cả nước.",a:false}],
+   hints:["Đồng bằng đất tốt, nhiều làng xóm, thành phố.","Người Kinh chiếm phần lớn dân cư ở đây.","Ý 3 trái ngược với ý 1 nên là sai."],
+   explain:"Đồng bằng Bắc Bộ dân cư đông nhất cả nước, chủ yếu là người Kinh."},
+  {type:"match",level:1,topic:"🏡 Địa phương An Giang – Chủ đề 1, 2, 3",src:"Tài liệu GDĐP An Giang • tr.9, 18–19, 30–31",form:"Ghép nối bấm chọn cặp",
+   title:"Ghép mỗi tên gọi của An Giang với đặc điểm đúng",
+   keywords:"Núi Cấm 716 m • kênh Vĩnh Tế • Binh Gia Nghị • Vía Bà tháng 4 âm lịch",
+   left:["⛰️ Núi Cấm","🚣 Kênh Vĩnh Tế","⚔️ Quản cơ Trần Văn Thành","🏮 Lễ hội Vía Bà Chúa Xứ Núi Sam"],
+   right:["Căn cứ Láng Linh – Bảy Thưa, danh hiệu “Binh Gia Nghị”","Đỉnh cao khoảng 716 m, tỉnh duy nhất ở ĐBSCL có đồi núi","Tổ chức đêm 23–27 tháng 4 âm lịch tại Miếu Bà Chúa Xứ","Kênh đào lớn nhất trong lịch sử phong kiến Việt Nam"],
+   pairs:[1,3,0,2],
+   hints:["Núi Cấm là đỉnh núi cao nhất của tỉnh An Giang.","Kênh Vĩnh Tế được xem là kênh đào lớn nhất thời phong kiến.","Trần Văn Thành – Binh Gia Nghị; Vía Bà – tháng 4 âm lịch."],
+   explain:"Núi Cấm cao khoảng 716 m; kênh Vĩnh Tế là kênh đào lớn nhất lịch sử phong kiến Việt Nam; Quản cơ Trần Văn Thành lập căn cứ Láng Linh – Bảy Thưa, danh hiệu Binh Gia Nghị; Lễ hội Vía Bà Chúa Xứ Núi Sam tổ chức đêm 23–27 tháng 4 âm lịch (Tài liệu GDĐP An Giang, tr.9, 18–19, 30–31)."},
+  {type:"fill",level:1,topic:"Chủ đề 3: Đồng bằng Bắc Bộ",src:"Bài 8, 11 • SGK tr.36, 50",form:"Điền khuyết chọn từ",
+   title:"Đồng bằng Bắc Bộ do hai hệ thống sông ___ bồi đắp.",
+   keywords:"hai con sông lớn ở miền Bắc, một sông gắn với văn minh sông Hồng",
+   options:["sông Hồng và sông Thái Bình","sông Mê Kông và sông Đồng Nai","sông Hương và sông Hàn","sông Mã và sông Cả"],answer:0,
+   hints:["Một con sông có tên màu đỏ: sông Hồng.","Tên con sông còn lại bắt đầu bằng chữ T, gợi sự yên ổn, ấm no.","Đó là sông Hồng và sông Thái Bình."],
+   explain:"Đồng bằng Bắc Bộ do hai hệ thống sông Hồng và sông Thái Bình bồi đắp."},
+  {type:"order",level:2,topic:"Chủ đề 3: Đồng bằng Bắc Bộ",src:"Bài 12 • SGK tr.54",form:"Sắp xếp trình tự",
+   title:"Sắp xếp các tên gọi của thủ đô theo thứ tự thời gian",
+   keywords:"Lý Thái Tổ dời đô về Đại La, đổi tên thành Thăng Long – nghĩa là rồng bay lên",
+   items:["Hà Nội ngày nay","Đại La","Thăng Long"],
+   answer:[1,2,0],
+   hints:["Tên đầu tiên là Đại La.","Lý Thái Tổ đổi Đại La thành Thăng Long.","Thứ tự: Đại La – Thăng Long – Hà Nội."],
+   explain:"Đại La → Thăng Long (rồng bay lên) → Hà Nội ngày nay."},
+  {type:"image",level:2,topic:"Chủ đề 2: Trung du và miền núi phía Bắc",src:"Bài 5 • SGK tr.24",form:"Chọn hình đúng",
+   title:"Chọn hình ruộng bậc thang ở Trung du và miền núi phía Bắc",
+   keywords:"ruộng nằm trên sườn đồi núi, từng bậc như bậc thang",
+   options:[
+     {label:"Ruộng trên sườn núi, từng bậc thang",img:"tn/548a8c3a486f.jpg",size:"contain",pos:"50% 50%"},
+     {label:"Đồng lúa bằng phẳng bên sông",img:"tn/4cc19a5b02a0.jpg",size:"contain",pos:"50% 50%"},
+     {label:"Cổng đình làng",img:"tn/c438449b6306.jpg",size:"contain",pos:"50% 50%"},
+     {label:"Bia đá trong Văn Miếu",img:"tn/68320e122531.jpg",size:"contain",pos:"50% 50%"}],
+   answer:0,
+   hints:["Ruộng bậc thang không nằm trên đất phẳng.","Hãy tìm hình có các bậc ruộng xếp tầng trên núi.","Đó là hình ruộng trên sườn núi."],
+   explain:"Ruộng bậc thang nằm trên sườn đồi núi, từng bậc như bậc thang, giúp giữ nước trồng lúa."},
+  {type:"puzzle",level:2,topic:"Chủ đề 2: Trung du và miền núi phía Bắc",src:"Bài 7 • SGK tr.32",form:"Mảnh ghép chữ",
+   title:"Nơi thờ các vua Hùng, có lễ giỗ Tổ vào mồng 10 tháng 3 âm lịch, tên là gì? Bấm các chữ cái theo đúng thứ tự.",
+   keywords:"thờ các vua Hùng • giỗ Tổ Hùng Vương mồng 10 tháng 3 âm lịch",
+   word:"ĐỀN HÙNG",tiles:["N","Đ","G","Ề","Ù","H","N"],
+   hints:["Tên nơi này có 7 chữ cái, gồm hai tiếng.","Tiếng đầu bắt đầu bằng chữ Đ.","Đó là ĐỀN HÙNG."],
+   explain:"Đền Hùng thờ các vua Hùng. Lễ giỗ Tổ Hùng Vương vào mồng 10 tháng 3 âm lịch."},
+  {type:"mc",level:3,topic:"Chủ đề 1 + 2 + 3: Giữ gìn di tích",src:"Bài 3, 7, 13 • SGK tr.16, 32, 59",form:"Tình huống",
+   title:"Khi đi tham quan di tích, một bạn định khắc tên lên bia đá. Em nên làm gì?",
+   keywords:"di tích là tài sản quý, cần giữ gìn sạch đẹp",
+   options:["Khắc cùng bạn cho vui","Nhắc bạn không khắc, vì làm hỏng di tích","Đứng xem và không nói gì","Vẽ thêm hình lên bia"],answer:1,
+   hints:["Khắc lên bia đá có làm bia bị hỏng không?","Di tích cần được giữ nguyên vẹn cho mọi người.","Em nhắc bạn không khắc lên bia."],
+   explain:"Nhắc bạn không khắc lên bia đá để giữ gìn di tích sạch đẹp, nguyên vẹn."},
+  {type:"essay",level:2,topic:"🏡 Địa phương An Giang – Chủ đề 1, 2, 3",src:"Tài liệu GDĐP An Giang • tr.8–9, 18–19, 30–34",form:"Tự luận",
+   title:"Trình bày những nét chính về quê hương An Giang: vị trí, thiên nhiên, và một danh nhân hoặc lễ hội của tỉnh.",
+   keywords:"Tây Nam, Đồng bằng sông Cửu Long • Núi Cấm, sông Tiền, sông Hậu, kênh Vĩnh Tế • Quản cơ Trần Văn Thành • Lễ hội Vía Bà Chúa Xứ Núi Sam",
+   frames:["Tỉnh An Giang nằm ở phía Tây Nam Việt Nam, thuộc vùng Đồng bằng sông Cửu Long.","Thiên nhiên An Giang có đồng bằng, núi rừng, biển và hải đảo; đỉnh Núi Cấm cao khoảng 716 m.","Một danh nhân của An Giang là Quản cơ Trần Văn Thành, người lập căn cứ Láng Linh – Bảy Thưa.","Một lễ hội lớn của An Giang là Lễ hội Vía Bà Chúa Xứ Núi Sam, tổ chức đêm 23–27 tháng 4 âm lịch.","Em yêu quê hương An Giang vì …"],
+   sample:"Tỉnh An Giang nằm ở phía Tây Nam Việt Nam, thuộc vùng Đồng bằng sông Cửu Long, diện tích khoảng 9.888,91 km², lớn nhất vùng; phía Bắc giáp Cam-pu-chia, phía Tây giáp Vịnh Thái Lan. Thiên nhiên An Giang chủ yếu là đồng bằng nhưng cũng có núi rừng, biển và hải đảo; đỉnh Núi Cấm cao khoảng 716 m, tỉnh có sông Tiền, sông Hậu và kênh Vĩnh Tế. Danh nhân Quản cơ Trần Văn Thành đã lập căn cứ Láng Linh – Bảy Thưa chống Pháp năm 1867 với danh hiệu nghĩa binh Binh Gia Nghị. Lễ hội Vía Bà Chúa Xứ Núi Sam tổ chức từ đêm 23 đến 27 tháng 4 âm lịch tại Miếu Bà Chúa Xứ, phường Vĩnh Tế.",
+   checks:["Em nêu được An Giang ở Tây Nam, thuộc Đồng bằng sông Cửu Long","Em nêu được một nét thiên nhiên (Núi Cấm, sông, kênh Vĩnh Tế…)","Em nêu được một danh nhân hoặc lễ hội của An Giang kèm chi tiết đúng","Em viết thành câu rõ ràng, đủ ý"]},
+  {type:"essay",level:3,topic:"Chủ đề 3: Đồng bằng Bắc Bộ",src:"Bài 8–9 • SGK tr.36, 41",form:"Tự luận",
+   title:"Vì sao Đồng bằng Bắc Bộ thuận lợi để trồng lúa nước? Em làm gì để bảo vệ môi trường hoặc di tích ở địa phương em?",
+   keywords:"đất bằng phẳng, màu mỡ • sông Hồng, sông Thái Bình nhiều nước • dân cư đông, có kinh nghiệm trồng lúa",
+   frames:["Đồng bằng Bắc Bộ thuận lợi trồng lúa nước vì đất …","Hai hệ thống sông Hồng và Thái Bình mang lại …","Để bảo vệ môi trường/di tích, em sẽ …"],
+   sample:"Đồng bằng Bắc Bộ đất bằng phẳng, màu mỡ do sông Hồng và sông Thái Bình bồi đắp, nguồn nước dồi dào, người dân đông và có kinh nghiệm trồng lúa nước. Em bảo vệ môi trường bằng cách không xả rác xuống kênh, sông, trồng cây xanh và giữ gìn di tích sạch đẹp.",
+   checks:["Em nêu được đất bằng phẳng, màu mỡ","Em nêu được vai trò của sông Hồng, sông Thái Bình","Em nêu được việc bảo vệ môi trường hoặc di tích"]}
+ ]}
+};
+</script>
+<script>
+var $=function(id){return document.getElementById(id)};
+var state={subject:null,mode:"easy",qIndex:0,score:0,results:[],attempts:0,hintLevel:0,done:false,voiceOn:true};
+var player=$("player"),lastClip="welcome",musicOn=false,audioCtx=null,musicTimer=null;
+
+function showScreen(id){document.querySelectorAll(".screen").forEach(function(s){s.classList.remove("active")});$(id).classList.add("active");window.scrollTo({top:0,behavior:"smooth"})}
+function setSubtitle(text){$("subtitle").innerHTML='<span class="who">Muse:</span> '+text}
+function setAudioStatus(t){var el=$("audio-status");if(el)el.textContent=t}
+/* Static clip map: every clip is declared in markup with data-clip-id and a
+   static src, so exporters can inline it. The shared player only ever plays
+   a source from this map (never a dynamically built path), and an inlined
+   data:application/octet-stream source is corrected to audio/mpeg. */
+var CLIP_SRC={};
+document.querySelectorAll("audio[data-clip-id]").forEach(function(a){
+  var src=a.getAttribute("src")||"";
+  if(src.indexOf("data:application/octet-stream;base64,")===0)
+    src="data:audio/mpeg;base64,"+src.slice("data:application/octet-stream;base64,".length);
+  CLIP_SRC[a.getAttribute("data-clip-id")]=src;
+});
+var pendingClip=null,audioUnlocked=false;
+function unlockAudio(){
+  if(audioUnlocked)return;audioUnlocked=true;
+  try{
+    if(!audioCtx)audioCtx=new (window.AudioContext||window.webkitAudioContext)();
+    if(audioCtx.state==="suspended")audioCtx.resume();
+  }catch(e){}
+}
+document.addEventListener("pointerdown",unlockAudio,{once:true});
+function speak(clip){
+  pendingClip=null;
+  lastClip=clip;
+  var text=VOICE_TEXT[clip]||"";
+  if(text)setSubtitle(text);
+  if(!state.voiceOn){setSpeaking(false);setAudioStatus("Tiếng: đang tắt giọng đọc • Phiên bản 1.4");return}
+  var src=CLIP_SRC[clip];
+  if(!src){setSpeaking(false);setAudioStatus("Tiếng: chưa có clip "+clip+" • Bấm Nghe lại");return}
+  try{
+    player.pause();
+    player.src=src;
+    setAudioStatus("Tiếng: đang mở clip "+clip+"…");
+    var pr=player.play();
+    if(pr&&pr.catch)pr.catch(function(err){
+      setSpeaking(false);
+      setAudioStatus("Tiếng: chưa phát được ("+(err&&err.name?err.name:"lỗi")+') • Bấm “Nghe lại” nhé');
+      setSubtitle(text+' <b>(Chưa nghe thấy tiếng? Các em bấm nút “Nghe lại” ở thanh dưới nhé.)</b>');
+    });
+  }catch(e){setSpeaking(false);setAudioStatus("Tiếng: chưa phát được • Bấm “Nghe lại” nhé")}
+}
+function setSpeaking(on){
+  $("guide").classList.toggle("speaking",on);
+  $("btn-stop").disabled=!on;
+  $("btn-replay").textContent=on?"🔊 Đang đọc…":"🔊 Nghe lại";
+}
+player.addEventListener("playing",function(){
+  setSpeaking(true);
+  setAudioStatus("Tiếng: đang đọc clip "+lastClip+" • Phiên bản 1.4");
+});
+player.addEventListener("ended",function(){
+  setSpeaking(false);
+  setAudioStatus("Tiếng: đã đọc xong clip "+lastClip+" • Phiên bản 1.4");
+  if(pendingClip){var n=pendingClip;pendingClip=null;speak(n)}
+});
+player.addEventListener("pause",function(){if(!player.ended)setSpeaking(false)});
+player.addEventListener("error",function(){
+  setSpeaking(false);pendingClip=null;
+  setAudioStatus("Tiếng: lỗi phát clip "+lastClip+" • Bấm “Nghe lại” nhé");
+});
+$("btn-replay").onclick=function(){unlockAudio();pendingClip=null;speak(lastClip)};
+$("btn-stop").onclick=function(){pendingClip=null;player.pause();setSpeaking(false);setAudioStatus("Tiếng: đã dừng đọc • Phiên bản 1.4")};
+$("btn-voice").onclick=function(){
+  state.voiceOn=!state.voiceOn;
+  this.textContent=state.voiceOn?"🔊 Giọng đọc: Bật":"🔇 Giọng đọc: Tắt";
+  this.classList.toggle("off",!state.voiceOn);
+  if(!state.voiceOn){player.pause();setSpeaking(false)}
+};
+$("btn-full").onclick=function(){
+  if(document.fullscreenElement){document.exitFullscreen()}
+  else if(document.documentElement.requestFullscreen){document.documentElement.requestFullscreen()}
+};
+$("btn-home").onclick=function(){pendingClip=null;player.pause();setSpeaking(false);showScreen("scr-home")};
+document.querySelectorAll("[data-back]").forEach(function(b){
+  b.onclick=function(){
+    pendingClip=null;player.pause();setSpeaking(false);
+    setAudioStatus("Tiếng: sẵn sàng • Phiên bản 1.4");
+    showScreen(b.getAttribute("data-back"));
+  };
+});
+$("btn-welcome").onclick=function(){speak("welcome")};
+$("btn-owl").onclick=function(){speak("owl")};
+function openGuide(){$("guide-modal").classList.add("open");speak("guide")}
+function closeGuide(){
+  $("guide-modal").classList.remove("open");
+  pendingClip=null;player.pause();setSpeaking(false);
+  setAudioStatus("Tiếng: đã dừng đọc • Phiên bản 1.4");
+}
+document.querySelectorAll("[data-open-guide]").forEach(function(b){b.onclick=openGuide});
+$("btn-guide-listen").onclick=function(){speak("guide")};
+$("btn-guide-close").onclick=closeGuide;
+$("btn-guide-back").onclick=closeGuide;
+$("guide-modal").addEventListener("click",function(e){if(e.target===this)closeGuide()});
+document.addEventListener("keydown",function(e){
+  if(e.key==="Escape"&&$("guide-modal").classList.contains("open"))closeGuide();
+});
+
+/* background music: gentle generated melody, off by default */
+function beep(freq,time,dur,vol,type){
+  var o=audioCtx.createOscillator(),g=audioCtx.createGain();
+  o.type=type||"sine";o.frequency.value=freq;
+  g.gain.setValueAtTime(0,time);g.gain.linearRampToValueAtTime(vol,time+0.05);
+  g.gain.exponentialRampToValueAtTime(0.0001,time+dur);
+  o.connect(g);g.connect(audioCtx.destination);o.start(time);o.stop(time+dur+0.05);
+}
+function playMelody(){
+  if(!musicOn||!audioCtx)return;
+  var notes=[523.25,587.33,659.25,783.99,659.25,587.33,523.25,440];
+  var t=audioCtx.currentTime+0.05;
+  notes.forEach(function(f,i){beep(f,t+i*0.42,0.5,0.045,"triangle")});
+  musicTimer=setTimeout(playMelody,notes.length*420+600);
+}
+$("btn-music").onclick=function(){
+  musicOn=!musicOn;
+  this.textContent=musicOn?"♪ Nhạc nền: Bật":"♪ Nhạc nền: Tắt";
+  this.classList.toggle("off",!musicOn);
+  if(musicOn){
+    if(!audioCtx)audioCtx=new (window.AudioContext||window.webkitAudioContext)();
+    if(audioCtx.state==="suspended")audioCtx.resume();
+    playMelody();
+  }else if(musicTimer){clearTimeout(musicTimer)}
+};
+function sfx(ok){
+  try{
+    if(!audioCtx)audioCtx=new (window.AudioContext||window.webkitAudioContext)();
+    if(audioCtx.state==="suspended")audioCtx.resume();
+    var t=audioCtx.currentTime+0.02;
+    if(ok){[659.25,783.99,1046.5].forEach(function(f,i){beep(f,t+i*0.13,0.35,0.07,"triangle")})}
+    else{beep(330,t,0.3,0.06,"sine");beep(262,t+0.18,0.4,0.06,"sine")}
+  }catch(e){}
+}
+function confetti(){
+  var icons=["⭐","🎉","🌟","🎈","✨"];
+  for(var i=0;i<26;i++){
+    var s=document.createElement("span");s.className="confetti";
+    s.textContent=icons[i%icons.length];
+    s.style.left=(Math.random()*96)+"vw";
+    s.style.animationDuration=(1.6+Math.random()*1.6)+"s";
+    document.body.appendChild(s);
+    (function(el){setTimeout(function(){el.remove()},3400)})(s);
+  }
+}
+
+/* subject screen */
+document.querySelectorAll(".subject-card").forEach(function(card){
+  card.onclick=function(){openSubject(card.getAttribute("data-subject"))};
+});
+function openSubject(key){
+  state.subject=key;
+  var s=SUBJECTS[key];
+  $("subject-head").innerHTML=
+    '<div class="panel" style="padding:0;overflow:hidden"><img src="'+s.hero+'" alt="'+s.heroAlt+'" style="width:100%;height:240px;object-fit:cover;display:block">'+
+    '<div style="padding:16px 20px 6px;display:flex;gap:16px;align-items:flex-end"><div style="flex:1"><h2 style="font-size:34px">'+s.name+' – Ôn tập học kì I</h2>'+
+    '<p style="font-weight:800;color:var(--muted)">Xem '+s.cards.length+' thẻ kiến thức phủ đều các chủ đề, rồi làm 10 câu. Mỗi thẻ và mỗi câu đều ghi chủ đề, bài/trang sách.</p></div><img src="tn/cd3c63bb1659.png" alt="Thầy Hạnh mời các em làm bài" style="width:118px;filter:drop-shadow(0 8px 12px rgba(11,80,120,.25))"></div></div>';
+  $("cards").innerHTML=s.cards.map(function(c){
+    return '<div class="kcard"><div class="pic" style="background-image:url('+c.img+');background-position:'+c.pos+'"></div>'+
+      '<div class="body"><span class="pill blue" style="align-self:flex-start">'+c.topic+'</span>'+
+      '<h3>'+c.title+'</h3><p class="keys">'+c.keys+'</p>'+
+      '<p class="remember">'+c.remember+'</p><p class="src">📖 '+c.src+'</p>'+
+      '<button class="listenbtn" data-clip="'+c.id+'">🔊 Nghe thẻ kiến thức</button></div></div>';
+  }).join("");
+  document.querySelectorAll("#cards .listenbtn").forEach(function(b){
+    b.onclick=function(){speak(b.getAttribute("data-clip"))};
+  });
+  drawBest();
+  showScreen("scr-subject");
+  speak(s.intro);
+}
+$("mode-easy").onclick=function(){setMode("easy")};
+$("mode-hard").onclick=function(){setMode("hard")};
+function setMode(m){
+  state.mode=m;
+  $("mode-easy").classList.toggle("sel",m==="easy");
+  $("mode-hard").classList.toggle("sel",m==="hard");
+  drawBest();
+}
+$("btn-subject-listen").onclick=function(){if(state.subject)speak(SUBJECTS[state.subject].intro)};
+$("btn-start").onclick=function(){startQuiz()};
+$("btn-redo").onclick=function(){startQuiz()};
+function clock(t){return ("0"+Math.floor(t/60)).slice(-2)+":"+("0"+t%60).slice(-2)}
+function drawTime(){$("quiz-time").textContent="⏱ "+clock(state.secs||0)}
+setInterval(function(){
+  if(!$("scr-quiz").classList.contains("active")||$("pause-cover").classList.contains("open")||document.hidden)return;
+  if(state.pos===state.list.length-1&&state.done)return;
+  state.secs++;drawTime();
+},1000);
+function getBest(k,m){try{return JSON.parse(localStorage.getItem("onTapLop4_"+k+"_"+m))}catch(e){return null}}
+function setBest(k,m,v){try{localStorage.setItem("onTapLop4_"+k+"_"+m,JSON.stringify(v))}catch(e){}}
+function drawBest(){
+  if(!state.subject)return;
+  var b=getBest(state.subject,state.mode);
+  $("best-line").textContent=b?("🏅 Kỉ lục chế độ này: "+b.score+" điểm, "+clock(b.secs)):"";
+}
+$("btn-pause").onclick=function(){pendingClip=null;player.pause();setSpeaking(false);$("pause-cover").classList.add("open");$("btn-resume").focus()};
+$("btn-resume").onclick=function(){$("pause-cover").classList.remove("open")};
+$("btn-slow").onclick=function(){
+  var slow=player.defaultPlaybackRate===1;
+  player.defaultPlaybackRate=player.playbackRate=slow?0.85:1;
+  this.textContent="🐢 Đọc chậm: "+(slow?"Bật":"Tắt");
+  this.classList.toggle("off",!slow);
+};
+$("btn-rew").onclick=function(){
+  if(!state.voiceOn||!player.getAttribute("src"))return;
+  player.currentTime=Math.max(0,player.currentTime-5);
+  var p=player.play();if(p&&p.catch)p.catch(function(){});
+};
+$("btn-other").onclick=function(){openSubject(state.subject==="kh"?"ls":"kh")};
+$("btn-sum-listen").onclick=function(){speak("summary")};
+
+function startQuiz(only){
+  state.list=only||SUBJECTS[state.subject].questions.map(function(x,i){return i});
+  state.review=!!only;state.pos=0;state.qIndex=state.list[0];state.score=0;state.results=[];state.secs=0;drawTime();
+  showScreen("scr-quiz");
+  renderQuestion();
+}
+function renderQuestion(){
+  var s=SUBJECTS[state.subject],q=s.questions[state.qIndex];
+  state.attempts=0;state.hintLevel=0;state.done=false;
+  $("quiz-subject").textContent=s.name+(state.mode==="easy"?" • 🌱 Dễ":" • 🚀 Thử thách");
+  $("quiz-score").textContent="⭐ "+state.score+" điểm";
+  $("progress-bar").style.width=(state.pos/state.list.length*100)+"%";
+  $("progress-text").textContent=state.review?("Ôn lại: "+(state.pos+1)+" / "+state.list.length+" câu"):("Câu "+(state.pos+1)+" / "+state.list.length);
+  var inst={mc:"Bấm chọn 1 đáp án đúng nhất.",tf:"Dạng Đúng/Sai: mỗi ý chỉ có 2 lựa chọn. Các em bấm Đúng hoặc Sai cho từng ý, rồi bấm Kiểm tra.",match:"Bấm 1 thẻ bên trái (thẻ đổi màu cam), rồi bấm thẻ bên phải ghép đúng với nó. Đúng thì hai thẻ chuyển màu xanh; sai thì thẻ rung lên, các em chọn lại. Không cần kéo thả.",
+    fill:"Bấm chọn từ đúng để điền vào chỗ trống.",order:"Bấm các thẻ theo đúng thứ tự. Bấm vào thẻ đã chọn ở ô trên để bỏ ra.",
+    image:"Quan sát hình rồi bấm chọn hình đúng.",puzzle:"Bấm các chữ cái theo đúng thứ tự để ghép thành từ. Bấm chữ đã ghép để bỏ ra, hoặc dùng nút Xóa chữ cuối / Xóa hết.",
+    essay:"Đọc gợi ý, bấm khung câu để chèn vào bài viết, rồi viết tiếp bằng lời của em."}[q.type];
+  var html='<div class="qhead">'+
+    '<span class="pill blue">'+q.topic+'</span><span class="pill grey">📖 '+q.src+'</span><span class="pill purple">'+q.form+'</span></div>'+
+    '<h3 class="qtitle">Câu '+(state.qIndex+1)+'. '+q.title+'</h3>'+
+    '<p class="qinst">👉 '+inst+'</p>';
+  if(state.mode==="easy"&&q.keywords)html+='<div class="keyword-box">🔑 <b>Từ khóa hỗ trợ:</b> '+q.keywords+'</div>';
+  html+='<div id="qbody"></div>';
+  html+='<div class="hintbox" id="hintbox"></div><div class="feedback" id="feedback"></div>';
+  html+='<div class="qactions">'+
+    '<button class="ghostbtn" id="btn-listen-q">🔊 Nghe câu hỏi</button>';
+  if(q.type!=="essay")html+='<button class="ghostbtn" id="btn-hint">💡 Gợi ý (<span id="hint-count">0</span>/3)</button>';
+  html+='<button class="bigbtn green" id="btn-next" disabled>'+(state.pos===state.list.length-1?"Xem kết quả 🏆":"Câu tiếp theo →")+'</button></div>';
+  $("qpanel").innerHTML=html;
+  $("btn-listen-q").onclick=function(){speak(state.subject+"-q"+(state.qIndex+1))};
+  var hintBtn=$("btn-hint");
+  if(hintBtn)hintBtn.onclick=function(){
+    if(state.hintLevel<3){
+      state.hintLevel++;
+      $("hint-count").textContent=state.hintLevel;
+      var hb=$("hintbox");hb.className="hintbox show";
+      hb.innerHTML="💡 <b>Gợi ý "+state.hintLevel+"/3:</b> "+q.hints[state.hintLevel-1];
+    }
+  };
+  $("btn-next").onclick=function(){
+    if(state.pos===state.list.length-1){showSummary()}else{state.pos++;state.qIndex=state.list[state.pos];renderQuestion()}
+  };
+  buildBody(q);
+  window.scrollTo({top:0,behavior:"smooth"});
+  speak(state.subject+"-q"+(state.qIndex+1));
+}
+function feedback(ok,q,extra,title,partial){
+  var full=ok&&!partial&&!!q.explain;
+  var fb=$("feedback");
+  fb.className="feedback show "+(ok?"good":"bad");
+  fb.innerHTML='<div class="fb-title">'+(title||(ok?"🎉 Đúng rồi, giỏi lắm các em!":"💪 Chưa đúng rồi, thử lại nhé các em!"))+'</div>'+
+    (extra||"")+(full?"<p>"+q.explain+"</p>":"")+
+    (full?' <button class="ghostbtn" id="btn-listen-exp" style="margin-top:8px">🔊 Nghe giải thích</button>':"");
+  if(full){
+    var b=$("btn-listen-exp");
+    if(b)b.onclick=function(){speak(state.subject+"-q"+(state.qIndex+1)+"-exp")};
+  }
+}
+function markDone(q,firstTry){
+  if(state.done)return;
+  state.done=true;
+  var pts=firstTry?10:6;
+  state.score+=pts;
+  $("quiz-score").textContent="⭐ "+state.score+" điểm";
+  $("progress-bar").style.width=((state.pos+1)/state.list.length*100)+"%";
+  state.results[state.qIndex]={q:q,firstTry:firstTry,attempts:state.attempts,pts:pts};
+  $("btn-next").disabled=false;
+  sfx(true);confetti();
+  speak("correct");
+  if(state.voiceOn)pendingClip=state.subject+"-q"+(state.qIndex+1)+"-exp";
+}
+function markWrong(q){
+  state.attempts++;
+  sfx(false);
+  feedback(false,q,"<p>Các em bấm nút <b>💡 Gợi ý</b> nếu cần, rồi chọn lại. Làm lại không bị trừ thêm điểm đâu!</p>");
+  speak("wrong");
+}
+
+
+/* Phiên bản 1.4: trộn thứ tự phương án mỗi lần dựng câu (làm bài mới, làm lại
+   môn, làm lại câu nối/sắp xếp/mảnh ghép). data-i luôn là chỉ số gốc của nội
+   dung nên chấm theo nội dung, không theo vị trí chữ cái; giải thích giữ nguyên.
+   Thứ tự mới luôn khác lần dựng trước của cùng câu; với câu chọn đáp án, vị trí
+   đáp án đúng cũng đổi. Câu sắp xếp/mảnh ghép không hiện sẵn thứ tự đúng. */
+var lastOrder={};
+function shuffledOrder(key,n,avoid){
+  var prev=lastOrder[key],order,tries=0;
+  do{
+    order=[];for(var i=0;i<n;i++)order.push(i);
+    for(var i=n-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=order[i];order[i]=order[j];order[j]=t}
+    tries++;
+  }while(tries<80&&((prev&&order.join(",")===prev.join(","))||(avoid&&avoid(order,prev))));
+  lastOrder[key]=order.slice();
+  return order;
+}
+function qKey(suffix){return state.subject+"-q"+(state.qIndex+1)+"-"+suffix}
+
+function buildBody(q){
+  var body=$("qbody"),letters=["A","B","C","D"];
+  if(q.type==="mc"||q.type==="fill"){
+    var ordMc=shuffledOrder(qKey(q.type),q.options.length,function(o,prev){return prev&&o.indexOf(q.answer)===prev.indexOf(q.answer)});
+    body.innerHTML='<div class="opts">'+ordMc.map(function(oi,pos){
+      return '<button class="opt" data-i="'+oi+'"><span class="letter">'+letters[pos]+'</span><span>'+q.options[oi]+'</span></button>';
+    }).join("")+"</div>";
+    body.querySelectorAll(".opt").forEach(function(btn){
+      btn.onclick=function(){
+        if(state.done)return;
+        var i=+btn.getAttribute("data-i");
+        if(i===q.answer){btn.classList.add("correct");feedback(true,q);markDone(q,state.attempts===0)}
+        else{btn.classList.add("wrong");markWrong(q)}
+      };
+    });
+  }
+  else if(q.type==="image"){
+    var ordImg=shuffledOrder(qKey("image"),q.options.length,function(o,prev){return prev&&o.indexOf(q.answer)===prev.indexOf(q.answer)});
+    body.innerHTML='<div class="img-opts">'+ordImg.map(function(oi,pos){var o=q.options[oi];
+      return '<button class="img-opt" data-i="'+oi+'"><div class="ph" style="background-image:url('+o.img+');background-size:'+o.size+';background-position:'+o.pos+'"></div><div class="cap">'+letters[pos]+'. '+o.label+'</div></button>';
+    }).join("")+"</div>";
+    body.querySelectorAll(".img-opt").forEach(function(btn){
+      btn.onclick=function(){
+        if(state.done)return;
+        var i=+btn.getAttribute("data-i");
+        if(i===q.answer){btn.classList.add("correct");feedback(true,q);markDone(q,state.attempts===0)}
+        else{btn.classList.add("wrong");markWrong(q)}
+      };
+    });
+  }
+  else if(q.type==="tf"){
+    var chosen=[null,null,null];
+    var tfKey=qKey("tf-btns"),prevFlip=lastOrder[tfKey],flips,tfTries=0;
+    do{flips=q.statements.map(function(){return Math.random()<0.5?1:0});tfTries++}
+    while(tfTries<80&&prevFlip&&flips.join(",")===prevFlip.join(","));
+    lastOrder[tfKey]=flips.slice();
+    body.innerHTML=q.statements.map(function(st,i){
+      var btns=['<button class="tfbtn" aria-label="Ý '+(i+1)+' Đúng" data-i="'+i+'" data-v="1">✔ Đúng</button>',
+                '<button class="tfbtn" aria-label="Ý '+(i+1)+' Sai" data-i="'+i+'" data-v="0">✘ Sai</button>'];
+      if(flips[i])btns.reverse();
+      return '<div class="tf-row" id="tf-row-'+i+'"><p>Ý '+(i+1)+'. '+st.t+'</p><div class="tf-btns">'+btns.join("")+'</div></div>';
+    }).join("")+'<div class="qactions"><button class="bigbtn blue" id="btn-check-tf">Kiểm tra</button></div>';
+    body.querySelectorAll(".tfbtn").forEach(function(btn){
+      btn.onclick=function(){
+        if(state.done)return;
+        var i=+btn.getAttribute("data-i"),v=btn.getAttribute("data-v")==="1";
+        chosen[i]=v;
+        body.querySelectorAll('.tfbtn[data-i="'+i+'"]').forEach(function(b){b.classList.remove("sel-true","sel-false")});
+        btn.classList.add(v?"sel-true":"sel-false");
+      };
+    });
+    $("btn-check-tf").onclick=function(){
+      if(state.done)return;
+      if(chosen.indexOf(null)>=0){feedback(false,q,"<p>Các em chọn Đúng hoặc Sai cho cả 3 ý trước nhé!</p>");return}
+      var allOk=true;
+      q.statements.forEach(function(st,i){
+        var ok=chosen[i]===st.a;
+        if(!ok)allOk=false;
+        $("tf-row-"+i).className="tf-row "+(ok?"ok":"bad");
+      });
+      if(allOk){feedback(true,q);markDone(q,state.attempts===0)}
+      else markWrong(q);
+    };
+  }
+  else if(q.type==="match"){
+    var selLeft=null,matched=0,pairNo=0;
+    body.innerHTML='<p style="font-weight:900;margin-top:12px" id="match-progress">Đã ghép đúng 0/'+q.left.length+' cặp. Bước 1: bấm 1 thẻ bên trái.</p>'+
+      '<div class="match-grid"><div class="match-col">'+
+      shuffledOrder(qKey("match-left"),q.left.length).map(function(oi){var t=q.left[oi];return '<button class="match-item" data-side="L" data-i="'+oi+'" data-text="'+t+'">'+t+'</button>'}).join("")+
+      '</div><div class="match-col">'+
+      shuffledOrder(qKey("match-right"),q.right.length).map(function(oi){var t=q.right[oi];return '<button class="match-item" data-side="R" data-i="'+oi+'" data-text="'+t+'">'+t+'</button>'}).join("")+
+      '</div></div><div class="qactions"><button class="ghostbtn" id="btn-match-reset">↺ Làm lại câu nối từ đầu</button></div>';
+    function matchProgress(msg){
+      $("match-progress").textContent="Đã ghép đúng "+matched+"/"+q.left.length+" cặp. "+msg;
+    }
+    function tryPair(li,ri){
+      var elL=body.querySelector('[data-side="L"][data-i="'+li+'"]');
+      var elR=body.querySelector('[data-side="R"][data-i="'+ri+'"]');
+      if(q.pairs[li]===ri){
+        pairNo++;matched++;
+        [elL,elR].forEach(function(el){
+          el.classList.remove("sel","wrong");el.classList.add("done");
+          el.innerHTML='<span class="pairtag">'+pairNo+"</span>"+el.getAttribute("data-text");
+        });
+        selLeft=null;sfx(true);
+        if(matched===q.left.length){matchProgress("Hoàn thành!");feedback(true,q);markDone(q,state.attempts===0)}
+        else{matchProgress("Giỏi lắm! Bước 1: bấm thẻ bên trái tiếp theo.");
+          feedback(true,q,"<p>Ghép đúng "+matched+"/"+q.left.length+" cặp rồi, tiếp tục nhé các em!</p>","✅ Đúng một cặp rồi các em!",true)}
+      }else{
+        [elL,elR].forEach(function(el){el.classList.remove("sel");el.classList.add("wrong")});
+        setTimeout(function(){[elL,elR].forEach(function(el){el.classList.remove("wrong")})},600);
+        selLeft=null;
+        matchProgress("Cặp này chưa đúng. Bước 1: bấm lại thẻ bên trái.");
+        markWrong(q);
+      }
+    }
+    body.querySelectorAll(".match-item").forEach(function(el){
+      el.onclick=function(){
+        if(state.done||el.classList.contains("done"))return;
+        var side=el.getAttribute("data-side"),i=+el.getAttribute("data-i");
+        if(side==="L"){
+          body.querySelectorAll('[data-side="L"]').forEach(function(x){x.classList.remove("sel")});
+          el.classList.add("sel");selLeft=i;
+          matchProgress("Bước 2: bấm thẻ bên phải ghép đúng với thẻ màu cam.");
+        }else if(selLeft!==null){tryPair(selLeft,i)}
+        else{matchProgress("Các em bấm 1 thẻ bên trái trước nhé!");
+          feedback(false,q,"<p>Các em bấm 1 thẻ bên trái trước, rồi mới bấm thẻ bên phải nhé!</p>","👉 Bấm thẻ bên trái trước các em!")}
+      };
+    });
+    $("btn-match-reset").onclick=function(){
+      if(state.done)return;
+      buildBody(q); /* làm lại câu nối: trộn lại thứ tự thẻ hai cột */
+    };
+  }
+  else if(q.type==="order"||q.type==="puzzle"){
+    var isPuzzle=q.type==="puzzle";
+    var pool=isPuzzle?q.tiles:q.items;
+    var need=isPuzzle?q.word.replace(" ","").length:q.answer.length;
+    var picked=[];
+    body.innerHTML='<p style="font-weight:900;margin-top:12px" id="seq-progress"></p>'+
+      '<div class="answer-strip" id="strip"></div>'+
+      '<div class="tiles">'+shuffledOrder(qKey(q.type),pool.length,function(o){
+        return isPuzzle?(o.map(function(pi){return pool[pi]}).join("")===q.word.replace(" ","")):(o.join(",")===q.answer.join(","));
+      }).map(function(oi,pos){var t=pool[oi];return '<button class="tile" aria-label="'+(isPuzzle?("Chữ "+t+" vị trí "+(pos+1)):t)+'" data-i="'+oi+'">'+t+"</button>"}).join("")+"</div>"+
+      '<div class="qactions"><button class="bigbtn blue" id="btn-check-seq">✔ Kiểm tra</button>'+
+      '<button class="ghostbtn" id="btn-back-seq">⌫ Xóa '+(isPuzzle?"chữ":"thẻ")+' cuối</button>'+
+      '<button class="ghostbtn" id="btn-clear-seq">↺ Xóa hết – làm lại</button></div>';
+    function drawStrip(){
+      var strip=$("strip");
+      $("seq-progress").textContent=isPuzzle
+        ?("Đã ghép "+picked.length+"/"+need+" chữ cái. Bấm chữ cái theo đúng thứ tự nhé các em!")
+        :("Đã chọn "+picked.length+"/"+need+" thẻ theo thứ tự.");
+      var chips=picked.map(function(pi,k){
+        return '<button class="strip-chip'+(isPuzzle?"":" word")+'" data-k="'+k+'" title="Bấm để bỏ ra">'+(isPuzzle?pool[pi]:(k+1)+". "+pool[pi])+"</button>";
+      }).join("");
+      var slots="";
+      if(isPuzzle)for(var k=picked.length;k<need;k++)slots+='<span class="strip-slot">_</span>';
+      strip.innerHTML=(chips+slots)||'<span class="placeholder">Thứ tự các em chọn sẽ hiện ở đây…</span>';
+      strip.querySelectorAll(".strip-chip").forEach(function(chip){
+        chip.onclick=function(){
+          if(state.done)return;
+          var k=+chip.getAttribute("data-k"),pi=picked[k];
+          picked.splice(k,1);
+          body.querySelector('.tile[data-i="'+pi+'"]').classList.remove("used");
+          drawStrip();
+        };
+      });
+    }
+    body.querySelectorAll(".tile").forEach(function(tile){
+      tile.onclick=function(){
+        if(state.done||picked.length>=need)return;
+        var i=+tile.getAttribute("data-i");
+        picked.push(i);tile.classList.add("used");drawStrip();
+      };
+    });
+    $("btn-back-seq").onclick=function(){
+      if(state.done||!picked.length)return;
+      var pi=picked.pop();
+      body.querySelector('.tile[data-i="'+pi+'"]').classList.remove("used");
+      drawStrip();
+    };
+    $("btn-clear-seq").onclick=function(){
+      if(state.done)return;
+      buildBody(q); /* xóa hết – làm lại: trộn lại thứ tự thẻ/chữ cái */
+    };
+    $("btn-check-seq").onclick=function(){
+      if(state.done)return;
+      if(picked.length<need){feedback(false,q,"<p>Các em chọn đủ "+need+(isPuzzle?" chữ cái":" thẻ")+" rồi bấm Kiểm tra nhé!</p>","👉 Chưa đủ "+(isPuzzle?"chữ":"thẻ")+" các em!");return}
+      var ok;
+      if(isPuzzle){ok=picked.map(function(pi){return pool[pi]}).join("")===q.word.replace(" ","")}
+      else{ok=picked.every(function(pi,k){return pi===q.answer[k]})}
+      if(ok){feedback(true,q);markDone(q,state.attempts===0)}
+      else markWrong(q);
+    };
+    drawStrip();
+  }
+  else if(q.type==="essay"){
+    body.innerHTML='<p style="font-weight:900;margin-top:14px">✍️ Khung câu gợi ý (bấm để chèn vào bài):</p>'+
+      '<div class="frame-chips">'+q.frames.map(function(f,i){return '<button class="frame-chip" data-i="'+i+'">'+f+"</button>"}).join("")+"</div>"+
+      '<textarea class="essay" aria-label="Ô viết bài tự luận" id="essay-text" placeholder="Các em viết bài ở đây. Viết chậm rãi, mỗi ý một câu nhé…"></textarea>'+
+      '<p style="font-weight:800;color:var(--muted)" id="word-count">Đã viết: 0 từ</p>'+
+      '<div class="qactions"><button class="bigbtn blue" id="btn-essay-done">✔ Viết xong – xem đáp án mẫu</button></div>'+
+      '<div class="sample" id="sample"><h3>📖 Đáp án mẫu để tự đối chiếu</h3><p style="font-weight:800">'+q.sample+"</p>"+
+      '<h3 style="margin-top:14px">✅ Tự kiểm tra: tích vào ý em đã viết được</h3>'+
+      q.checks.map(function(c,i){return '<label class="check-item"><input type="checkbox" class="self-check" data-i="'+i+'"><span>'+c+"</span></label>"}).join("")+
+      '<p style="font-weight:900;margin-top:12px" id="check-result"></p></div>';
+    var ta=$("essay-text");
+    function countWords(){
+      var n=ta.value.trim()?ta.value.trim().split(/\s+/).length:0;
+      $("word-count").textContent="Đã viết: "+n+" từ"+(n>=20?" – tốt lắm các em!":"");
+    }
+    ta.addEventListener("input",countWords);
+    body.querySelectorAll(".frame-chip").forEach(function(chip){
+      chip.onclick=function(){
+        var f=q.frames[+chip.getAttribute("data-i")];
+        ta.value=(ta.value?ta.value.replace(/\s+$/,"")+" ":"")+f+" ";
+        ta.focus();countWords();
+      };
+    });
+    $("btn-essay-done").onclick=function(){
+      if(state.done)return;
+      if(ta.value.trim().split(/\s+/).filter(Boolean).length<5){
+        feedback(false,q,"<p>Các em viết thêm vài câu nữa nhé. Bấm khung câu gợi ý ở trên để bắt đầu!</p>");
+        return;
+      }
+      $("sample").classList.add("show");
+      feedback(true,q,"<p>Các em đối chiếu đáp án mẫu và tự tích vào những ý mình đã viết được. Thiếu ý nào, các em bổ sung vào bài nhé. Muse không chấm đúng/sai tuyệt đối cho bài tự luận đâu.</p>");
+      state.done=true;
+      state.score+=10;
+      $("quiz-score").textContent="⭐ "+state.score+" điểm";
+      $("progress-bar").style.width=((state.pos+1)/state.list.length*100)+"%";
+      state.results[state.qIndex]={q:q,firstTry:true,attempts:0,pts:10,essay:true,text:ta.value};
+      $("btn-next").disabled=false;
+      sfx(true);confetti();
+      speak("essay-done");
+      $("sample").scrollIntoView({behavior:"smooth",block:"center"});
+    };
+    body.addEventListener("change",function(e){
+      if(e.target.classList&&e.target.classList.contains("self-check")){
+        var total=q.checks.length,done=body.querySelectorAll(".self-check:checked").length;
+        $("check-result").textContent="Em tự đạt "+done+"/"+total+" ý. "+(done===total?"Xuất sắc, đủ ý rồi các em!":"Ý nào chưa tích, các em bổ sung thêm vào bài nhé!");
+      }
+    });
+  }
+}
+
+function showSummary(){
+  var s=SUBJECTS[state.subject];
+  showScreen("scr-summary");
+  var max=state.list.length*10,pct=Math.round(state.score*100/max);
+  var stars=pct>=85?3:(pct>=60?2:1);
+  $("sum-title").textContent="🏆 Hoàn thành "+s.name.replace(/^\S+\s/,"")+"!";
+  $("sum-stars").innerHTML=[1,2,3].map(function(i){return '<span class="'+(i<=stars?"on":"")+'">★</span>'}).join("");
+  $("sum-score").textContent=state.score+" / "+max+" điểm";
+  var firstTry=state.results.filter(function(r){return r&&r.firstTry&&!r.essay}).length;
+  $("sum-detail").textContent="Trắc nghiệm đúng ngay lần đầu: "+firstTry+"/"+state.results.filter(function(r){return r&&!r.essay}).length+" câu • Thời gian: "+clock(state.secs)+". "+
+    (stars===3?"Các em nhớ bài rất tốt!":stars===2?"Khá tốt rồi, ôn thêm các câu ở dưới nhé!":"Không sao đâu các em, xem lại thẻ kiến thức rồi làm lại sẽ nhớ lâu hơn!");
+  var byTopic={},topicOrder=[],weakTopics={};
+  state.results.forEach(function(r){
+    if(!r)return;
+    if(!byTopic[r.q.topic]){byTopic[r.q.topic]=[0,0];topicOrder.push(r.q.topic)}
+    byTopic[r.q.topic][1]++;
+    if(r.firstTry)byTopic[r.q.topic][0]++;
+    else weakTopics[r.q.topic]=true;
+  });
+  $("sum-levels").innerHTML='<h3 class="baloo" style="font-size:22px;text-align:left">Kết quả theo chủ đề</h3>'+
+    topicOrder.map(function(t){
+      return '<div class="topic-result"><span class="pill blue">'+t+'</span><b>'+byTopic[t][0]+"/"+byTopic[t][1]+' câu đạt ngay lần đầu / tự đối chiếu đủ</b></div>';
+    }).join("")+
+    (Object.keys(weakTopics).length?'<p style="font-weight:900;margin-top:12px">📌 Chủ đề cần ôn lại: '+Object.keys(weakTopics).join(" • ")+"</p>":
+      '<p style="font-weight:900;margin-top:12px">📌 Các em phủ đều và nhớ tốt các chủ đề!</p>');
+  var review=state.results.map(function(r,i){return {r:r,i:i}}).filter(function(x){return x.r&&!x.r.firstTry});
+  if(!review.length){
+    $("sum-review").innerHTML='<p style="font-weight:900">🎉 Không có câu nào sai lần đầu. Các em thử chế độ 🚀 Thử thách hoặc đổi môn khác nhé!</p>';
+  }else{
+    $("sum-review").innerHTML=review.map(function(x){
+      var q=x.r.q;
+      return '<div class="review-item"><div class="qhead"><span class="pill blue">'+q.topic+'</span><span class="pill grey">📖 '+q.src+'</span></div>'+
+        "<h3>Câu "+(x.i+1)+". "+q.title+"</h3>"+
+        '<p style="font-weight:800;margin-top:6px">✅ '+(q.explain||"")+"</p>"+
+        '<button class="ghostbtn" data-exp="'+(state.subject+"-q"+(x.i+1)+"-exp")+'" style="margin-top:10px">🔊 Nghe giải thích</button></div>';
+    }).join("");
+    document.querySelectorAll("#sum-review [data-exp]").forEach(function(b){
+      b.onclick=function(){speak(b.getAttribute("data-exp"))};
+    });
+  }
+  var wrong=review.map(function(x){return x.i});
+  $("btn-review").style.display=wrong.length?"":"none";
+  $("btn-review").onclick=function(){startQuiz(wrong)};
+  var rec="";
+  if(!state.review){
+    var old=getBest(state.subject,state.mode);
+    if(!old||state.score>old.score||(state.score===old.score&&state.secs<old.secs)){
+      setBest(state.subject,state.mode,{score:state.score,secs:state.secs});
+      rec=old?"🥇 Kỉ lục mới của máy này!":"🥇 Đã lưu kỉ lục đầu tiên.";
+    }else rec="🏅 Kỉ lục đang giữ: "+old.score+" điểm, "+clock(old.secs)+".";
+  }
+  $("sum-record").textContent=rec;
+  confetti();
+  speak("summary");
+}
+</script>
+</body>
+</html>
