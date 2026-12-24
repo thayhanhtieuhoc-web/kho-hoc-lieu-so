@@ -1,0 +1,18 @@
+{
+ "ban": "4.0",
+ "ngay": "25/12/2026",
+ "nguon": "https://thayhanhtieuhoc-web.github.io/kho-hoc-lieu-so/kim-tu-thap/",
+ "lichSu": [
+  {"ban": "4.0", "ngay": "25/12/2026", "ten": "Có giọng thầy Hạnh đồng hành", "moi": [
+   "Hướng dẫn sử dụng 9 bước bằng giọng thầy Hạnh, chỉ rõ từng nút cần bấm.",
+   "Lời khen, lời nhắc bằng giọng thầy Hạnh sau mỗi câu trả lời, mỗi lần một lời khác nhau.",
+   "Câu hỏi Tiếng Việt mẫu tăng từ 22 lên 136 câu, viết theo kiến thức sách Kết nối tri thức lớp 1 đến lớp 5.",
+   "Nút Phiên bản: xem có gì mới, kiểm tra và lấy bản mới.",
+   "Nút Góp ý: thầy cô, phụ huynh và các em viết thẳng cho thầy Hạnh.",
+   "Nút Tải HTML: lưu trò chơi về máy, chơi khi không có mạng, chữ vẫn đúng phông.",
+   "Xếp lại nút ở màn mở đầu cho dễ thấy, không còn che tên trò chơi."]},
+  {"ban": "3.5", "ngay": "16/12/2026", "ten": "Giấy chứng nhận và giao diện", "moi": [
+   "Tải giấy chứng nhận thành ảnh; giấy chỉ cấp khi đúng trên 75% số câu.",
+   "Nhiều giao diện trò chơi, ô chọn tốc độ đọc, sửa phần tự đọc câu hỏi."]}
+ ]
+}
