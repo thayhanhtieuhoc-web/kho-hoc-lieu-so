@@ -1,8 +1,17 @@
 {
- "ban": "4.1",
- "ngay": "25/12/2026",
+ "ban": "4.2",
+ "ngay": "29/12/2026",
  "nguon": "https://thayhanhtieuhoc-web.github.io/kho-hoc-lieu-so/kim-tu-thap/",
  "lichSu": [
+  {
+   "ban": "4.2",
+   "ngay": "29/12/2026",
+   "ten": "Đổi môn nhanh và trang bìa mới",
+   "moi": [
+    "Nút «Đổi môn» khi đang chơi và «Chọn môn khác» ở bảng kết quả, để về chọn môn khác.",
+    "Trang bìa có ảnh thầy Hạnh."
+   ]
+  },
   {
    "ban": "4.1",
    "ngay": "25/12/2026",
