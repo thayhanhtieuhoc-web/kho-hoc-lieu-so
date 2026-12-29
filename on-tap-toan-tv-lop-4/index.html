@@ -1349,7 +1349,7 @@ function showSummary(){
   }
   $("sum-record").textContent=rec;
   $("sum-cert").innerHTML="";
-  if(!state.review)GCN.bar($("sum-cert"),{game:"Ôn tập theo chủ đề cuối học kì I · Toán và Tiếng Việt 4",subject:"Môn "+s.name.replace(/^\S+\s/,"")+" · Ôn tập học kì I",
+  if(!state.review)GCN.bar($("sum-cert"),{game:"Ôn tập theo chủ đề cuối học kì I · Toán và Tiếng Việt "+(state.subject.slice(1)||"4"),subject:"Môn "+s.name.replace(/^\S+\s/,"")+" · Ôn tập học kì I",
     units:[{label:"Lớp",whole:true,right:firstTry,asked:8,points:state.score}]});
   confetti();
   speak(state.subject+"-summary");
