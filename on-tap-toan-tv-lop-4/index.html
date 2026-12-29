@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Ôn tập theo chủ đề cuối học kì I môn Toán và Tiếng Việt lớp 4: thẻ kiến thức có giọng đọc, 20 câu nhiều dạng, chạy không cần mạng.">
-<title>Ôn tập theo chủ đề cuối học kì I – Toán và Tiếng Việt lớp 4</title>
+<meta name="description" content="Ôn tập theo chủ đề cuối học kì I môn Toán và Tiếng Việt lớp 1 đến lớp 5: thẻ kiến thức có giọng đọc, mỗi lớp 20 câu nhiều dạng, chạy không cần mạng.">
+<title>Ôn tập theo chủ đề cuối học kì I – Toán và Tiếng Việt lớp 1 đến lớp 5</title>
 <link rel="icon" href="tn/179b9c61768c.png">
 <style>
 @font-face{font-family:'Quicksand';font-weight:300 600;font-display:swap;src:url(tn/e3b3aa456c2e.ttf) format('truetype')}
@@ -241,7 +241,7 @@ textarea.essay:focus{outline:none;border-color:var(--blue)}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
-/* ===== Phiên bản 2.0: nâng cấp hình thức chuyên nghiệp ===== */
+/* ===== Phiên bản 3.0: nâng cấp hình thức chuyên nghiệp ===== */
 :root{--shadow-sm:0 4px 12px rgba(11,80,120,.14);--shadow-md:0 10px 26px rgba(11,80,120,.18);--shadow-lg:0 18px 40px rgba(11,80,120,.24);--line:#d7ecf7}
 body{background:
  radial-gradient(560px 300px at 8% -60px,rgba(255,198,26,.35),transparent 65%),
@@ -420,14 +420,14 @@ body{background:linear-gradient(180deg,#aee3ff 0,#e6f6ff 300px,#fff3d6 78%,#ffe9
 .topbar select.toolbtn{cursor:pointer;font-family:inherit;text-align:center;text-align-last:center;padding:0 4px}
 .topbar select.toolbtn option{background:#fff;color:#173a5e;font-weight:700}
 </style>
-</head>
+<style>.lop-row{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;margin:14px 0;font-weight:900;color:#075e86}.lopbtn{font:inherit;cursor:pointer;border:2px solid #0b76a8;background:#fff;color:#075e86;border-radius:999px;padding:8px 18px}.lopbtn.sel{background:#0b76a8;color:#fff;box-shadow:0 4px 12px rgba(11,80,120,.3)}@media(max-width:480px){.lop-row b{width:100%;text-align:center}.lopbtn{padding:8px 11px;font-size:14px}}</style></head>
 <body>
 <noscript><p style="padding:20px;font-weight:700">Bài ôn tập cần bật JavaScript. Em mở lại bằng trình duyệt Chrome hoặc Edge nhé.</p></noscript>
 <img id="logo" src="tn/179b9c61768c.png" alt="Logo Trường TH và THCS Đa Phước">
 <img id="badge" src="tn/65d5393a91cf.png" alt="thayhanhtieuhoc">
 <div class="topbar">
   <button class="toolbtn" id="btn-back-top" style="display:none" aria-label="Quay lại màn hình trước">← Quay lại</button>
-  <span class="version-pill" id="ver">Phiên bản 2.0</span>
+  <span class="version-pill" id="ver">Phiên bản 3.0</span>
   
   <button class="toolbtn" id="btn-home">⌂ Trang chính</button>
   <button class="toolbtn off" id="btn-music">♪ Nhạc: Tắt</button>
@@ -438,7 +438,7 @@ body{background:linear-gradient(180deg,#aee3ff 0,#e6f6ff 300px,#fff3d6 78%,#ffe9
 <div class="wrap">
   <section class="screen active" id="scr-home">
     <div class="hero">
-      <h1>Ôn tập theo chủ đề<br>cuối học kì I<br>Toán và Tiếng Việt lớp 4</h1>
+      <h1>Ôn tập theo chủ đề<br>cuối học kì I<br>Toán và Tiếng Việt<br>lớp 1 đến lớp 5</h1>
       <p class="sub">Xem thẻ kiến thức → Làm 10 câu → Tự kiểm tra và sửa bài</p>
       <div class="hero-grid">
         <img class="muse" src="tn/350bbf40c4bd.webp" alt="Muse, trợ lý của thầy Trần Hữu Hạnh, vẫy tay chào các bạn">
@@ -549,7 +549,7 @@ body{background:linear-gradient(180deg,#aee3ff 0,#e6f6ff 300px,#fff3d6 78%,#ffe9
 <div id="guide-modal" role="dialog" aria-modal="true" aria-labelledby="guide-title">
   <div class="guide-box">
     <div class="guide-teacher"><img class="thay-photo" src="tn/c7524788693b.webp" alt="Thầy Trần Hữu Hạnh chào các em"><h2 id="guide-title">📖 Hướng dẫn làm bài</h2></div>
-    <p class="guide-sub">Phiên bản 2.0 • Các em nghe Muse đọc và đọc theo phụ đề chữ to ở dưới nhé!</p>
+    <p class="guide-sub">Phiên bản 3.0 • Các em nghe Muse đọc và đọc theo phụ đề chữ to ở dưới nhé!</p>
     <div class="guide-steps"><div class="guide-step"><div class="num">1</div><div class="icon">👆</div><h3>Chọn một môn</h3><p>Bấm thẻ Toán hoặc thẻ Tiếng Việt ở trang chính.</p></div><div class="guide-step"><div class="num">2</div><div class="icon">🔊</div><h3>Nghe thẻ kiến thức</h3><p>Bấm “Nghe thẻ kiến thức” ở từng thẻ để nhớ nội dung chính trước khi làm bài.</p></div><div class="guide-step"><div class="num">3</div><div class="icon">✏️</div><h3>Làm 10 câu</h3><p>8 câu trắc nghiệm nhiều dạng và 2 câu tự luận. Bấm “Bắt đầu làm 10 câu” để vào bài.</p></div><div class="guide-step"><div class="num">4</div><div class="icon">🎧</div><h3>Nghe câu hỏi</h3><p>Ở mỗi câu, bấm “Nghe câu hỏi” nếu em muốn nghe đọc đề. Bấm “Nghe lại”, “Lùi 5 giây” hoặc “Đọc chậm” nếu nghe chưa kịp.</p></div><div class="guide-step"><div class="num">5</div><div class="icon">💡</div><h3>Sai thì làm lại</h3><p>Làm sai không sao! Bấm “Gợi ý”, nghe Muse giải thích rồi chọn lại. Làm lại không bị trừ thêm điểm.</p></div><div class="guide-step"><div class="num">6</div><div class="icon">📖</div><h3>Tự luận và đáp án mẫu</h3><p>Viết bằng khung câu gợi ý. Viết xong bấm xem đáp án mẫu, tự đối chiếu và bổ sung ý còn thiếu.</p></div></div>
     <p class="guide-note">← Bấm nút <b>Quay lại</b> để trở về màn hình trước. ⛶ Bấm nút <b>Toàn màn hình</b> ở trên cùng để chiếu to trên lớp.</p>
     <div class="guide-subtitle" id="guide-subtitle"><span class="who">Muse:</span> Hướng dẫn làm bài. Bước một, các em chọn một môn: Toán, hoặc Tiếng Việt. Bước hai, các em bấm nghe từng thẻ kiến thức để nhớ nội dung chính. Bước ba, các em bấm Bắt đầu làm mười câu. Mỗi câu, các em đọc kĩ đề, bấm Nghe câu hỏi nếu muốn nghe đọc. Làm sai không sao, các em bấm Gợi ý, nghe gợi ý rồi thử lại. Câu tự luận, các em dùng khung câu gợi ý để viết, rồi đối chiếu đáp án mẫu và tự tích vào những ý mình đã viết được. Cuối bài, các em xem số sao, xem lại câu chưa đúng và bấm Làm lại để luyện thêm; đáp án sẽ được trộn lại mỗi lần làm lại đấy.</div>
@@ -563,7 +563,7 @@ body{background:linear-gradient(180deg,#aee3ff 0,#e6f6ff 300px,#fff3d6 78%,#ffe9
 <div id="pause-cover" role="dialog" aria-modal="true" aria-label="Đang tạm dừng"><div class="guide-box" style="max-width:420px;text-align:center"><h2>⏸ Tạm dừng</h2><p class="guide-sub">Đồng hồ đang dừng. Bài làm của em vẫn còn nguyên.</p><button class="bigbtn green" id="btn-resume" style="margin-top:16px">▶ Làm tiếp</button></div></div>
 <div id="guide">
   <img class="muse-mini" src="tn/47c2dd6ba93f.webp" alt="">
-  <div style="flex:1;min-width:0"><div id="subtitle"><span class="who">Muse:</span> Chào các bạn! Mình là Muse, trợ lý của thầy Trần Hữu Hạnh. Các bạn chọn một môn để bắt đầu nhé. Làm sai không sao, Muse sẽ gợi ý để các bạn làm lại!</div><div id="audio-status">Tiếng: sẵn sàng • Phiên bản 2.0</div></div>
+  <div style="flex:1;min-width:0"><div id="subtitle"><span class="who">Muse:</span> Chào các bạn! Mình là Muse, trợ lý của thầy Trần Hữu Hạnh. Các bạn chọn một môn để bắt đầu nhé. Làm sai không sao, Muse sẽ gợi ý để các bạn làm lại!</div><div id="audio-status">Tiếng: sẵn sàng • Phiên bản 3.0</div></div>
   <div class="guide-btns">
     <button class="gbtn" id="btn-replay">🔊 Nghe lại</button>
     <button class="gbtn" id="btn-rew">⏪ Lùi 5 giây</button>
@@ -771,7 +771,7 @@ function speak(clip){
   lastClip=clip;
   var v=voiceOf(clip),text=v.text;
   if(text)setSubtitle(text);
-  if(!state.voiceOn){setSpeaking(false);setAudioStatus("Tiếng: đang tắt giọng đọc • Phiên bản 2.0");return}
+  if(!state.voiceOn){setSpeaking(false);setAudioStatus("Tiếng: đang tắt giọng đọc • Phiên bản 3.0");return}
   var src=v.src;
   if(!src){setSpeaking(false);setAudioStatus("Tiếng: chưa có clip "+clip+" • Bấm Nghe lại");return}
   try{
@@ -807,7 +807,7 @@ player.addEventListener("error",function(){
   setAudioStatus("Tiếng: lỗi phát clip "+lastClip+" • Bấm “Nghe lại” nhé");
 });
 $("btn-replay").onclick=function(){unlockAudio();pendingClip=null;speak(lastClip)};
-$("btn-stop").onclick=function(){pendingClip=null;player.pause();setSpeaking(false);setAudioStatus("Tiếng: đã dừng đọc • Phiên bản 2.0")};
+$("btn-stop").onclick=function(){pendingClip=null;player.pause();setSpeaking(false);setAudioStatus("Tiếng: đã dừng đọc • Phiên bản 3.0")};
 $("btn-voice").onclick=function(){
   state.voiceOn=!state.voiceOn;
   this.textContent=state.voiceOn?"🔊 Giọng: Bật":"🔇 Giọng: Tắt";
@@ -822,7 +822,7 @@ $("btn-home").onclick=function(){pendingClip=null;player.pause();setSpeaking(fal
 document.querySelectorAll("[data-back]").forEach(function(b){
   b.onclick=function(){
     pendingClip=null;player.pause();setSpeaking(false);
-    setAudioStatus("Tiếng: sẵn sàng • Phiên bản 2.0");
+    setAudioStatus("Tiếng: sẵn sàng • Phiên bản 3.0");
     showScreen(b.getAttribute("data-back"));
   };
 });
@@ -833,7 +833,7 @@ function openGuide(){$("guide-modal").classList.add("open");speak("guide")}
 function closeGuide(){
   $("guide-modal").classList.remove("open");
   pendingClip=null;player.pause();setSpeaking(false);
-  setAudioStatus("Tiếng: đã dừng đọc • Phiên bản 2.0");
+  setAudioStatus("Tiếng: đã dừng đọc • Phiên bản 3.0");
 }
 document.querySelectorAll("[data-open-guide]").forEach(function(b){b.onclick=openGuide});
 $("btn-guide-listen").onclick=function(){speak("guide")};
@@ -965,7 +965,7 @@ $("btn-rew").onclick=function(){
   player.currentTime=Math.max(0,player.currentTime-5);
   var p=player.play();if(p&&p.catch)p.catch(function(){});
 };
-$("btn-other").onclick=function(){openSubject(state.subject==="t"?"v":"t")};
+$("btn-other").onclick=function(){openSubject((state.subject.charAt(0)==="t"?"v":"t")+state.subject.slice(1))};
 $("btn-sum-listen").onclick=function(){speak(state.subject+"-summary")};
 
 function startQuiz(only){
@@ -1047,7 +1047,7 @@ function markWrong(q){
 }
 
 
-/* Phiên bản 2.0: trộn thứ tự phương án mỗi lần dựng câu (làm bài mới, làm lại
+/* Phiên bản 3.0: trộn thứ tự phương án mỗi lần dựng câu (làm bài mới, làm lại
    môn, làm lại câu nối/sắp xếp/mảnh ghép). data-i luôn là chỉ số gốc của nội
    dung nên chấm theo nội dung, không theo vị trí chữ cái; giải thích giữ nguyên.
    Thứ tự mới luôn khác lần dựng trước của cùng câu; với câu chọn đáp án, vị trí
@@ -1354,6 +1354,8 @@ function showSummary(){
   confetti();
   speak(state.subject+"-summary");
 }
+
 </script>
+<script src="tn/lop-edb06ab7.js"></script>
 </body>
 </html>
