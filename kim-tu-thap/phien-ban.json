@@ -1,8 +1,18 @@
 {
- "ban": "4.2",
- "ngay": "29/12/2026",
+ "ban": "5.0",
+ "ngay": "31/12/2026",
  "nguon": "https://thayhanhtieuhoc-web.github.io/kho-hoc-lieu-so/kim-tu-thap/",
  "lichSu": [
+  {
+   "ban": "5.0",
+   "ngay": "31/12/2026",
+   "ten": "Đủ môn cho lớp 1 đến lớp 5",
+   "moi": [
+    "Thêm môn Khoa học, Lịch sử và Địa lí (lớp 4, 5), Tin học và Công nghệ (lớp 3, 4, 5).",
+    "Bổ sung nhiều câu hỏi Tiếng Anh, Tự nhiên và Xã hội, Đạo đức.",
+    "Chọn lớp nào thì hiện đúng các môn của lớp đó."
+   ]
+  },
   {
    "ban": "4.2",
    "ngay": "29/12/2026",
