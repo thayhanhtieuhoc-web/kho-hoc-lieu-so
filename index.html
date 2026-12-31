@@ -809,5 +809,43 @@ s.onload=()=>{dem('/'+ngan(),document.title);
 fetch('https://'+GC+'.goatcounter.com/counter/TOTAL.json').then(r=>r.ok?r.json():null).then(j=>{const n=j&&String(j.count||'').trim();if(n&&/^[\d.,\s]+$/.test(n))document.getElementById('dem-luot').textContent='· Đã có '+n+' lượt truy cập'}).catch(()=>{});
 document.head.appendChild(s)})();
 </script>
+<!--nut-video--><style>
+.nv{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:center;width:100%;box-sizing:border-box;margin-top:6px;padding:8px;border-radius:12px;background:#06385c;color:#fff;font-size:14px;line-height:1}
+.nv button{font:inherit;font-weight:700;height:36px;min-width:36px;padding:0 9px;border:0;border-radius:9px;background:#ffffff1f;color:#fff;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
+.nv button:hover{background:#ffffff3a}.nv svg{width:19px;height:19px;fill:currentColor}
+.nv .nv-tua{flex:1 0 100%;min-width:0;height:22px;margin:0;accent-color:#ffc233;cursor:pointer}
+.nv .nv-gio{font-variant-numeric:tabular-nums;white-space:nowrap;padding:0 2px}
+.nv .nv-td{display:inline-flex;background:#ffffff1f;border-radius:9px;overflow:hidden}.nv .nv-td button{border-radius:0;background:none;min-width:0;padding:0 8px}
+.nv .nv-td button.c,.nv .nv-loa{background:#ffc233;color:#06385c}.nv .nv-loa:hover{background:#ffd36a}
+.nv .nv-am{width:80px;accent-color:#ffc233;cursor:pointer}@media(max-width:600px){.nv .nv-am{display:none}}
+.nv :focus-visible{outline:3px solid #fff}video[data-nv]{cursor:pointer}
+</style><script>(()=>{
+const I={p:'M5 3l16 9-16 9z',d:'M5 3h5v18H5zM14 3h5v18h-5z',t:'M3 9v6h4l6 5V4L7 9zM16 8a5 5 0 0 1 0 8z',k:'M3 9v6h4l6 5V4L7 9zM16 8l6 6-1.5 1.5-6-6zM20.5 8L22 9.5l-6 6L14.5 14z',f:'M3 3h7v3H6v4H3zM14 3h7v7h-3V6h-4zM3 14h3v4h4v3H3zM18 14h3v7h-7v-3h4z'},
+svg=d=>'<svg viewBox="0 0 24 24"><path d="'+d+'"/></svg>',G=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0'),DS=new Map();
+function tao(v){
+ v.dataset.nv=1;v.controls=false;
+ const h=document.createElement('div');h.className='nv';h.setAttribute('role','group');h.setAttribute('aria-label','Nút điều khiển video');
+ h.innerHTML='<input class="nv-tua" type="range" min="0" max="1000" value="0" aria-label="Tua video"><button type="button" class="nv-phat" aria-label="Phát, tạm dừng"></button><button type="button" class="nv-lui" aria-label="Lùi 10 giây">« 10</button><button type="button" class="nv-toi" aria-label="Tới 10 giây">10 »</button><span class="nv-gio">0:00 / 0:00</span><span class="nv-td" role="group" aria-label="Tốc độ"></span><button type="button" class="nv-loa" aria-label="Loa: bật, tắt tiếng" title="Loa"></button><input class="nv-am" type="range" min="0" max="1" step="0.05" value="1" aria-label="Âm lượng"><button type="button" class="nv-full" aria-label="Toàn màn hình">'+svg(I.f)+'</button>';
+ const q=s=>h.querySelector(s),tua=q('.nv-tua'),co=()=>isFinite(v.duration)&&v.duration>0,
+ ve=()=>{const d=co()?v.duration:0;if(!h.keo)tua.value=d?v.currentTime/d*1000:0;q('.nv-gio').textContent=G(v.currentTime)+' / '+G(d)},
+ nut=()=>{q('.nv-phat').innerHTML=svg(v.paused?I.p:I.d);q('.nv-loa').innerHTML=svg(v.muted?I.k:I.t);q('.nv-am').value=v.muted?0:v.volume},
+ bat=()=>v.paused?v.play().catch(()=>{}):v.pause(),
+ nhay=s=>{if(co())v.currentTime=Math.max(0,Math.min(v.duration-.05,v.currentTime+s));else v.play().catch(()=>{})},
+ TD=[.75,1,1.25,1.5,2],toc=()=>[...q('.nv-td').children].forEach((b,i)=>{b.classList.toggle('c',TD[i]===v.playbackRate);b.setAttribute('aria-pressed',TD[i]===v.playbackRate)});
+ TD.forEach(x=>{const b=document.createElement('button');b.type='button';b.textContent=String(x).replace('.',',')+'×';b.onclick=()=>{v.playbackRate=v.defaultPlaybackRate=x;toc()};q('.nv-td').append(b)});
+ q('.nv-phat').onclick=bat;q('.nv-lui').onclick=()=>nhay(-10);q('.nv-toi').onclick=()=>nhay(10);
+ q('.nv-loa').onclick=()=>v.muted=!v.muted;q('.nv-am').oninput=e=>{v.volume=+e.target.value;v.muted=v.volume===0};
+ tua.oninput=()=>{h.keo=1;if(co())v.currentTime=tua.value/1000*v.duration;else v.load()};tua.onchange=()=>{h.keo=0};
+ q('.nv-full').onclick=()=>{if(v.requestFullscreen){v.controls=true;v.requestFullscreen().catch(()=>{v.controls=false})}else if(v.webkitEnterFullscreen){v.play().catch(()=>{});v.webkitEnterFullscreen()}};
+ v.addEventListener('fullscreenchange',()=>{v.controls=document.fullscreenElement===v});
+ v.addEventListener('click',()=>{if(!v.controls)bat()});
+ for(const e of ['play','pause','volumechange'])v.addEventListener(e,nut);
+ for(const e of ['timeupdate','loadedmetadata','durationchange','emptied'])v.addEventListener(e,ve);
+ v.addEventListener('ratechange',toc);
+ const khung=v.closest('.nh-hinh');(khung||v).after(h);DS.set(v,h);nut();ve();toc();
+}
+const quet=()=>{for(const[v,h]of DS)if(!v.isConnected){h.remove();DS.delete(v)}document.querySelectorAll('video:not([data-nv])').forEach(tao)};
+new MutationObserver(quet).observe(document.body,{childList:true,subtree:true});quet();
+})();</script><!--/nut-video-->
 </body>
 </html>
